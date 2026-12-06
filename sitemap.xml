@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url><loc>https://plasomhom-site.holyboom18.workers.dev/</loc><lastmod>2026-12-06</lastmod><image:image><image:loc>https://plasomhom-site.holyboom18.workers.dev/media/plated.jpg</image:loc></image:image><image:image><image:loc>https://plasomhom-site.holyboom18.workers.dev/media/family.jpg</image:loc></image:image><image:image><image:loc>https://plasomhom-site.holyboom18.workers.dev/media/hero.jpg</image:loc></image:image><image:image><image:loc>https://plasomhom-site.holyboom18.workers.dev/media/lime.jpg</image:loc></image:image><image:image><image:loc>https://plasomhom-site.holyboom18.workers.dev/media/logo-400.png</image:loc></image:image></url>
+  <url><loc>https://plasomhom-site.holyboom18.workers.dev/how-to-fry/</loc><lastmod>2026-12-06</lastmod><video:video><video:thumbnail_loc>https://plasomhom-site.holyboom18.workers.dev/media/steps.jpg</video:thumbnail_loc><video:title>วิธีทอดปลาส้มปลาตะเพียนทั้งตัว ชุบไข่ 3 ขั้นตอน</video:title><video:description>ซับตัวปลาให้หมาด ชุบไข่และหยอดไข่ในท้องปลา ทอดไฟกลางจนเหลืองหอมและสุกทั่วถึง</video:description><video:content_loc>https://plasomhom-site.holyboom18.workers.dev/media/steps.mp4</video:content_loc><video:duration>17</video:duration></video:video></url>
+  <url><loc>https://plasomhom-site.holyboom18.workers.dev/price-shipping/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://plasomhom-site.holyboom18.workers.dev/faq/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://plasomhom-site.holyboom18.workers.dev/index.md</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://plasomhom-site.holyboom18.workers.dev/llms.txt</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://plasomhom-site.holyboom18.workers.dev/llms-full.txt</loc><lastmod>2026-12-06</lastmod></url>
+</urlset>

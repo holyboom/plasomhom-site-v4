@@ -22,3 +22,4 @@ h2{font-size:1.45rem;margin-top:40px}section>p,section>ul,section>ol{margin-top:
 caption{text-align:left;padding:14px 16px 6px;font-weight:700}th,td{text-align:left;padding:12px 16px;border-top:1px solid #E6D5B8;vertical-align:top}thead th{color:#8A4A10;border-top:0}
 .cta{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px}.up{margin-top:34px;font-size:.92rem;color:#5B4636}
 footer{background:#120A06;color:#CDB894;padding:30px 0;font-size:.93rem}footer a{color:#F2D38D}footer p+p{margin-top:8px}
+@media (max-width:600px){header .w{flex-wrap:wrap;row-gap:6px;padding:8px 0;min-height:0}.brand{white-space:nowrap;font-size:1.02rem}.brand img{width:36px;height:36px}nav{width:100%;margin-left:0;justify-content:space-between;gap:8px;font-size:.86rem;padding-top:6px;border-top:1px solid rgba(251,239,217,.12)}}

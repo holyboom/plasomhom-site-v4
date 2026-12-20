@@ -56,7 +56,7 @@
       c1x: -0.26, c1y:  0.04,
       c2x: -0.64, c2y: -0.06,
       ex:  -1.02, ey:  -0.58,
-      fanAngles: [-0.28, 0.02, 0.30], // Fan-out vertical offsets after unbraiding
+      fanAngles: [-0.36, 0.00, 0.36], // Fan-out vertical offsets after unbraiding
       phase: 0.0
     },
     {
@@ -66,7 +66,7 @@
       c1x:  0.28, c1y: -0.14,
       c2x:  0.66, c2y: -0.06,
       ex:   1.02, ey:   0.36,
-      fanAngles: [-0.30, 0.00, 0.28],
+      fanAngles: [-0.36, 0.00, 0.36],
       phase: 1.05
     }
   ];
@@ -181,10 +181,10 @@
         // Fan-out envelope: opens gracefully AFTER leaving the braid (u > 0.34 -> 1.0)
         var fanFactor = smoothstep(0.30, 0.86, u);
 
-        // True 3-strand braid wave + z-depth
+        // True 3-strand braid wave + z-depth (strict clean layering outside braid to prevent sawtooth overlap!)
         var angle = u * Math.PI * 2 * braidCycles + bPhase - localFlow * 3.8;
         var bOff = Math.sin(angle) * braidAmp * braidFactor;
-        var zDepth = Math.cos(angle) * braidFactor + (1 - braidFactor) * ((1 - k) * 0.15);
+        var zDepth = braidFactor > 0.04 ? Math.cos(angle) * braidFactor : (2 - k) * 0.5;
 
         // Slight individual strand flutter while retracting
         var strandWave = Math.sin(u * 5.2 + flowWaveShift + bPhase) * 18 * mobileScale * fanFactor * retractFlutter;

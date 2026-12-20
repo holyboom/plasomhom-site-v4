@@ -27,6 +27,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/anuphan-thai-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/trirong-thai-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/pattaya-thai.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="media/hero.jpg" as="image">
 <script>document.documentElement.classList.add('js')</script>
 
@@ -407,6 +408,9 @@
 @font-face{font-family:"Trirong";font-style:normal;font-weight:700;font-display:swap;
   src:url("fonts/trirong-latin-700-normal.woff2") format("woff2");
   unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:"Pattaya";font-style:normal;font-weight:400;font-display:swap;
+  src:url("fonts/pattaya-thai.woff2") format("woff2");
+  unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
 
 /* ───────── Tokens ───────── */
 :root{
@@ -447,8 +451,8 @@ img,svg{max-width:100%;display:block}
 .top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;
   background:linear-gradient(90deg,rgba(200,75,28,.55) 0%,rgba(242,169,59,.75) 50%,rgba(111,142,61,.55) 100%);opacity:.75;pointer-events:none}
 .top .wrap{display:flex;align-items:center;gap:18px;min-height:60px}
-.brand{font-family:"Trirong",serif;font-weight:700;font-size:1.15rem;text-decoration:none;white-space:nowrap}
-.brand b{color:var(--gold-hi);font-weight:700}
+.brand{font-family:"Pattaya","Trirong",serif;font-weight:400;font-size:1.42rem;letter-spacing:.01em;text-decoration:none;white-space:nowrap}
+.brand b{color:var(--gold-hi);font-weight:400}
 .top nav{margin-left:auto;display:none;gap:22px;font-size:.95rem}
 .top nav a{text-decoration:none;opacity:.86;position:relative;padding:6px 0}
 .top nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--gold-hi);transform:scaleX(0);transform-origin:0 50%;transition:transform 240ms var(--ease-out)}
@@ -794,9 +798,9 @@ tbody th{font-weight:600;color:#FFF4DC}
 .brand{display:inline-flex;align-items:center;gap:10px}
 .logo{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 2px rgba(251,239,217,.35)}
 .hero-logo{width:clamp(92px,24vw,132px);height:auto;border-radius:50%;margin-bottom:16px;box-shadow:0 14px 40px rgba(0,0,0,.5),0 0 0 3px rgba(251,239,217,.5)}
-.final-runway{position:relative;height:185svh;background:linear-gradient(180deg,var(--cream) 0%,#F6E6C6 100%)}
-.final-sticky{position:sticky;top:60px;height:calc(100svh - 60px);min-height:540px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:0 0 clamp(24px,4svh,44px);background:transparent}
-.final-rising-stage{position:relative;flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.final-runway{position:relative;height:175svh;background:linear-gradient(180deg,var(--cream) 0%,#F6E6C6 100%)}
+.final-sticky{position:sticky;top:60px;height:calc(100svh - 60px);min-height:540px;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden;padding:10px 0 clamp(24px,4svh,44px);background:transparent}
+.final-rising-stage{position:relative;flex:none;height:clamp(310px,50svh,450px);width:100%;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
 .fl-ribbon-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;pointer-events:none}
 .final-logo-stage{position:relative;z-index:2;width:100%;height:clamp(190px,26svh,240px);margin:0 auto}
 .fl-medallion-mover{position:absolute;left:50%;bottom:18px;width:clamp(180px,24svh,224px);height:clamp(180px,24svh,224px);transform:translate3d(-50%,0,0);transform-origin:50% 50%;will-change:transform;z-index:2;pointer-events:none}
@@ -850,10 +854,38 @@ tbody th{font-weight:600;color:#FFF4DC}
 /* Final CTA + footer */
 .final{text-align:center;overflow:hidden;background:linear-gradient(180deg,var(--cream),#F6E6C6)}
 .final .cta{justify-content:center}
-footer{background:var(--umber);color:#CDB894;padding:34px 0 96px;font-size:.93rem}
-footer a{color:#F2D38D}
-footer .wrap{display:grid;gap:10px}
-@media (min-width:860px){footer{padding-bottom:40px}}
+footer{position:relative;background:linear-gradient(180deg,#1F130B 0%,#140B05 100%);color:#D8C3A0;padding:52px 0 96px;font-size:.93rem}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,var(--ribbon-spice) 0%,var(--ribbon-gold) 50%,var(--ribbon-leaf) 100%);opacity:.85}
+footer a{color:#F4D48C;text-decoration:none;transition:color 180ms var(--ease-std)}
+footer a:hover{color:#FFF4DC}
+.ft-grid{display:grid;gap:28px;align-items:start}
+@media (min-width:860px){
+  footer{padding:56px 0 42px}
+  .ft-grid{grid-template-columns:1.5fr 1fr 1.15fr;gap:40px}
+}
+.ft-brand-row{display:flex;align-items:center;gap:12px}
+.ft-brand-row img{width:52px;height:52px;border-radius:50%;box-shadow:0 0 0 2px rgba(242,181,68,.35)}
+.ft-brand-name{font-family:"Pattaya","Trirong",serif;font-size:1.55rem;line-height:1.15;color:#FFF4DC}
+.ft-brand-name b{color:var(--gold-hi);font-weight:400}
+.ft-brand-sub{font-size:.84rem;color:#CBB592;margin-top:2px}
+.ft-desc{margin-top:14px;color:#CBB592;max-width:40ch;line-height:1.65;font-size:.9rem}
+.ft-pills{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.ft-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;
+  background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(251,239,217,.16);
+  color:#FFF4DC;font-size:.84rem;font-weight:600}
+.ft-pill:hover{background:rgba(242,169,59,.18);box-shadow:inset 0 0 0 1px rgba(242,169,59,.45)}
+.ft-pill.is-line{background:rgba(5,128,58,.24);box-shadow:inset 0 0 0 1px rgba(53,208,127,.35)}
+.ft-pill.is-line:hover{background:rgba(5,128,58,.42)}
+.ft-h{font-size:.82rem;font-weight:700;letter-spacing:.08em;color:var(--gold-hi);text-transform:uppercase;margin-bottom:12px}
+.ft-links{display:grid;gap:9px}
+.ft-links a{display:inline-flex;align-items:center;gap:6px;color:#E6D4B5;font-size:.92rem}
+.ft-links a::before{content:"›";color:var(--ribbon-gold);font-weight:700;font-size:1.05rem;line-height:1}
+.ft-links a:hover{color:#FFF7E6;transform:translateX(3px)}
+.ft-box{padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.045);box-shadow:inset 0 0 0 1px rgba(251,239,217,.11);display:grid;gap:8px;font-size:.88rem;line-height:1.55;color:#DFCBB0}
+.ft-box strong{color:#FFF4DC}
+.ft-box .ft-code{display:inline-block;padding:1px 7px;border-radius:6px;background:rgba(242,169,59,.18);color:#FAD68A;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;font-size:.82rem;letter-spacing:.06em}
+.ft-bottom{margin-top:34px;padding-top:18px;border-top:1px solid rgba(251,239,217,.1);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:.82rem;color:#A69274}
 
 /* Sticky mobile order bar */
 .dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:55;display:flex;gap:10px;padding:10px;border-radius:999px;
@@ -1318,10 +1350,47 @@ footer .wrap{display:grid;gap:10px}
 
 <footer>
   <div class="wrap">
-    <p>ปลาส้มหอม บ้านเรา (@plasomhom) · โทร <a href="tel:+66946656255">094-665-6255</a> (08:00–20:00 น.)</p>
-    <p>ภาพเพื่อการโฆษณา สินค้าจริงอาจมีลักษณะต่างจากภาพ</p>
-    <p>อ่านต่อ: <a href="how-to-fry/">วิธีทอดปลาส้มปลาตะเพียนทั้งตัว</a> · <a href="price-shipping/">ราคา ค่าส่ง และรอบจัดส่ง</a> · <a href="faq/">คำถามที่พบบ่อยทั้งหมด</a></p>
-    <p>ปรับปรุงข้อมูลล่าสุด <time datetime="2026-12-06">6 ธันวาคม 2569</time></p>
+    <div class="ft-grid">
+      <div>
+        <div class="ft-brand-row">
+          <img src="media/logo-clean-112.png" width="52" height="52" loading="lazy" decoding="async" alt="โลโก้ปลาส้มหอม บ้านเรา">
+          <div>
+            <p class="ft-brand-name">ปลาส้มหอม <b>บ้านเรา</b></p>
+            <p class="ft-brand-sub">หอม อร่อย รสพื้นบ้าน · @plasomhom</p>
+          </div>
+        </div>
+        <p class="ft-desc">ปลาส้มปลาตะเพียนเป็นตัวทั้งตัว สูตรบ้านเรา แพ็กสุญญากาศสะอาด คัดมือทุกแพ็ก ส่งตรงทั่วไทย</p>
+        <div class="ft-pills">
+          <a class="ft-pill" href="https://shop.line.me/@406mldzx" rel="noopener">สั่งที่ LINE MyShop</a>
+          <a class="ft-pill is-line" href="https://lin.ee/y8t00CV" rel="noopener">แอดไลน์ @plasomhom</a>
+          <a class="ft-pill" href="tel:+66946656255">โทร 094-665-6255</a>
+        </div>
+      </div>
+
+      <div>
+        <p class="ft-h">ข้อมูลและคู่มือ</p>
+        <ul class="ft-links">
+          <li><a href="how-to-fry/">วิธีทอดปลาส้มปลาตะเพียนทั้งตัว</a></li>
+          <li><a href="price-shipping/">ราคา ค่าส่ง และรอบจัดส่ง</a></li>
+          <li><a href="faq/">คำถามที่พบบ่อยทั้งหมด</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="ft-h">รอบจัดส่งและบริการลูกค้า</p>
+        <div class="ft-box">
+          <p><strong>รอบจัดส่ง:</strong> วันจันทร์–เสาร์ · ตัดรอบ 12:00 น.</p>
+          <p><strong>ค่าส่ง:</strong> Flash Express 40฿ · NIM แช่เย็น 110฿</p>
+          <p><strong>โปร 3 แพ็ก 599฿:</strong> ส่งฟรี Flash ด้วยโค้ด <span class="ft-code">FREE599</span></p>
+          <p><strong>เวลาติดต่อ:</strong> ทุกวัน 08:00–20:00 น.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ft-bottom">
+      <span>ภาพเพื่อการโฆษณา สินค้าจริงอาจมีลักษณะต่างจากภาพ</span>
+      <span>ปรับปรุงข้อมูลล่าสุด <time datetime="2026-12-06">6 ธันวาคม 2569</time></span>
+    </div>
   </div>
 </footer>
 

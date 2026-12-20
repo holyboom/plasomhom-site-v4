@@ -42,13 +42,13 @@
   // side: -1 = left, +1 = right
   var RIBBONS = [
     // Top-Left 3 strands
-    { side: -1, pal: PALETTES.spice, ax: -0.68, ay: -0.34, fanY: -0.58, reach: 0.96, maxW: 44, phase: 0.0,  freq: 4.3, amp: 28, stagger: 0.00 },
-    { side: -1, pal: PALETTES.gold,  ax: -0.72, ay: -0.24, fanY: -0.14, reach: 0.92, maxW: 40, phase: 1.45, freq: 4.0, amp: 26, stagger: 0.05 },
-    { side: -1, pal: PALETTES.leaf,  ax: -0.68, ay: -0.14, fanY:  0.26, reach: 0.88, maxW: 38, phase: 2.85, freq: 3.8, amp: 24, stagger: 0.10 },
-    // Bottom-Right 3 strands
-    { side:  1, pal: PALETTES.spice, ax:  0.68, ay:  0.18, fanY: -0.36, reach: 0.94, maxW: 44, phase: 0.75, freq: 4.2, amp: 28, stagger: 0.02 },
-    { side:  1, pal: PALETTES.gold,  ax:  0.66, ay:  0.28, fanY:  0.04, reach: 0.92, maxW: 40, phase: 2.15, freq: 3.9, amp: 26, stagger: 0.07 },
-    { side:  1, pal: PALETTES.leaf,  ax:  0.62, ay:  0.38, fanY:  0.40, reach: 0.86, maxW: 38, phase: 3.55, freq: 3.7, amp: 24, stagger: 0.12 }
+    { side: -1, pal: PALETTES.spice, ax: -0.68, ay: -0.34, fanY: -0.66, reach: 0.96, maxW: 48, phase: 0.0,  freq: 4.6, amp: 44, stagger: 0.00 },
+    { side: -1, pal: PALETTES.gold,  ax: -0.72, ay: -0.24, fanY: -0.22, reach: 0.92, maxW: 44, phase: 1.45, freq: 4.3, amp: 40, stagger: 0.05 },
+    { side: -1, pal: PALETTES.leaf,  ax: -0.68, ay: -0.14, fanY:  0.18, reach: 0.88, maxW: 40, phase: 2.85, freq: 4.0, amp: 36, stagger: 0.10 },
+    // Bottom-Right 3 strands (visible even at 0% half-medallion rise!)
+    { side:  1, pal: PALETTES.spice, ax:  0.68, ay: -0.18, fanY: -0.52, reach: 0.94, maxW: 48, phase: 0.75, freq: 4.5, amp: 44, stagger: 0.02 },
+    { side:  1, pal: PALETTES.gold,  ax:  0.66, ay: -0.06, fanY: -0.10, reach: 0.92, maxW: 44, phase: 2.15, freq: 4.2, amp: 40, stagger: 0.07 },
+    { side:  1, pal: PALETTES.leaf,  ax:  0.62, ay:  0.08, fanY:  0.28, reach: 0.86, maxW: 40, phase: 3.55, freq: 3.9, amp: 36, stagger: 0.12 }
   ];
 
   var cw = 0, ch = 0, dpr = 1;
@@ -100,19 +100,19 @@
     var spanX = (cw * 0.52) * rb.reach;
     var spanY = Math.min(ch * 0.44, 210);
 
-    // Live anchor inside medallion rim
+    // Live anchor inside medallion rim (clamped cleanly inside canvas so all 6 ribbons shine even at 0% half-rise)
     var x0 = cx + rb.ax * R;
-    var y0 = cy + rb.ay * R;
+    var y0 = clamp(cy + rb.ay * R, 30, ch - 30);
 
     // Sweeping organic S-curve control points fanning wide toward viewport edge
     var x3 = cx + side * (R * 0.45 + spanX);
-    var y3 = clamp(cy + rb.fanY * spanY, 36, ch - 26);
+    var y3 = clamp(cy + rb.fanY * spanY, 34, ch - 26);
 
     var x1 = x0 + side * spanX * 0.34;
-    var y1 = y0 + rb.fanY * spanY * 0.25 - side * 34;
+    var y1 = y0 + rb.fanY * spanY * 0.25 - side * 56;
 
     var x2 = x0 + side * spanX * 0.70;
-    var y2 = y3 - rb.fanY * spanY * 0.18 + side * 42;
+    var y2 = y3 - rb.fanY * spanY * 0.18 + side * 64;
 
     var steps = 54;
     var pts = [];

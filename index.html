@@ -802,7 +802,7 @@ tbody th{font-weight:600;color:#FFF4DC}
 }
 .final h2,.final .sub,.final .cta{position:relative;z-index:2}
 .fl-medallion-shadow{filter:drop-shadow(0 16px 34px rgba(88,52,16,.24))}
-.fl-palm-wing{will-change:transform,opacity}
+.fl-palm-wing{will-change:transform,opacity;transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 10px 14px rgba(88,52,16,.15))}
 .fl-palm-sway-l{transform-box:fill-box;transform-origin:100% 60%;animation:fl-palm-wave-l 4.2s ease-in-out infinite alternate}
 .fl-palm-sway-r{transform-box:fill-box;transform-origin:0% 60%;animation:fl-palm-wave-r 4.5s ease-in-out infinite alternate}
 .final-logo-stage.is-docked .fl-palm-sway-l,.final-logo-stage.is-docked .fl-palm-sway-r{animation-play-state:paused}
@@ -1287,32 +1287,32 @@ footer .wrap{display:grid;gap:10px}
           <filter id="fl-patch-blur" x="-10%" y="-10%" width="120%" height="120%">
             <feGaussianBlur stdDeviation="2.2"/>
           </filter>
-          <!-- Sweeping reveal masks for the photorealistic woven palm-leaf ribbon wings -->
-          <mask id="fl-mask-left" maskUnits="userSpaceOnUse">
-            <path class="fl-mask-path" d="M-80,160 C180,175 440,180 710,185" fill="none" stroke="#ffffff" stroke-width="520" stroke-linecap="round"/>
-          </mask>
-          <mask id="fl-mask-right" maskUnits="userSpaceOnUse">
-            <path class="fl-mask-path" d="M1520,285 C1260,280 990,275 730,270" fill="none" stroke="#ffffff" stroke-width="520" stroke-linecap="round"/>
-          </mask>
+          <!-- Clean center-split clip paths so each wing glides smoothly BEHIND the medallion with ZERO chopped outer edges -->
+          <clipPath id="fl-clip-left">
+            <rect x="-200" y="-140" width="920" height="740"/>
+          </clipPath>
+          <clipPath id="fl-clip-right">
+            <rect x="720" y="-140" width="920" height="740"/>
+          </clipPath>
         </defs>
 
         <!-- TOP-LEFT PHOTOREALISTIC 3-COLOR WOVEN PALM-LEAF RIBBONS (mirrored, tucked behind left of medallion) -->
-        <g mask="url(#fl-mask-left)">
+        <g clip-path="url(#fl-clip-left)">
           <g class="fl-palm-wing" id="fl-wing-left">
             <g class="fl-palm-sway-l">
-              <g transform="translate(682, -26) scale(-1, 1) rotate(-3)">
-                <image href="media/final-ribbon-palm.webp" x="0" y="0" width="760" height="428" preserveAspectRatio="xMidYMid meet"/>
+              <g transform="translate(716, -42) scale(-1, 1) rotate(-4)">
+                <image href="media/final-ribbon-palm-v2.webp" x="0" y="0" width="760" height="428" preserveAspectRatio="xMidYMid meet"/>
               </g>
             </g>
           </g>
         </g>
 
-        <!-- BOTTOM-RIGHT PHOTOREALISTIC 3-COLOR WOVEN PALM-LEAF RIBBONS (tucked behind bottom-right of medallion) -->
-        <g mask="url(#fl-mask-right)">
+        <!-- BOTTOM-RIGHT PHOTOREALISTIC 3-COLOR WOVEN PALM-LEAF RIBBONS (tucked behind bottom-right of medallion, clear of headline) -->
+        <g clip-path="url(#fl-clip-right)">
           <g class="fl-palm-wing" id="fl-wing-right">
             <g class="fl-palm-sway-r">
-              <g transform="translate(758, 34) rotate(8)">
-                <image href="media/final-ribbon-palm.webp" x="0" y="0" width="760" height="428" preserveAspectRatio="xMidYMid meet"/>
+              <g transform="translate(726, -6) rotate(2)">
+                <image href="media/final-ribbon-palm-v2.webp" x="0" y="0" width="760" height="428" preserveAspectRatio="xMidYMid meet"/>
               </g>
             </g>
           </g>

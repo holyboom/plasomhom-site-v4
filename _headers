@@ -10,6 +10,30 @@
 /faq/*
   Link: </llms.txt>; rel="describedby"; type="text/plain", </llms-full.txt>; rel="alternate"; type="text/plain", </faq/index.md>; rel="alternate"; type="text/markdown"
   X-Robots-Tag: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
+/guide/*
+  Link: </llms.txt>; rel="describedby"; type="text/plain", </llms-full.txt>; rel="alternate"; type="text/plain", </guide/index.md>; rel="alternate"; type="text/markdown"
+  X-Robots-Tag: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
+/guide/gift-shipping/*
+  Link: </llms.txt>; rel="describedby"; type="text/plain", </llms-full.txt>; rel="alternate"; type="text/plain", </guide/gift-shipping/index.md>; rel="alternate"; type="text/markdown"
+  X-Robots-Tag: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
+/guide/is-pla-som-safe-raw/*
+  Link: </llms.txt>; rel="describedby"; type="text/plain", </llms-full.txt>; rel="alternate"; type="text/plain", </guide/is-pla-som-safe-raw/index.md>; rel="alternate"; type="text/markdown"
+  X-Robots-Tag: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
+/guide/storage/*
+  Link: </llms.txt>; rel="describedby"; type="text/plain", </llms-full.txt>; rel="alternate"; type="text/plain", </guide/storage/index.md>; rel="alternate"; type="text/markdown"
+  X-Robots-Tag: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
+/guide/tapian-vs-nil/*
+  Link: </llms.txt>; rel="describedby"; type="text/plain", </llms-full.txt>; rel="alternate"; type="text/plain", </guide/tapian-vs-nil/index.md>; rel="alternate"; type="text/markdown"
+  X-Robots-Tag: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
+/recipes/khao-pad-pla-som/*
+  Link: </llms.txt>; rel="describedby"; type="text/plain", </llms-full.txt>; rel="alternate"; type="text/plain", </recipes/khao-pad-pla-som/index.md>; rel="alternate"; type="text/markdown"
+  X-Robots-Tag: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
+/recipes/lon-pla-som/*
+  Link: </llms.txt>; rel="describedby"; type="text/plain", </llms-full.txt>; rel="alternate"; type="text/plain", </recipes/lon-pla-som/index.md>; rel="alternate"; type="text/markdown"
+  X-Robots-Tag: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
+/recipes/pla-som-tod-samunprai/*
+  Link: </llms.txt>; rel="describedby"; type="text/plain", </llms-full.txt>; rel="alternate"; type="text/plain", </recipes/pla-som-tod-samunprai/index.md>; rel="alternate"; type="text/markdown"
+  X-Robots-Tag: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
 /llms.txt
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=300
@@ -31,6 +55,38 @@
   Cache-Control: public, max-age=300
   Access-Control-Allow-Origin: *
 /faq/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=300
+  Access-Control-Allow-Origin: *
+/guide/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=300
+  Access-Control-Allow-Origin: *
+/guide/gift-shipping/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=300
+  Access-Control-Allow-Origin: *
+/guide/is-pla-som-safe-raw/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=300
+  Access-Control-Allow-Origin: *
+/guide/storage/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=300
+  Access-Control-Allow-Origin: *
+/guide/tapian-vs-nil/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=300
+  Access-Control-Allow-Origin: *
+/recipes/khao-pad-pla-som/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=300
+  Access-Control-Allow-Origin: *
+/recipes/lon-pla-som/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=300
+  Access-Control-Allow-Origin: *
+/recipes/pla-som-tod-samunprai/index.md
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=300
   Access-Control-Allow-Origin: *

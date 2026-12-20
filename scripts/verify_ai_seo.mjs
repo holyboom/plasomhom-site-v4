@@ -60,6 +60,8 @@ for (const page of htmlPages) {
 
   const org = nodes.find(n => hasType(n, 'Organization'));
   assert(Array.isArray(org?.knowsAbout) && org.knowsAbout.length >= 4, `${page.file}: Organization.knowsAbout populated`);
+  assert(Array.isArray(org?.sameAs) && org.sameAs.includes('https://www.facebook.com/plasomhombaanrao'), `${page.file}: Organization.sameAs includes @plasomhombaanrao`);
+  assert(html.includes('/assets/psh-telemetry.js'), `${page.file}: loads psh-telemetry.js (Meta Pixel)`);
 
   const wp = nodes.find(n => hasType(n, 'WebPage'));
   assert(wp?.dateModified === '2026-12-20', `${page.file}: WebPage.dateModified === 2026-12-20`);
@@ -137,6 +139,9 @@ for (const hp of hubPages) {
   assert(llms.includes(pageUrl) && llmsFull.includes(pageUrl), `${rel}: listed in llms.txt + llms-full.txt`);
   assert(feedXml.includes(`<id>${pageUrl}</id>`), `${rel}: listed in feed.xml`);
   const nodes = extractJsonLd(html, rel);
+  const org = nodes.find(n => hasType(n, 'Organization'));
+  assert(Array.isArray(org?.sameAs) && org.sameAs.includes('https://www.facebook.com/plasomhombaanrao'), `${rel}: Organization.sameAs includes @plasomhombaanrao`);
+  assert(html.includes('/assets/psh-telemetry.js'), `${rel}: loads psh-telemetry.js (Meta Pixel)`);
   const wp = nodes.find(n => hasType(n, 'WebPage'));
   assert(Boolean(wp?.breadcrumb?.itemListElement?.length >= 2) && Boolean(wp?.dateModified), `${rel}: WebPage with breadcrumb + dateModified`);
   if (hp.kind === 'recipe') {
@@ -165,6 +170,8 @@ for (const hp of hubPages) {
 for (const f of ['index.html', 'how-to-fry/index.html', 'price-shipping/index.html', 'faq/index.html']) {
   assert(fs.readFileSync(path.join(ROOT, f), 'utf8').includes('href="/guide/"'), `${f}: links to /guide/ hub`);
 }
+const telemetrySrc = fs.readFileSync(path.join(ROOT, 'assets', 'psh-telemetry.js'), 'utf8');
+assert(telemetrySrc.includes('1098325303265682') && telemetrySrc.includes('InitiateCheckout') && telemetrySrc.includes('DeepRead') && telemetrySrc.includes('fbclid'), 'assets/psh-telemetry.js: Meta Pixel 1098325303265682 + DeepRead + fbclid wired');
 
 // 3. Optional live HTTP + header checks
 if (LIVE) {
@@ -203,8 +210,14 @@ if (LIVE) {
   for (const hp of hubPages) {
     const res = await fetch(`${BASE_URL}/${hp.slug}/`, { redirect: 'manual' });
     assert(res.status === 200, `LIVE /${hp.slug}/: HTTP 200 (got ${res.status})`);
+    const hLink = res.headers.get('link') || '';
+    const hXrt = res.headers.get('x-robots-tag') || '';
+    assert(hLink.includes('/llms.txt'), `LIVE /${hp.slug}/: Link header advertises /llms.txt`);
+    assert(hXrt.includes('max-snippet:-1'), `LIVE /${hp.slug}/: X-Robots-Tag allows full snippets`);
     const md = await fetch(`${BASE_URL}/${hp.slug}/index.md`, { redirect: 'manual' });
     assert(md.status === 200, `LIVE /${hp.slug}/index.md: HTTP 200 (got ${md.status})`);
+    const mdCt = (md.headers.get('content-type') || '').toLowerCase();
+    assert(mdCt.includes('charset=utf-8'), `LIVE /${hp.slug}/index.md: Content-Type has charset=utf-8 (got "${mdCt}")`);
   }
   for (const alt of ['https://plasomhom-site.holyboom18.workers.dev', 'https://www.plasomhom.com', 'http://plasomhom.com']) {
     const res = await fetch(`${alt}/guide/storage/`, { redirect: 'manual' });

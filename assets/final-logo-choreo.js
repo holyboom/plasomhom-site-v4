@@ -1,88 +1,288 @@
-/* Final Logo Grand Finale Choreography — ปลาส้มหอม บ้านเรา
- * 1. Starts at ~80% of screen size, half-submerged like a rising sun directly
- *    above the bottom CTA headline (clipped cleanly at the horizon edge).
- * 2. On scroll down through .final-runway, rises smoothly UPWARD and scales down
- *    to a crisp full round medallion (~24-26% of screen) anchored 20px above the
- *    headline — staying 100% visible below the navbar even when scrolled past footer!
- * 3. Photorealistic 3-color woven palm-leaf ribbons flutter outside, then glide
- *    smoothly INTO the medallion as it settles.
- * 4. Upon docking, the Pla Tapian fish inside the logo flicks & lifts its head.
+/* Final Logo Grand Finale — Real-Time Canvas 3D Palm-Leaf Ribbon Engine
+ * ปลาส้มหอม บ้านเรา
+ *
+ * Zero static PNG stickers: renders 6 live physics-driven 3D dried palm-leaf
+ * ribbons (3 top-left + 3 bottom-right) directly on a Retina <canvas>:
+ * - Anchored live to the rising/shrinking medallion (80% half-sun -> 25% full circle)
+ * - Broad, dramatic, organically pointed outer palm-leaf tips tapering smoothly
+ *   down to slender delicate strands entering the medallion
+ * - Live travelling wind-wave physics + 3D twist shading + fine parallel leaf fibers
+ * - True curve-following retraction into the medallion on scroll + Pla Tapian fish flick
+ * - 100% reversible, auto-pauses when offscreen or docked, honors prefers-reduced-motion
  */
 (function () {
   var runway = document.getElementById('final-runway');
   var stage = document.getElementById('final-logo-stage');
   var risingStage = document.getElementById('final-rising-stage');
   var medallion = document.getElementById('fl-medallion-mover');
-  if (!runway || !stage || !risingStage || !medallion) return;
+  var canvas = document.getElementById('fl-ribbon-canvas');
+  if (!runway || !stage || !risingStage || !medallion || !canvas) return;
 
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     stage.classList.add('is-docked');
+    canvas.style.display = 'none';
     return;
   }
 
-  var wingL = document.getElementById('fl-wing-left');
-  var wingR = document.getElementById('fl-wing-right');
-  var innerMasks = [].slice.call(stage.querySelectorAll('.fl-inner-veil'));
+  var ctx = canvas.getContext('2d');
+  if (!ctx) return;
 
   var clamp = function (v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; };
   var easeOutCubic = function (t) { return 1 - Math.pow(1 - t, 3); };
   var easeInOut = function (t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
 
-  var raf = 0;
+  // 3 Brand Palm-Leaf Palettes (sunlit highlight, rich dyed core, shaded underside)
+  var PALETTES = {
+    spice: { hi: [232, 126, 68], mid: [194, 67, 18], lo: [122, 36, 10] },
+    gold:  { hi: [249, 206, 114], mid: [214, 142, 35], lo: [142, 86, 14] },
+    leaf:  { hi: [152, 180, 84], mid: [94, 111, 36], lo: [52, 66, 18] }
+  };
+
+  // 6 Ribbons: 3 fanning out TOP-LEFT (anchored beside fish), 3 fanning out BOTTOM-RIGHT (anchored under mountains)
+  // side: -1 = left, +1 = right
+  var RIBBONS = [
+    // Top-Left 3 strands
+    { side: -1, pal: PALETTES.spice, ax: -0.68, ay: -0.34, fanY: -0.58, reach: 0.96, maxW: 44, phase: 0.0,  freq: 4.3, amp: 28, stagger: 0.00 },
+    { side: -1, pal: PALETTES.gold,  ax: -0.72, ay: -0.24, fanY: -0.14, reach: 0.92, maxW: 40, phase: 1.45, freq: 4.0, amp: 26, stagger: 0.05 },
+    { side: -1, pal: PALETTES.leaf,  ax: -0.68, ay: -0.14, fanY:  0.26, reach: 0.88, maxW: 38, phase: 2.85, freq: 3.8, amp: 24, stagger: 0.10 },
+    // Bottom-Right 3 strands
+    { side:  1, pal: PALETTES.spice, ax:  0.68, ay:  0.18, fanY: -0.36, reach: 0.94, maxW: 44, phase: 0.75, freq: 4.2, amp: 28, stagger: 0.02 },
+    { side:  1, pal: PALETTES.gold,  ax:  0.66, ay:  0.28, fanY:  0.04, reach: 0.92, maxW: 40, phase: 2.15, freq: 3.9, amp: 26, stagger: 0.07 },
+    { side:  1, pal: PALETTES.leaf,  ax:  0.62, ay:  0.38, fanY:  0.40, reach: 0.86, maxW: 38, phase: 3.55, freq: 3.7, amp: 24, stagger: 0.12 }
+  ];
+
+  var cw = 0, ch = 0, dpr = 1;
+  var inView = false;
+  var rafId = 0;
   var flicked = false;
   var flickTimer = 0;
+  var lastRaw = -1;
 
-  function update() {
-    raf = 0;
+  function resize() {
+    var rect = risingStage.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cw = Math.max(320, Math.round(rect.width));
+    ch = Math.max(260, Math.round(rect.height));
+    canvas.width = Math.round(cw * dpr);
+    canvas.height = Math.round(ch * dpr);
+  }
+
+  function lerpRgb(a, b, t) {
+    var r = Math.round(a[0] + (b[0] - a[0]) * t);
+    var g = Math.round(a[1] + (b[1] - a[1]) * t);
+    var bl = Math.round(a[2] + (b[2] - a[2]) * t);
+    return 'rgb(' + r + ',' + g + ',' + bl + ')';
+  }
+
+  // Evaluate cubic Bezier point
+  function bez(p0, p1, p2, p3, t) {
+    var mt = 1 - t, mt2 = mt * mt, t2 = t * t;
+    return mt2 * mt * p0 + 3 * mt2 * t * p1 + 3 * mt * t2 * p2 + t2 * t * p3;
+  }
+
+  // Natural palm-leaf taper: slender at medallion (u=0) -> broad dramatic flare near outer end (u=0.80) -> graceful pointed leaf tip (u=1)
+  function leafWidth(u, maxW) {
+    if (u <= 0) return 3;
+    var grow = 0.14 + 0.86 * Math.pow(u, 1.28);
+    var tip = u > 0.80 ? Math.pow(clamp((1 - u) / 0.20, 0, 1), 0.72) : 1;
+    return maxW * grow * tip;
+  }
+
+  function drawRibbon(rb, cx, cy, R, flowP, time, pass) {
+    // Curve-following retraction: uMax shrinks smoothly from 1 -> 0 along the curve!
+    var localFlow = easeInOut(clamp((flowP - rb.stagger) / (1 - rb.stagger), 0, 1));
+    var uMax = 1 - localFlow;
+    if (uMax <= 0.015) return;
+
+    var side = rb.side;
+    var mobileScale = cw < 720 ? 0.66 : 1;
+    var maxW = rb.maxW * mobileScale;
+    var spanX = (cw * 0.52) * rb.reach;
+    var spanY = Math.min(ch * 0.44, 210);
+
+    // Live anchor inside medallion rim
+    var x0 = cx + rb.ax * R;
+    var y0 = cy + rb.ay * R;
+
+    // Sweeping organic S-curve control points fanning wide toward viewport edge
+    var x3 = cx + side * (R * 0.45 + spanX);
+    var y3 = clamp(cy + rb.fanY * spanY, 36, ch - 26);
+
+    var x1 = x0 + side * spanX * 0.34;
+    var y1 = y0 + rb.fanY * spanY * 0.25 - side * 34;
+
+    var x2 = x0 + side * spanX * 0.70;
+    var y2 = y3 - rb.fanY * spanY * 0.18 + side * 42;
+
+    var steps = 54;
+    var pts = [];
+    var flutter = 1 - localFlow * 0.75;
+    // Flow phase pulls waves smoothly INWARD toward the medallion as user scrolls!
+    var flowWaveShift = localFlow * 5.5;
+
+    for (var i = 0; i <= steps; i++) {
+      var frac = i / steps;
+      var u = frac * uMax; // 0 (inside logo) -> uMax (outer tip)
+      var bx = bez(x0, x1, x2, x3, u);
+      var by = bez(y0, y1, y2, y3, u);
+
+      // Travelling breeze wave along the spine (0 at anchor, lush toward outer tip)
+      var env = Math.pow(u, 1.22);
+      var wave = Math.sin(u * rb.freq - time * 1.85 + flowWaveShift + rb.phase) * rb.amp * mobileScale * env * flutter;
+      var wave2 = Math.cos(u * (rb.freq * 0.65) - time * 1.15 + rb.phase) * (rb.amp * 0.35) * mobileScale * env * flutter;
+
+      // Keep ribbons cleanly above the bottom horizon so they never collide with the headline
+      var px = bx + wave2 * 0.35 * side;
+      var py = clamp(by + wave, 14, ch - 12);
+
+      // 3D ribbon twist along spine (creates authentic sunlit face / shaded curl)
+      var twist = u * 3.4 - time * 0.9 + rb.phase + flowWaveShift * 0.4;
+      var cosT = Math.cos(twist);
+      var twistWidthFactor = 0.56 + 0.44 * Math.abs(cosT);
+
+      // Map width using 'frac' near the tip so the outer tip ALWAYS keeps its gorgeous pointed leaf silhouette even while retracting!
+      var w = leafWidth(u, maxW) * (frac > 0.84 ? Math.pow(clamp((1 - frac) / 0.16, 0, 1), 0.7) : 1) * twistWidthFactor;
+
+      pts.push({ x: px, y: py, w: w, cosT: cosT, u: u });
+    }
+
+    // Compute smooth perpendicular normals along spine
+    var leftEdge = [], rightEdge = [];
+    for (var j = 0; j < pts.length; j++) {
+      var prev = pts[j > 0 ? j - 1 : j];
+      var next = pts[j < pts.length - 1 ? j + 1 : j];
+      var dx = next.x - prev.x;
+      var dy = next.y - prev.y;
+      var d = Math.hypot(dx, dy) || 1;
+      var nx = -dy / d;
+      var ny = dx / d;
+      var hw = pts[j].w * 0.5;
+      leftEdge.push({ x: pts[j].x + nx * hw, y: pts[j].y + ny * hw, nx: nx, ny: ny, hw: hw });
+      rightEdge.push({ x: pts[j].x - nx * hw, y: pts[j].y - ny * hw });
+    }
+
+    var alpha = uMax < 0.18 ? clamp(uMax / 0.18, 0, 1) : 1;
+
+    if (pass === 'shadow') {
+      ctx.save();
+      ctx.globalAlpha = 0.13 * alpha;
+      ctx.fillStyle = '#4A2B10';
+      ctx.beginPath();
+      ctx.moveTo(leftEdge[0].x, leftEdge[0].y + 12);
+      for (var s1 = 1; s1 < leftEdge.length; s1++) ctx.lineTo(leftEdge[s1].x, leftEdge[s1].y + 12);
+      for (var s2 = rightEdge.length - 1; s2 >= 0; s2--) ctx.lineTo(rightEdge[s2].x, rightEdge[s2].y + 12);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+      return;
+    }
+
+    // Main 3D shaded ribbon quads
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    var pal = rb.pal;
+    for (var q = 0; q < pts.length - 1; q++) {
+      var cT = (pts[q].cosT + pts[q + 1].cosT) * 0.5;
+      var shade = cT >= 0 ? lerpRgb(pal.mid, pal.hi, cT * 0.72) : lerpRgb(pal.mid, pal.lo, -cT * 0.78);
+      var edgeShade = cT >= 0 ? lerpRgb(pal.mid, pal.lo, 0.35) : lerpRgb(pal.lo, pal.mid, 0.25);
+
+      var l0 = leftEdge[q], l1 = leftEdge[q + 1];
+      var r0 = rightEdge[q], r1 = rightEdge[q + 1];
+
+      // Transverse gradient across ribbon width for authentic cylindrical palm-leaf volume
+      var grad = ctx.createLinearGradient(l0.x, l0.y, r0.x, r0.y);
+      grad.addColorStop(0, edgeShade);
+      grad.addColorStop(0.32, shade);
+      grad.addColorStop(0.68, lerpRgb(pal.mid, pal.hi, Math.max(0, cT * 0.45)));
+      grad.addColorStop(1, edgeShade);
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(l0.x, l0.y);
+      ctx.lineTo(l1.x, l1.y);
+      ctx.lineTo(r1.x, r1.y);
+      ctx.lineTo(r0.x, r0.y);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // Fine longitudinal palm-leaf fiber veins along the ribbon
+    var offsets = [-0.62, -0.30, 0.0, 0.30, 0.62];
+    offsets.forEach(function (of, oi) {
+      ctx.beginPath();
+      for (var k = 0; k < pts.length; k++) {
+        var fx = pts[k].x + leftEdge[k].nx * (leftEdge[k].hw * of);
+        var fy = pts[k].y + leftEdge[k].ny * (leftEdge[k].hw * of);
+        if (k === 0) ctx.moveTo(fx, fy);
+        else ctx.lineTo(fx, fy);
+      }
+      ctx.strokeStyle = oi % 2 === 0 ? 'rgba(255,244,218,0.22)' : 'rgba(42,18,6,0.16)';
+      ctx.lineWidth = 0.85;
+      ctx.stroke();
+    });
+
+    // Crisp organic outer edge hairlines
+    ctx.beginPath();
+    ctx.moveTo(leftEdge[0].x, leftEdge[0].y);
+    for (var e1 = 1; e1 < leftEdge.length; e1++) ctx.lineTo(leftEdge[e1].x, leftEdge[e1].y);
+    ctx.strokeStyle = 'rgba(60,28,8,0.26)';
+    ctx.lineWidth = 0.9;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(rightEdge[0].x, rightEdge[0].y);
+    for (var e2 = 1; e2 < rightEdge.length; e2++) ctx.lineTo(rightEdge[e2].x, rightEdge[e2].y);
+    ctx.strokeStyle = 'rgba(60,28,8,0.22)';
+    ctx.lineWidth = 0.9;
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  function frame(now) {
+    rafId = 0;
+    if (!inView) return;
+
     var r = runway.getBoundingClientRect();
     var vh = window.innerHeight || 800;
     var vw = window.innerWidth || 1280;
     var stickyH = Math.max(520, vh - 60);
     var travel = Math.max(1, runway.offsetHeight - stickyH);
-
-    // progress 0 when runway top hits sticky top (60px), 1 when runway finishes scrolling
     var raw = clamp((60 - r.top) / travel, 0, 1);
 
-    // ── 1. Rising Sun Medallion: ~80% screen half-circle -> ~25% centered full circle ──
-    // Medallion rests anchored at bottom: 18px of risingStage (so center is baseSize/2 + 18px above horizon).
-    // At p=0: push center down by (baseSize/2 + 18px) so center sits RIGHT ON the horizon line (exactly 50% showing!)
-    // At p=1: curY = 0, scale = 1 -> full crisp round medallion sitting 18px above headline, well below navbar!
-    var baseSize = medallion.offsetHeight || 220;
-    var targetBig = Math.min(vw * 0.78, vh * 0.80);
-    var startScale = clamp(targetBig / baseSize, 1.6, 3.4);
+    // 1. Update Rising Sun Medallion (~80% half-circle -> ~25% centered full circle)
+    if (Math.abs(raw - lastRaw) > 0.0005 || lastRaw < 0) {
+      lastRaw = raw;
+      var baseSize = medallion.offsetHeight || 220;
+      var targetBig = Math.min(vw * 0.78, vh * 0.80);
+      var startScale = clamp(targetBig / baseSize, 1.6, 3.4);
+      var riseP = easeOutCubic(clamp(raw / 0.84, 0, 1));
+      var curScale = startScale + (1 - startScale) * riseP;
+      var startShiftY = (baseSize * 0.5) + 22;
+      var curY = startShiftY * (1 - riseP);
 
-    var riseP = easeOutCubic(clamp(raw / 0.84, 0, 1));
-    var curScale = startScale + (1 - startScale) * riseP;
-    var startShiftY = (baseSize * 0.5) + 22;
-    var curY = startShiftY * (1 - riseP);
-
-    medallion.style.transform = 'translate3d(-50%,' + curY.toFixed(1) + 'px,0) scale(' + curScale.toFixed(4) + ')';
-
-    // ── 2. Photorealistic 3-color woven palm-leaf ribbons: flutter outside -> glide into logo ──
-    var flowP = easeInOut(clamp((raw - 0.06) / 0.76, 0, 1));
-    stage.style.setProperty('--flutter', (1 - flowP).toFixed(3));
-
-    var pullX = flowP * 680;
-    var pullY = flowP * 14;
-    var scaleY = 1 - flowP * 0.42;
-    var wingOp = flowP > 0.80 ? (1 - (flowP - 0.80) / 0.20) : 1;
-
-    if (wingL) {
-      wingL.style.transform = 'translate(' + pullX.toFixed(1) + 'px,' + pullY.toFixed(1) + 'px) scaleY(' + scaleY.toFixed(3) + ')';
-      wingL.style.opacity = clamp(wingOp, 0, 1).toFixed(3);
-    }
-    if (wingR) {
-      wingR.style.transform = 'translate(' + (-pullX).toFixed(1) + 'px,' + (-pullY).toFixed(1) + 'px) scaleY(' + scaleY.toFixed(3) + ')';
-      wingR.style.opacity = clamp(wingOp, 0, 1).toFixed(3);
+      medallion.style.transform = 'translate3d(-50%,' + curY.toFixed(1) + 'px,0) scale(' + curScale.toFixed(4) + ')';
     }
 
-    // Inner painted ribbons inside medallion reveal seamlessly as outer palm-leaf strips draw home
-    var veilOp = (1 - easeInOut(clamp((raw - 0.22) / 0.54, 0, 1))) * 0.86;
-    innerMasks.forEach(function (m) {
-      m.style.opacity = clamp(veilOp, 0, 1).toFixed(3);
-    });
+    // 2. Render live 3D Canvas Palm-Leaf Ribbons anchored to medallion
+    var flowP = clamp((raw - 0.04) / 0.80, 0, 1);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, cw, ch);
 
-    // ── 3. Upon docking: Pla Tapian fish flicks & lifts its head proudly! ──
+    if (flowP < 0.995) {
+      var sr = risingStage.getBoundingClientRect();
+      var mr = medallion.getBoundingClientRect();
+      var cx = (mr.left + mr.width * 0.5) - sr.left;
+      var cy = (mr.top + mr.height * 0.5) - sr.top;
+      var R = mr.width * 0.5;
+      var tSec = now * 0.001;
+
+      // Soft warm shadow pass first, then 3D textured palm-leaf ribbon pass
+      for (var i = 0; i < RIBBONS.length; i++) drawRibbon(RIBBONS[i], cx, cy, R, flowP, tSec, 'shadow');
+      for (var j = 0; j < RIBBONS.length; j++) drawRibbon(RIBBONS[j], cx, cy, R, flowP, tSec, 'body');
+    }
+
+    // 3. Upon docking: Pla Tapian fish flicks & lifts its head proudly!
     if (raw >= 0.86 && !flicked) {
       flicked = true;
       stage.classList.add('is-docked');
@@ -97,13 +297,31 @@
       flicked = false;
       stage.classList.remove('is-docked', 'is-flicking');
     }
+
+    // Keep animating gentle wind physics ONLY while ribbons are visible & section is in viewport!
+    if (flowP < 0.995 && inView) {
+      rafId = requestAnimationFrame(frame);
+    }
   }
 
-  function requestUpdate() {
-    if (!raf) raf = requestAnimationFrame(update);
+  function wake() {
+    if (!rafId && inView) rafId = requestAnimationFrame(frame);
   }
 
-  addEventListener('scroll', requestUpdate, { passive: true });
-  addEventListener('resize', requestUpdate, { passive: true });
-  update();
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        inView = e.isIntersecting;
+        if (inView) { resize(); wake(); }
+      });
+    }, { threshold: 0.01 });
+    io.observe(runway);
+  } else {
+    inView = true;
+  }
+
+  addEventListener('scroll', wake, { passive: true });
+  addEventListener('resize', function () { resize(); lastRaw = -1; wake(); }, { passive: true });
+  resize();
+  wake();
 })();

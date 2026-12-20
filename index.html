@@ -53,6 +53,14 @@
    "image": "https://plasomhom-site.holyboom18.workers.dev/media/logo-clean-400.png",
    "slogan": "หอม อร่อย รสพื้นบ้าน",
    "telephone": "+66946656255",
+   "knowsAbout": [
+    "ปลาส้ม",
+    "ปลาส้มปลาตะเพียนทั้งตัว",
+    "วิธีทอดปลาส้มไม่ติดกระทะ",
+    "วิธีเก็บรักษาปลาส้ม",
+    "อาหารหมักพื้นบ้านไทย",
+    "Pla Som (Thai fermented silver barb)"
+   ],
    "areaServed": {
     "@type": "Country",
     "name": "TH"
@@ -95,7 +103,16 @@
    "about": {
     "@id": "https://plasomhom-site.holyboom18.workers.dev/#org"
    },
-   "dateModified": "2026-12-06",
+   "dateModified": "2026-12-20",
+   "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+     "#facts",
+     "#products",
+     ".summary",
+     "#faq"
+    ]
+   },
    "mainEntity": [
     {
      "@id": "https://plasomhom-site.holyboom18.workers.dev/#trial-set"
@@ -130,8 +147,14 @@
   {
    "@type": "Product",
    "@id": "https://plasomhom-site.holyboom18.workers.dev/#trial-set",
+   "sku": "PSH-TRIAL-3",
    "name": "ชุดลองชิม ปลาส้มปลาตะเพียนทั้งตัว สูตรบ้านเรา (3 ตัว · ~800 กรัม)",
-   "description": "ปลาส้มปลาตะเพียนเป็นตัวทั้งตัว (ไม่หั่นชิ้น) สูตรบ้านเรา แพ็กสุญญากาศ ชุดลองชิม 3 ตัว น้ำหนักเฉลี่ยประมาณ 800 กรัม อาจอ่อนหรือแก่เล็กน้อยตามขนาดปลาธรรมชาติ",
+   "description": "ปลาส้มปลาตะเพียนเป็นตัวทั้งตัว (ไม่หั่นชิ้น) สูตรบ้านเรา แพ็กสุญญากาศสะอาด คัดมือทุกแพ็ก ชุดลองชิม 3 ตัว น้ำหนักเฉลี่ยประมาณ 800 กรัม อาจอ่อนหรือแก่เล็กน้อยตามขนาดปลาธรรมชาติ",
+   "image": [
+    "https://plasomhom-site.holyboom18.workers.dev/media/plated.jpg",
+    "https://plasomhom-site.holyboom18.workers.dev/media/family.jpg",
+    "https://plasomhom-site.holyboom18.workers.dev/media/lime.jpg"
+   ],
    "category": "อาหารหมักดอง > ปลาส้ม",
    "brand": {
     "@type": "Brand",
@@ -164,10 +187,17 @@
     "@type": "Offer",
     "price": "239",
     "priceCurrency": "THB",
+    "priceValidUntil": "2027-12-31",
     "availability": "https://schema.org/InStock",
+    "itemCondition": "https://schema.org/NewCondition",
     "url": "https://shop.line.me/@406mldzx",
     "seller": {
      "@id": "https://plasomhom-site.holyboom18.workers.dev/#org"
+    },
+    "hasMerchantReturnPolicy": {
+     "@type": "MerchantReturnPolicy",
+     "applicableCountry": "TH",
+     "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
     },
     "shippingDetails": [
      {
@@ -181,6 +211,21 @@
       "shippingDestination": {
        "@type": "DefinedRegion",
        "addressCountry": "TH"
+      },
+      "deliveryTime": {
+       "@type": "ShippingDeliveryTime",
+       "handlingTime": {
+        "@type": "QuantitativeValue",
+        "minValue": 0,
+        "maxValue": 1,
+        "unitCode": "DAY"
+       },
+       "transitTime": {
+        "@type": "QuantitativeValue",
+        "minValue": 1,
+        "maxValue": 3,
+        "unitCode": "DAY"
+       }
       }
      },
      {
@@ -194,6 +239,21 @@
       "shippingDestination": {
        "@type": "DefinedRegion",
        "addressCountry": "TH"
+      },
+      "deliveryTime": {
+       "@type": "ShippingDeliveryTime",
+       "handlingTime": {
+        "@type": "QuantitativeValue",
+        "minValue": 0,
+        "maxValue": 1,
+        "unitCode": "DAY"
+       },
+       "transitTime": {
+        "@type": "QuantitativeValue",
+        "minValue": 1,
+        "maxValue": 2,
+        "unitCode": "DAY"
+       }
       }
      }
     ]
@@ -202,8 +262,14 @@
   {
    "@type": "Product",
    "@id": "https://plasomhom-site.holyboom18.workers.dev/#promo-3pack",
+   "sku": "PSH-PROMO-9",
    "name": "โปร 3 แพ็ก ปลาส้มปลาตะเพียนทั้งตัว สูตรบ้านเรา (9 ตัว · ~2.4 กก.)",
-   "description": "ปลาส้มปลาตะเพียนทั้งตัว รวม 3 แพ็ก 9 ตัว น้ำหนักเฉลี่ยประมาณ 2.4 กิโลกรัม เฉลี่ยประมาณ 67 บาทต่อตัว ส่งฟรีเฉพาะ Flash Express เมื่อเก็บและใช้คูปอง FREE599 บน LINE MyShop (ไม่รวมขนส่งแช่เย็น NIM Express 110 บาท)",
+   "description": "ปลาส้มปลาตะเพียนทั้งตัว รวม 3 แพ็ก 9 ตัว น้ำหนักเฉลี่ยประมาณ 2.4 กิโลกรัม เฉลี่ยประมาณ 67 บาทต่อตัว ประหยัด 118 บาทก่อนค่าส่ง ส่งฟรีเฉพาะ Flash Express เมื่อเก็บและใช้คูปอง FREE599 บน LINE MyShop (ไม่รวมขนส่งแช่เย็น NIM Express 110 บาท)",
+   "image": [
+    "https://plasomhom-site.holyboom18.workers.dev/media/plated.jpg",
+    "https://plasomhom-site.holyboom18.workers.dev/media/family.jpg",
+    "https://plasomhom-site.holyboom18.workers.dev/media/lime.jpg"
+   ],
    "category": "อาหารหมักดอง > ปลาส้ม",
    "brand": {
     "@type": "Brand",
@@ -236,24 +302,126 @@
     "@type": "Offer",
     "price": "599",
     "priceCurrency": "THB",
+    "priceValidUntil": "2027-12-31",
     "availability": "https://schema.org/InStock",
+    "itemCondition": "https://schema.org/NewCondition",
     "url": "https://shop.line.me/@406mldzx",
     "seller": {
      "@id": "https://plasomhom-site.holyboom18.workers.dev/#org"
     },
-    "shippingDetails": {
-     "@type": "OfferShippingDetails",
-     "name": "ส่งแช่เย็น NIM Express",
-     "shippingRate": {
-      "@type": "MonetaryAmount",
-      "value": "110",
-      "currency": "THB"
+    "hasMerchantReturnPolicy": {
+     "@type": "MerchantReturnPolicy",
+     "applicableCountry": "TH",
+     "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+    },
+    "shippingDetails": [
+     {
+      "@type": "OfferShippingDetails",
+      "name": "ส่งฟรี Flash Express ด้วยคูปอง FREE599",
+      "shippingRate": {
+       "@type": "MonetaryAmount",
+       "value": "0",
+       "currency": "THB"
+      },
+      "shippingDestination": {
+       "@type": "DefinedRegion",
+       "addressCountry": "TH"
+      },
+      "deliveryTime": {
+       "@type": "ShippingDeliveryTime",
+       "handlingTime": {
+        "@type": "QuantitativeValue",
+        "minValue": 0,
+        "maxValue": 1,
+        "unitCode": "DAY"
+       },
+       "transitTime": {
+        "@type": "QuantitativeValue",
+        "minValue": 1,
+        "maxValue": 3,
+        "unitCode": "DAY"
+       }
+      }
      },
-     "shippingDestination": {
-      "@type": "DefinedRegion",
-      "addressCountry": "TH"
+     {
+      "@type": "OfferShippingDetails",
+      "name": "ส่งแช่เย็น NIM Express",
+      "shippingRate": {
+       "@type": "MonetaryAmount",
+       "value": "110",
+       "currency": "THB"
+      },
+      "shippingDestination": {
+       "@type": "DefinedRegion",
+       "addressCountry": "TH"
+      },
+      "deliveryTime": {
+       "@type": "ShippingDeliveryTime",
+       "handlingTime": {
+        "@type": "QuantitativeValue",
+        "minValue": 0,
+        "maxValue": 1,
+        "unitCode": "DAY"
+       },
+       "transitTime": {
+        "@type": "QuantitativeValue",
+        "minValue": 1,
+        "maxValue": 2,
+        "unitCode": "DAY"
+       }
+      }
      }
+    ]
+   }
+  },
+  {
+   "@type": "Recipe",
+   "@id": "https://plasomhom-site.holyboom18.workers.dev/#recipe-fry",
+   "name": "วิธีทอดปลาส้มปลาตะเพียนทั้งตัว ชุบไข่ ไม่ติดกระทะ (สูตรบ้านเรา)",
+   "description": "เคล็ดลับทอดปลาส้มปลาตะเพียนทั้งตัวให้เหลืองกรอบ หนังไม่หลุด และไม่ติดกระทะ ด้วยวิธีซับหมาด ชุบไข่ไก่และหยอดไข่ลงในท้องปลา แล้วทอดไฟกลาง",
+   "inLanguage": "th",
+   "image": [
+    "https://plasomhom-site.holyboom18.workers.dev/media/plated.jpg",
+    "https://plasomhom-site.holyboom18.workers.dev/media/steps.jpg"
+   ],
+   "author": {
+    "@id": "https://plasomhom-site.holyboom18.workers.dev/#org"
+   },
+   "prepTime": "PT3M",
+   "cookTime": "PT8M",
+   "totalTime": "PT11M",
+   "recipeYield": "1 ตัว (เสิร์ฟ 2-3 ท่าน)",
+   "recipeCategory": "อาหารไทยพื้นบ้าน",
+   "recipeCuisine": "Thai",
+   "keywords": "วิธีทอดปลาส้ม, ทอดปลาส้มไม่ให้ติดกระทะ, ปลาส้มปลาตะเพียนทอดชุบไข่, ปลาส้มหอม บ้านเรา",
+   "recipeIngredient": [
+    "ปลาส้มปลาตะเพียนทั้งตัว ปลาส้มหอม บ้านเรา 1 ตัว",
+    "ไข่ไก่ 1 ฟอง (ตีให้เข้ากันสำหรับชุบและหยอดในท้องปลา)",
+    "น้ำมันพืชสำหรับทอด",
+    "หอมแดงซอย พริกสด และมะนาว สำหรับเสิร์ฟเคียง"
+   ],
+   "recipeInstructions": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "name": "ซับตัวปลาให้หมาด",
+     "text": "ใช้กระดาษซับอาหารซับน้ำและข้าวหมักส่วนเกินบนตัวปลาส้มให้หมาดก่อนทอด เพื่อลดน้ำมันกระเด็น"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "name": "ชุบไข่และหยอดไข่ในท้องปลา",
+     "text": "ตีไข่ไก่ให้เข้ากัน ชุบให้ทั่วตัวปลา พร้อมหยอดไข่ไก่ลงในท้องปลา ช่วยเคลือบหนังปลาให้กรอบสวยและไม่ติดกระทะ"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "name": "ทอดไฟกลางจนเหลืองกรอบทั่วถึง",
+     "text": "วางลงกระทะด้วยไฟกลาง ปล่อยให้ด้านล่างเซ็ตตัวเหลืองหอมก่อนแล้วค่อยพลิกกลับด้านทีเดียว ทอดจนสุกทั่วถึง เสิร์ฟคู่ข้าวสวยร้อนๆ บีบมะนาว หอมแดง และพริกสด"
     }
+   ],
+   "video": {
+    "@id": "https://plasomhom-site.holyboom18.workers.dev/#video-how-to-fry"
    }
   },
   {
@@ -372,6 +540,30 @@
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "ติดต่อได้ทาง LINE Official Account @plasomhom (https://lin.ee/y8t00CV) หน้าร้าน LINE MyShop (https://shop.line.me/@406mldzx) หรือโทร 094-665-6255 เวลา 08:00–20:00 น."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ปลาส้มมีฟองอากาศในถุงเสียไหม กินได้ไหม?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ไม่เสียและทานได้ปลอดภัยค่ะ ฟองอากาศในถุงสุญญากาศเป็นเรื่องปกติที่เกิดขึ้นจากการหมักตามธรรมชาติของปลาส้ม (จุลินทรีย์แลคติกสร้างก๊าซระหว่างหมัก) โดยเฉพาะเมื่อวางนอกตู้เย็นเพื่อเพิ่มความเปรี้ยวประมาณ 2 วัน เมื่อได้ความเปรี้ยวที่ชอบแล้วให้นำเข้าตู้เย็นหรือช่องแช่แข็งได้เลยค่ะ"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ทอดปลาส้มยังไงไม่ให้ติดกระทะ และไม่ให้หนังหลุด?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "เคล็ดลับคือซับตัวปลาให้หมาดก่อนทอด ตีไข่ไก่ชุบทั่วตัวพร้อมหยอดไข่ลงในท้องปลา แล้วทอดด้วยไฟกลางโดยรอให้ขอบปลาเหลืองเซ็ตตัวก่อนค่อยพลิกกลับด้านทีเดียว หนังปลาจะเหลืองกรอบสวยและไม่ติดกระทะค่ะ"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ซื้อปลาส้มออนไลน์เจ้าไหนดี ปลาส้มหอม บ้านเรา ต่างจากทั่วไปอย่างไร?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ปลาส้มหอม บ้านเรา คัดเฉพาะปลาตะเพียนเป็นตัวทั้งตัว (ไม่หั่นชิ้น) สูตรบ้านเรา ซีลแพ็กสุญญากาศสะอาดไร้กลิ่นรบกวนระหว่างขนส่ง แพ็กละ 3 ตัว (~800 กรัม) เลือกได้ทั้งส่งด่วน Flash Express 40 บาท หรือรถแช่เย็น NIM Express 110 บาท และมีโปร 3 แพ็ก 9 ตัว 599 บาท ส่งฟรี Flash ด้วยคูปอง FREE599 ค่ะ"
      }
     }
    ]
@@ -1303,6 +1495,9 @@ footer a:hover{color:#FFF4DC}
       <div class="card qa" data-reveal><h3>ปลาส้มหอม บ้านเรา จัดส่งวันไหน ตัดรอบกี่โมง?</h3><p>ร้านจัดส่งวันจันทร์–เสาร์ ตัดรอบ 12:00 น. เลือกขนส่งได้ 2 แบบ คือส่งด่วน Flash Express หรือส่งแช่เย็น NIM Express</p></div>
       <div class="card qa" data-reveal><h3>คูปอง FREE599 ใช้อย่างไร?</h3><p>คูปอง FREE599 ใช้กับโปร 3 แพ็ก ราคา 599 บาท โดยเก็บและใช้คูปองบน LINE MyShop จะได้ส่งฟรีเฉพาะ Flash Express ไม่รวมขนส่งแช่เย็น NIM Express ซึ่งมีค่าส่ง 110 บาท</p></div>
       <div class="card qa" data-reveal><h3>ติดต่อร้านปลาส้มหอม บ้านเราได้ทางไหน?</h3><p>ติดต่อได้ทาง LINE Official Account <a href="https://lin.ee/y8t00CV" rel="noopener">@plasomhom</a> หน้าร้าน <a href="https://shop.line.me/@406mldzx" rel="noopener">LINE MyShop</a> หรือโทร <a href="tel:+66946656255">094-665-6255</a> เวลา 08:00–20:00 น.</p></div>
+      <div class="card qa" data-reveal><h3>ปลาส้มมีฟองอากาศในถุงเสียไหม กินได้ไหม?</h3><p>ไม่เสียและทานได้ปลอดภัยค่ะ ฟองอากาศในถุงสุญญากาศเป็นเรื่องปกติที่เกิดขึ้นจากการหมักตามธรรมชาติของปลาส้ม โดยเฉพาะเมื่อวางนอกตู้เย็นเพื่อเพิ่มความเปรี้ยวประมาณ 2 วัน เมื่อได้ความเปรี้ยวที่ชอบแล้วให้นำเข้าตู้เย็นหรือช่องแช่แข็งได้เลยค่ะ</p></div>
+      <div class="card qa" data-reveal><h3>ทอดปลาส้มยังไงไม่ให้ติดกระทะ และไม่ให้หนังหลุด?</h3><p>เคล็ดลับคือซับตัวปลาให้หมาดก่อนทอด ตีไข่ไก่ชุบทั่วตัวพร้อมหยอดไข่ลงในท้องปลา แล้วทอดด้วยไฟกลางโดยรอให้ขอบปลาเหลืองเซ็ตตัวก่อนค่อยพลิกกลับด้านทีเดียว หนังปลาจะเหลืองกรอบสวยและไม่ติดกระทะค่ะ</p></div>
+      <div class="card qa" data-reveal><h3>ซื้อปลาส้มออนไลน์เจ้าไหนดี ปลาส้มหอม บ้านเรา ต่างจากทั่วไปอย่างไร?</h3><p>ปลาส้มหอม บ้านเรา คัดเฉพาะปลาตะเพียนเป็นตัวทั้งตัว (ไม่หั่นชิ้น) สูตรบ้านเรา ซีลแพ็กสุญญากาศสะอาดไร้กลิ่นรบกวนระหว่างขนส่ง แพ็กละ 3 ตัว (~800 กรัม) เลือกได้ทั้งส่งด่วน Flash Express 40 บาท หรือรถแช่เย็น NIM Express 110 บาท และมีโปร 3 แพ็ก 9 ตัว 599 บาท ส่งฟรี Flash ด้วยคูปอง FREE599 ค่ะ</p></div>
     </div>
   </div>
 </section>
@@ -1412,7 +1607,7 @@ footer a:hover{color:#FFF4DC}
 
         <div class="ft-bottom">
           <span>ภาพเพื่อการโฆษณา สินค้าจริงอาจมีลักษณะต่างจากภาพ</span>
-          <span>ปรับปรุงข้อมูลล่าสุด <time datetime="2026-12-06">6 ธันวาคม 2569</time></span>
+          <span>ปรับปรุงข้อมูลล่าสุด <time datetime="2026-12-20">20 ธันวาคม 2569</time></span>
         </div>
       </div>
     </footer>

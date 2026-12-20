@@ -794,12 +794,20 @@ tbody th{font-weight:600;color:#FFF4DC}
 .brand{display:inline-flex;align-items:center;gap:10px}
 .logo{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 2px rgba(251,239,217,.35)}
 .hero-logo{width:clamp(92px,24vw,132px);height:auto;border-radius:50%;margin-bottom:16px;box-shadow:0 14px 40px rgba(0,0,0,.5),0 0 0 3px rgba(251,239,217,.5)}
-.final-logo-stage{position:relative;z-index:1;width:100%;height:210px;margin:0 auto 14px;--flutter:1}
+.final-runway{position:relative;height:195svh;background:linear-gradient(180deg,var(--cream),#F6E6C6)}
+.final-sticky{position:sticky;top:60px;height:calc(100svh - 60px);min-height:540px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:0 0 clamp(28px,5svh,56px)}
+.final-rising-stage{position:relative;flex:1;width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.final-logo-stage{position:relative;z-index:1;width:100%;height:clamp(176px,25svh,240px);margin:0 auto;--flutter:1}
 .final-logo-svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100vw,960px);max-width:none;height:auto;display:block;overflow:visible;pointer-events:none}
+.fl-medallion-mover{position:absolute;left:50%;top:50%;width:clamp(176px,25svh,240px);height:clamp(176px,25svh,240px);margin-left:calc(clamp(176px,25svh,240px) / -2);margin-top:calc(clamp(176px,25svh,240px) / -2);will-change:transform;z-index:2;pointer-events:none}
+.fl-medallion-mover svg{width:100%;height:100%;display:block;overflow:visible}
 @media (max-width:720px){
-  .final-logo-stage{height:184px}
+  .final-runway{height:170svh}
+  .final-logo-stage{height:clamp(150px,22svh,190px)}
+  .fl-medallion-mover{width:clamp(150px,22svh,190px);height:clamp(150px,22svh,190px);margin-left:calc(clamp(150px,22svh,190px) / -2);margin-top:calc(clamp(150px,22svh,190px) / -2)}
   .final-logo-svg{width:820px}
 }
+.final-copy{position:relative;z-index:3;padding-top:16px;background:linear-gradient(180deg,rgba(247,232,202,0) 0%,#F7E8CA 16px,#F6E6C6 100%)}
 .final h2,.final .sub,.final .cta{position:relative;z-index:2}
 .fl-medallion-shadow{filter:drop-shadow(0 16px 34px rgba(88,52,16,.24))}
 .fl-palm-wing{will-change:transform,opacity;transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 10px 14px rgba(88,52,16,.15))}
@@ -829,6 +837,9 @@ tbody th{font-weight:600;color:#FFF4DC}
   100%{transform:translate(0,0) rotate(0deg) scale(1,1)}
 }
 @media (prefers-reduced-motion:reduce){
+  .final-runway{height:auto}
+  .final-sticky{position:relative;top:0;height:auto;min-height:0;padding:72px 0}
+  .final-rising-stage{overflow:visible;margin-bottom:18px}
   .fl-palm-wing,.fl-inner-veil,.fl-fish-patch,.fl-fish-moving{display:none!important}
 }
 /* a still image always sits under each clip, so nothing is ever blank before the film starts */
@@ -1272,75 +1283,77 @@ footer .wrap{display:grid;gap:10px}
   </div>
 </section>
 
-<!-- ═════ FINAL CTA ═════ -->
-<section class="final" aria-labelledby="final-h">
-  <div class="wrap">
-    <div class="final-logo-stage" id="final-logo-stage">
-      <svg class="final-logo-svg" viewBox="0 0 1440 460" role="img" aria-label="โลโก้ร้านปลาส้มหอม บ้านเรา">
-        <defs>
-          <clipPath id="fl-circle-clip">
-            <circle cx="200" cy="200" r="196"/>
-          </clipPath>
-          <clipPath id="fl-fish-clip">
-            <path d="M126,104 C135,91 162,85 198,87 C220,88 234,96 243,107 C255,104 267,97 277,94 C277,105 275,114 274,118 C277,125 280,133 281,141 C268,139 256,135 246,132 C234,143 214,150 188,148 C160,146 137,133 128,116 C125,111 125,107 126,104 Z"/>
-          </clipPath>
-          <filter id="fl-patch-blur" x="-10%" y="-10%" width="120%" height="120%">
-            <feGaussianBlur stdDeviation="2.2"/>
-          </filter>
-          <!-- Clean center-split clip paths so each wing glides smoothly BEHIND the medallion with ZERO chopped outer edges -->
-          <clipPath id="fl-clip-left">
-            <rect x="-200" y="-140" width="920" height="740"/>
-          </clipPath>
-          <clipPath id="fl-clip-right">
-            <rect x="720" y="-140" width="920" height="740"/>
-          </clipPath>
-        </defs>
-
-        <!-- TOP-LEFT PHOTOREALISTIC 3-COLOR WOVEN PALM-LEAF RIBBONS (mirrored, tucked behind left of medallion) -->
-        <g clip-path="url(#fl-clip-left)">
-          <g class="fl-palm-wing" id="fl-wing-left">
-            <g class="fl-palm-sway-l">
-              <g transform="translate(716, -42) scale(-1, 1) rotate(-4)">
-                <image href="media/final-ribbon-palm-v2.webp" x="0" y="0" width="760" height="428" preserveAspectRatio="xMidYMid meet"/>
+<!-- ═════ FINAL CTA (Sticky Rising Medallion Finale) ═════ -->
+<section class="final-runway" id="final-runway" aria-labelledby="final-h">
+  <div class="final final-sticky">
+    <div class="final-rising-stage" id="final-rising-stage">
+      <div class="final-logo-stage" id="final-logo-stage">
+        <!-- Full-viewport photorealistic woven palm-leaf ribbon wings -->
+        <svg class="final-logo-svg" viewBox="0 0 1440 460" aria-hidden="true">
+          <defs>
+            <clipPath id="fl-clip-left">
+              <rect x="-200" y="-140" width="920" height="740"/>
+            </clipPath>
+            <clipPath id="fl-clip-right">
+              <rect x="720" y="-140" width="920" height="740"/>
+            </clipPath>
+          </defs>
+          <g clip-path="url(#fl-clip-left)">
+            <g class="fl-palm-wing" id="fl-wing-left">
+              <g class="fl-palm-sway-l">
+                <g transform="translate(716, -42) scale(-1, 1) rotate(-4)">
+                  <image href="media/final-ribbon-palm-v2.webp" x="0" y="0" width="760" height="428" preserveAspectRatio="xMidYMid meet"/>
+                </g>
               </g>
             </g>
           </g>
-        </g>
-
-        <!-- BOTTOM-RIGHT PHOTOREALISTIC 3-COLOR WOVEN PALM-LEAF RIBBONS (tucked behind bottom-right of medallion, clear of headline) -->
-        <g clip-path="url(#fl-clip-right)">
-          <g class="fl-palm-wing" id="fl-wing-right">
-            <g class="fl-palm-sway-r">
-              <g transform="translate(726, -6) rotate(2)">
-                <image href="media/final-ribbon-palm-v2.webp" x="0" y="0" width="760" height="428" preserveAspectRatio="xMidYMid meet"/>
+          <g clip-path="url(#fl-clip-right)">
+            <g class="fl-palm-wing" id="fl-wing-right">
+              <g class="fl-palm-sway-r">
+                <g transform="translate(726, -6) rotate(2)">
+                  <image href="media/final-ribbon-palm-v2.webp" x="0" y="0" width="760" height="428" preserveAspectRatio="xMidYMid meet"/>
+                </g>
               </g>
             </g>
           </g>
-        </g>
+        </svg>
 
-        <!-- Base Medallion centered at (720, 210), size 204x204 (local 0..400 * 0.51) -->
-        <g transform="translate(618, 108) scale(0.51)">
-          <g class="fl-medallion-shadow" clip-path="url(#fl-circle-clip)">
-            <image href="media/logo-clean-400.png" x="0" y="0" width="400" height="400"/>
-            <!-- Soft cream veil hiding inner painted ribbons until outer palm-leaf ribbons glide home -->
-            <path class="fl-inner-veil" d="M46,128 C76,94 114,98 158,140 L152,158 C110,132 78,136 52,166 Z" fill="#FDECD2" filter="url(#fl-patch-blur)" opacity="0.86"/>
-            <path class="fl-inner-veil" d="M120,338 C205,316 284,284 352,290 L346,326 C284,334 210,338 124,344 Z" fill="#FDECD2" filter="url(#fl-patch-blur)" opacity="0.86"/>
-            <!-- Cream under-patch shown ONLY during the fish flick -->
-            <path class="fl-fish-patch" d="M128,105 C137,93 162,87 197,89 C218,90 232,97 241,108 C253,105 265,99 275,96 C275,106 273,114 272,118 C275,125 278,132 279,139 C267,137 255,133 245,130 C233,141 213,148 188,146 C161,144 139,131 130,116 Z" fill="#FDECD2" filter="url(#fl-patch-blur)"/>
-            <!-- Animated Pla Tapian fish layer -->
-            <g class="fl-fish-moving">
-              <image href="media/logo-clean-400.png" x="0" y="0" width="400" height="400" clip-path="url(#fl-fish-clip)"/>
+        <!-- Rising Sun Medallion: 80% screen half-circle above text -> 25% centered full round medallion -->
+        <div class="fl-medallion-mover" id="fl-medallion-mover">
+          <svg viewBox="0 0 400 400" role="img" aria-label="โลโก้ร้านปลาส้มหอม บ้านเรา">
+            <defs>
+              <clipPath id="fl-circle-clip">
+                <circle cx="200" cy="200" r="196"/>
+              </clipPath>
+              <clipPath id="fl-fish-clip">
+                <path d="M126,104 C135,91 162,85 198,87 C220,88 234,96 243,107 C255,104 267,97 277,94 C277,105 275,114 274,118 C277,125 280,133 281,141 C268,139 256,135 246,132 C234,143 214,150 188,148 C160,146 137,133 128,116 C125,111 125,107 126,104 Z"/>
+              </clipPath>
+              <filter id="fl-patch-blur" x="-10%" y="-10%" width="120%" height="120%">
+                <feGaussianBlur stdDeviation="2.2"/>
+              </filter>
+            </defs>
+            <g class="fl-medallion-shadow" clip-path="url(#fl-circle-clip)">
+              <image href="media/logo-clean-1024.webp" x="0" y="0" width="400" height="400"/>
+              <path class="fl-inner-veil" d="M46,128 C76,94 114,98 158,140 L152,158 C110,132 78,136 52,166 Z" fill="#FDECD2" filter="url(#fl-patch-blur)" opacity="0.86"/>
+              <path class="fl-inner-veil" d="M120,338 C205,316 284,284 352,290 L346,326 C284,334 210,338 124,344 Z" fill="#FDECD2" filter="url(#fl-patch-blur)" opacity="0.86"/>
+              <path class="fl-fish-patch" d="M128,105 C137,93 162,87 197,89 C218,90 232,97 241,108 C253,105 265,99 275,96 C275,106 273,114 272,118 C275,125 278,132 279,139 C267,137 255,133 245,130 C233,141 213,148 188,146 C161,144 139,131 130,116 Z" fill="#FDECD2" filter="url(#fl-patch-blur)"/>
+              <g class="fl-fish-moving">
+                <image href="media/logo-clean-1024.webp" x="0" y="0" width="400" height="400" clip-path="url(#fl-fish-clip)"/>
+              </g>
             </g>
-          </g>
-        </g>
-      </svg>
+          </svg>
+        </div>
+      </div>
     </div>
-    <h2 class="display" id="final-h" data-reveal>ลองชิมปลาส้มปลาตะเพียนทั้งตัว เริ่มที่ 239 บาท</h2>
-    <p class="sub" style="margin-inline:auto" data-reveal>สั่งวันนี้ทาง LINE ร้านจัดส่งวันจันทร์–เสาร์ ตัดรอบ 12:00 น.</p>
-    <div class="cta" data-reveal>
-      <a class="btn btn-dark" href="https://shop.line.me/@406mldzx" rel="noopener">สั่งซื้อที่ LINE MyShop</a>
-      <a class="btn btn-line" href="https://lin.ee/y8t00CV" rel="noopener">แอดไลน์ @plasomhom</a>
-      <a class="btn btn-soft" href="tel:+66946656255">โทร 094-665-6255</a>
+
+    <div class="wrap final-copy">
+      <h2 class="display" id="final-h" data-reveal>ลองชิมปลาส้มปลาตะเพียนทั้งตัว เริ่มที่ 239 บาท</h2>
+      <p class="sub" style="margin-inline:auto" data-reveal>สั่งวันนี้ทาง LINE ร้านจัดส่งวันจันทร์–เสาร์ ตัดรอบ 12:00 น.</p>
+      <div class="cta" data-reveal>
+        <a class="btn btn-dark" href="https://shop.line.me/@406mldzx" rel="noopener">สั่งซื้อที่ LINE MyShop</a>
+        <a class="btn btn-line" href="https://lin.ee/y8t00CV" rel="noopener">แอดไลน์ @plasomhom</a>
+        <a class="btn btn-soft" href="tel:+66946656255">โทร 094-665-6255</a>
+      </div>
     </div>
   </div>
 </section>

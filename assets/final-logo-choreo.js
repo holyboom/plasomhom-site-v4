@@ -1,12 +1,20 @@
-/* Final Logo Choreography — ปลาส้มหอม บ้านเรา
- * Photorealistic 3-color woven palm-leaf ribbons (media/final-ribbon-palm-v2.webp)
- * flutter gracefully across the full viewport width outside the logo, then
- * physically glide ALL THE WAY INTO the medallion (clipped cleanly at medallion
- * center with zero sliced edges), triggering the Pla Tapian fish flick & head-lift.
+/* Final Logo Grand Finale Choreography — ปลาส้มหอม บ้านเรา
+ * 1. Starts at ~80% of screen size, half-submerged like a rising sun directly
+ *    above the bottom CTA headline (clipped cleanly at the horizon edge).
+ * 2. On scroll down through .final-runway, rises smoothly UPWARD and scales down
+ *    to a crisp full round medallion (~24-26% of screen) centered above the text.
+ * 3. Photorealistic 3-color woven palm-leaf ribbons flutter outside, then draw
+ *    smoothly INTO the medallion as it settles.
+ * 4. Upon docking, the Pla Tapian fish inside the logo flicks & lifts its head.
+ * 100% reversible, render-on-demand rAF, honors prefers-reduced-motion.
  */
 (function () {
+  var runway = document.getElementById('final-runway');
   var stage = document.getElementById('final-logo-stage');
-  if (!stage) return;
+  var risingStage = document.getElementById('final-rising-stage');
+  var medallion = document.getElementById('fl-medallion-mover');
+  if (!runway || !stage || !risingStage || !medallion) return;
+
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     stage.classList.add('is-docked');
     return;
@@ -17,6 +25,7 @@
   var innerMasks = [].slice.call(stage.querySelectorAll('.fl-inner-veil'));
 
   var clamp = function (v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; };
+  var easeOutCubic = function (t) { return 1 - Math.pow(1 - t, 3); };
   var easeInOut = function (t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
 
   var raf = 0;
@@ -25,23 +34,34 @@
 
   function update() {
     raf = 0;
-    var r = stage.getBoundingClientRect();
+    var r = runway.getBoundingClientRect();
     var vh = window.innerHeight || 800;
-    var docH = document.documentElement.scrollHeight;
-    var scrollY = window.scrollY || document.documentElement.scrollTop;
-    var remaining = docH - (scrollY + vh);
+    var vw = window.innerWidth || 1280;
+    var stickyH = Math.max(520, vh - 60);
+    var travel = Math.max(1, runway.offsetHeight - stickyH);
 
-    // Stay fanned out & fluttering while .final enters lower viewport,
-    // then physically draw both woven palm-leaf wings into the medallion over the last ~360px
-    var rawByRect = clamp((vh * 0.68 - r.top) / (vh * 0.44), 0, 1);
-    var rawByBottom = clamp(1 - remaining / 340, 0, 1);
-    var raw = Math.max(rawByRect * 0.85, rawByBottom);
-    if (remaining <= 6) raw = 1;
+    // progress 0 when runway top hits sticky top (60px), 1 when runway finishes scrolling
+    var raw = clamp((60 - r.top) / travel, 0, 1);
 
-    var flowP = easeInOut(clamp(raw / 0.88, 0, 1));
+    // ── 1. Rising Sun Medallion: ~80% screen half-circle -> ~25% centered full circle ──
+    var stageH = risingStage.clientHeight || 360;
+    var baseSize = stage.clientHeight || 210; // Resting medallion diameter (~24-26% of screen)
+    var targetBig = Math.min(vw * 0.80, vh * 0.82);
+    var startScale = clamp(targetBig / baseSize, 1.55, 3.6);
+
+    // At p=0: medallion center sits right at the bottom edge of risingStage (so ONLY top 50% shows above the headline!)
+    // At p=1: medallion center sits cleanly at vertical center of risingStage (full round circle!)
+    var riseP = easeOutCubic(clamp(raw / 0.86, 0, 1));
+    var curScale = startScale + (1 - startScale) * riseP;
+    var startShiftY = (stageH * 0.5) + (baseSize * startScale * 0.02);
+    var curY = startShiftY * (1 - riseP);
+
+    medallion.style.transform = 'translate3d(0,' + curY.toFixed(1) + 'px,0) scale(' + curScale.toFixed(4) + ')';
+
+    // ── 2. Photorealistic 3-color woven palm-leaf ribbons: flutter outside -> glide into logo ──
+    var flowP = easeInOut(clamp((raw - 0.08) / 0.78, 0, 1));
     stage.style.setProperty('--flutter', (1 - flowP).toFixed(3));
 
-    // Smooth physical pull-in: ribbons glide 680px straight into the medallion center (hidden behind medallion!)
     var pullX = flowP * 680;
     var pullY = flowP * 14;
     var scaleY = 1 - flowP * 0.42;
@@ -57,12 +77,12 @@
     }
 
     // Inner painted ribbons inside medallion reveal seamlessly as outer palm-leaf strips draw home
-    var veilOp = (1 - easeInOut(clamp((raw - 0.22) / 0.56, 0, 1))) * 0.86;
+    var veilOp = (1 - easeInOut(clamp((raw - 0.25) / 0.55, 0, 1))) * 0.86;
     innerMasks.forEach(function (m) {
       m.style.opacity = clamp(veilOp, 0, 1).toFixed(3);
     });
 
-    // When ribbons finish gliding home -> Pla Tapian fish flicks & lifts its head proudly!
+    // ── 3. Upon docking: Pla Tapian fish flicks & lifts its head proudly! ──
     if (raw >= 0.88 && !flicked) {
       flicked = true;
       stage.classList.add('is-docked');

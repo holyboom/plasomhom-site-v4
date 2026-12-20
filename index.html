@@ -1427,6 +1427,8 @@ footer a:hover{color:#FFF4DC}
         <img class="still" src="media/steps.jpg" width="720" height="1280" loading="lazy" decoding="async" alt="ซับตัวปลาส้มปลาตะเพียนให้หมาดด้วยกระดาษก่อนทอด">
         <video id="steps-film" muted loop playsinline preload="none" controls poster="media/steps.jpg"
                aria-label="วิดีโอสาธิต: ซับตัวปลาให้หมาด ชุบไข่และหยอดไข่ในท้องปลา แล้วทอดไฟกลางจนเหลือง">
+          <source data-src="media/steps.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'>
+          <source data-src="media/steps.hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L93.90"'>
           <source data-src="media/steps.mp4" type="video/mp4">
         </video>
         <div class="foley-pill" id="foley-pill" aria-hidden="true"><span class="f-dot"></span><span id="foley-label">ซับหมาดก่อนทอด · 00:00</span></div>
@@ -1727,7 +1729,7 @@ footer a:hover{color:#FFF4DC}
       motionOK=!matchMedia('(prefers-reduced-motion: reduce)').matches,
       hasIO='IntersectionObserver' in window,
       vids=[].slice.call(d.querySelectorAll('video'));
-  function arm(v){var s=v.querySelector('source[data-src]');if(s){s.src=s.getAttribute('data-src');s.removeAttribute('data-src');v.load();}}
+  function arm(v){var ss=v.querySelectorAll('source[data-src]');if(ss.length){ss.forEach(function(s){s.src=s.getAttribute('data-src');s.removeAttribute('data-src');});v.load();}}
   function go(v){
     v.muted=true;v.defaultMuted=true;v.playsInline=true;v.removeAttribute('controls');
     var p=v.play();if(p&&p.catch){p.catch(function(){});}

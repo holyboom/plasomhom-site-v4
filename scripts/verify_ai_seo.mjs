@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const BASE_URL = 'https://plasomhom-site.holyboom18.workers.dev';
+const BASE_URL = 'https://plasomhom.com';
 const LIVE = process.argv.includes('--live');
 
 const failures = [];

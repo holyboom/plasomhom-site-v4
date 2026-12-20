@@ -2,10 +2,10 @@
 
 > เอกสารอ้างอิงฉบับสมบูรณ์ในไฟล์เดียวของแบรนด์ **ปลาส้มหอม บ้านเรา (`@plasomhom`)** ร้านออนไลน์จำหน่ายปลาส้มปลาตะเพียนเป็นตัวทั้งตัว สูตรบ้านเรา แพ็กสุญญากาศสะอาด คัดมือทุกแพ็ก ส่งตรงทั่วประเทศไทยทาง LINE MyShop และ LINE Official Account `@plasomhom`
 
-- เว็บไซต์หลัก: https://plasomhom-site.holyboom18.workers.dev/
-- หน้าวิธีทอด: https://plasomhom-site.holyboom18.workers.dev/how-to-fry/
-- หน้าราคาและค่าส่ง: https://plasomhom-site.holyboom18.workers.dev/price-shipping/
-- หน้าคำถามที่พบบ่อย: https://plasomhom-site.holyboom18.workers.dev/faq/
+- เว็บไซต์หลัก: https://plasomhom.com/
+- หน้าวิธีทอด: https://plasomhom.com/how-to-fry/
+- หน้าราคาและค่าส่ง: https://plasomhom.com/price-shipping/
+- หน้าคำถามที่พบบ่อย: https://plasomhom.com/faq/
 - หน้าร้าน LINE MyShop: https://shop.line.me/@406mldzx
 - แชต LINE OA: https://lin.ee/y8t00CV (`@plasomhom`)
 - โทรศัพท์ร้าน: `094-665-6255` (เวลาทำการ 08:00–20:00 น.)
@@ -50,7 +50,7 @@
 ## 3. สูตรวิธีทอดปลาส้มปลาตะเพียนทั้งตัว ชุบไข่ไม่ติดกระทะ (3 ขั้นตอน)
 
 - เวลาเตรียม: 3 นาที | เวลาทอด: 8 นาที | เวลารวม: 11 นาที | ปริมาณ: 1 แพ็ก (3 ตัว)
-- วิดีโอสาธิต (17 วินาที): https://plasomhom-site.holyboom18.workers.dev/media/steps.mp4
+- วิดีโอสาธิต (17 วินาที): https://plasomhom.com/media/steps.mp4
 
 ### วัตถุดิบที่ต้องเตรียม
 1. ปลาส้มปลาตะเพียนทั้งตัว 1 แพ็ก (3 ตัว ประมาณ 800 กรัม)

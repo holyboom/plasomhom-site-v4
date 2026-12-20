@@ -5,9 +5,9 @@
 - สั่งซื้อ: [LINE MyShop](https://shop.line.me/@406mldzx)
 - แชตกับร้าน: [LINE @plasomhom](https://lin.ee/y8t00CV)
 - โทร: 094-665-6255 (08:00–20:00 น.)
-- หน้าเว็บ: https://plasomhom-site.holyboom18.workers.dev/
+- หน้าเว็บ: https://plasomhom.com/
 - ปรับปรุงข้อมูลล่าสุด: 2026-12-20
-- ไฟล์ข้อมูลฉบับเต็มสำหรับ AI: https://plasomhom-site.holyboom18.workers.dev/llms-full.txt
+- ไฟล์ข้อมูลฉบับเต็มสำหรับ AI: https://plasomhom.com/llms-full.txt
 
 ## สรุปข้อมูลร้าน
 

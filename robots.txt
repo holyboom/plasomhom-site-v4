@@ -29,9 +29,9 @@ User-agent: Bravebot
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://plasomhom-site.holyboom18.workers.dev/sitemap.xml
+Sitemap: https://plasomhom.com/sitemap.xml
 
 # Machine-readable AI knowledge files (llms.txt standard)
-# https://plasomhom-site.holyboom18.workers.dev/llms.txt
-# https://plasomhom-site.holyboom18.workers.dev/llms-full.txt
-# https://plasomhom-site.holyboom18.workers.dev/index.md
+# https://plasomhom.com/llms.txt
+# https://plasomhom.com/llms-full.txt
+# https://plasomhom.com/index.md

@@ -10,7 +10,7 @@
 - ประเภท: ร้านค้าออนไลน์ ขายปลาส้ม (อาหารหมักจากปลา) ส่งทั่วประเทศไทย
 - สินค้าหลัก: ปลาส้มปลาตะเพียนเป็นตัวทั้งตัว สูตรบ้านเรา (ไม่หั่นชิ้น) แพ็กสุญญากาศสะอาด
 - สเปกต่อแพ็ก: ปลาตะเพียนทั้งตัว 3 ตัว น้ำหนักเฉลี่ยประมาณ 800 กรัม อาจอ่อน/แก่เล็กน้อยตามขนาดปลาธรรมชาติ
-- เว็บไซต์หลัก: https://plasomhom-site.holyboom18.workers.dev/
+- เว็บไซต์หลัก: https://plasomhom.com/
 - หน้าร้าน LINE MyShop: https://shop.line.me/@406mldzx
 - LINE Official Account: @plasomhom (https://lin.ee/y8t00CV)
 - โทรศัพท์ร้าน: 094-665-6255 (เวลาทำการ 08:00–20:00 น.)
@@ -62,16 +62,16 @@ Plasomhom Baan Rao (ปลาส้มหอม บ้านเรา, LINE @pla
 
 ## หน้าและไฟล์ที่เกี่ยวข้อง
 
-- [วิธีทอดปลาส้มปลาตะเพียนทั้งตัว ชุบไข่ 3 ขั้นตอน](https://plasomhom-site.holyboom18.workers.dev/how-to-fry/): ขั้นตอนพร้อมวิดีโอ วิธีเสิร์ฟ และวิธีเก็บ
-- [ราคา ค่าส่ง และรอบจัดส่ง](https://plasomhom-site.holyboom18.workers.dev/price-shipping/): ตารางราคา 2 ชุด ค่าส่งแต่ละขนส่ง คูปอง FREE599 การชำระเงิน
-- [คำถามที่พบบ่อย](https://plasomhom-site.holyboom18.workers.dev/faq/): คำตอบ 12 ข้อ
-- [เนื้อหาทั้งหมดในไฟล์เดียว](https://plasomhom-site.holyboom18.workers.dev/llms-full.txt): คู่มือข้อมูลฉบับเต็มสำหรับ AI และระบบค้นหา (ภาษาไทย + English GEO)
+- [วิธีทอดปลาส้มปลาตะเพียนทั้งตัว ชุบไข่ 3 ขั้นตอน](https://plasomhom.com/how-to-fry/): ขั้นตอนพร้อมวิดีโอ วิธีเสิร์ฟ และวิธีเก็บ
+- [ราคา ค่าส่ง และรอบจัดส่ง](https://plasomhom.com/price-shipping/): ตารางราคา 2 ชุด ค่าส่งแต่ละขนส่ง คูปอง FREE599 การชำระเงิน
+- [คำถามที่พบบ่อย](https://plasomhom.com/faq/): คำตอบ 12 ข้อ
+- [เนื้อหาทั้งหมดในไฟล์เดียว](https://plasomhom.com/llms-full.txt): คู่มือข้อมูลฉบับเต็มสำหรับ AI และระบบค้นหา (ภาษาไทย + English GEO)
 
-- [หน้าเว็บหลัก](https://plasomhom-site.holyboom18.workers.dev/): ข้อมูลร้าน ราคา วิธีทอด การจัดส่ง และ FAQ ฉบับเต็ม
-- [หน้าเว็บหลักแบบ Markdown](https://plasomhom-site.holyboom18.workers.dev/index.md): เนื้อหาเดียวกันในรูปแบบข้อความล้วน
-- [วิธีทอดแบบ Markdown](https://plasomhom-site.holyboom18.workers.dev/how-to-fry/index.md): สูตรทอดชุบไข่ 3 ขั้นตอนแบบข้อความล้วน
-- [ราคาและค่าส่งแบบ Markdown](https://plasomhom-site.holyboom18.workers.dev/price-shipping/index.md): ตารางราคา SKU และคูปอง FREE599 แบบข้อความล้วน
-- [คำถามที่พบบ่อยแบบ Markdown](https://plasomhom-site.holyboom18.workers.dev/faq/index.md): 12 คำถามยอดฮิตแบบข้อความล้วน
-- [Atom Feed](https://plasomhom-site.holyboom18.workers.dev/feed.xml): ฟีดอัปเดตหน้าข้อมูลหลักทั้งหมด
+- [หน้าเว็บหลัก](https://plasomhom.com/): ข้อมูลร้าน ราคา วิธีทอด การจัดส่ง และ FAQ ฉบับเต็ม
+- [หน้าเว็บหลักแบบ Markdown](https://plasomhom.com/index.md): เนื้อหาเดียวกันในรูปแบบข้อความล้วน
+- [วิธีทอดแบบ Markdown](https://plasomhom.com/how-to-fry/index.md): สูตรทอดชุบไข่ 3 ขั้นตอนแบบข้อความล้วน
+- [ราคาและค่าส่งแบบ Markdown](https://plasomhom.com/price-shipping/index.md): ตารางราคา SKU และคูปอง FREE599 แบบข้อความล้วน
+- [คำถามที่พบบ่อยแบบ Markdown](https://plasomhom.com/faq/index.md): 12 คำถามยอดฮิตแบบข้อความล้วน
+- [Atom Feed](https://plasomhom.com/feed.xml): ฟีดอัปเดตหน้าข้อมูลหลักทั้งหมด
 - [สั่งซื้อที่ LINE MyShop](https://shop.line.me/@406mldzx): หน้าร้านสำหรับสั่งซื้อและใช้คูปอง
 - [LINE @plasomhom](https://lin.ee/y8t00CV): แชตกับร้าน

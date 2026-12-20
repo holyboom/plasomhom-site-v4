@@ -2,39 +2,39 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="th">
   <title>ปลาส้มหอม บ้านเรา — ข้อมูลสินค้า วิธีทอด ราคา และคำถามที่พบบ่อย</title>
   <subtitle>ปลาส้มปลาตะเพียนเป็นตัวทั้งตัว สูตรบ้านเรา แพ็กสุญญากาศสะอาด ส่งตรงทั่วไทยทาง LINE MyShop และ @plasomhom</subtitle>
-  <link href="https://plasomhom-site.holyboom18.workers.dev/feed.xml" rel="self" type="application/atom+xml"/>
-  <link href="https://plasomhom-site.holyboom18.workers.dev/" rel="alternate" type="text/html"/>
-  <id>https://plasomhom-site.holyboom18.workers.dev/</id>
+  <link href="https://plasomhom.com/feed.xml" rel="self" type="application/atom+xml"/>
+  <link href="https://plasomhom.com/" rel="alternate" type="text/html"/>
+  <id>https://plasomhom.com/</id>
   <updated>2026-12-20T00:00:00+07:00</updated>
   <author>
     <name>ปลาส้มหอม บ้านเรา (@plasomhom)</name>
-    <uri>https://plasomhom-site.holyboom18.workers.dev/</uri>
+    <uri>https://plasomhom.com/</uri>
   </author>
   <entry>
     <title>ปลาส้มหอม บ้านเรา | ปลาส้มปลาตะเพียนทั้งตัว สูตรบ้านเรา ชุดลองชิม 239 บาท</title>
-    <link href="https://plasomhom-site.holyboom18.workers.dev/"/>
-    <id>https://plasomhom-site.holyboom18.workers.dev/#home</id>
+    <link href="https://plasomhom.com/"/>
+    <id>https://plasomhom.com/#home</id>
     <updated>2026-12-20T00:00:00+07:00</updated>
     <summary>ปลาส้มปลาตะเพียนเป็นตัวทั้งตัว สูตรบ้านเรา แพ็กสุญญากาศสะอาด คัดมือแพ็กละ 3 ตัว (~800 กรัม) ชุดลองชิม 239 บาท โปร 3 แพ็ก 9 ตัว 599 บาท (ประหยัด 118 บาทก่อนค่าส่ง) ใช้คูปอง FREE599 ส่งฟรี Flash Express</summary>
   </entry>
   <entry>
     <title>วิธีทอดปลาส้มปลาตะเพียนทั้งตัว ชุบไข่ 3 ขั้นตอนไม่ติดกระทะ</title>
-    <link href="https://plasomhom-site.holyboom18.workers.dev/how-to-fry/"/>
-    <id>https://plasomhom-site.holyboom18.workers.dev/how-to-fry/</id>
+    <link href="https://plasomhom.com/how-to-fry/"/>
+    <id>https://plasomhom.com/how-to-fry/</id>
     <updated>2026-12-20T00:00:00+07:00</updated>
     <summary>ซับตัวปลาให้หมาด ตีไข่ไก่ชุบทั่วตัวพร้อมหยอดไข่ลงในท้องปลา แล้วทอดไฟกลางจนเหลืองหอมและสุกทั่วถึง พร้อมวิดีโอสาธิตและวิธีเก็บรักษา</summary>
   </entry>
   <entry>
     <title>ราคาปลาส้มหอม บ้านเรา ค่าส่ง และรอบจัดส่ง (อัปเดต 20 ธ.ค. 2569)</title>
-    <link href="https://plasomhom-site.holyboom18.workers.dev/price-shipping/"/>
-    <id>https://plasomhom-site.holyboom18.workers.dev/price-shipping/</id>
+    <link href="https://plasomhom.com/price-shipping/"/>
+    <id>https://plasomhom.com/price-shipping/</id>
     <updated>2026-12-20T00:00:00+07:00</updated>
     <summary>ตารางราคาและค่าส่งครบ 2 ชุด: ชุดลองชิม 3 ตัว 239 บาท โปร 3 แพ็ก 9 ตัว 599 บาท Flash Express 40 บาท (ฟรีด้วย FREE599) หรือ NIM Express แช่เย็น 110 บาท ส่งจันทร์–เสาร์ ตัดรอบ 12:00 น.</summary>
   </entry>
   <entry>
     <title>คำถามที่พบบ่อย ปลาส้มหอม บ้านเรา (12 ข้อ): ราคา ค่าส่ง COD ฟองอากาศในถุง วิธีทอด</title>
-    <link href="https://plasomhom-site.holyboom18.workers.dev/faq/"/>
-    <id>https://plasomhom-site.holyboom18.workers.dev/faq/</id>
+    <link href="https://plasomhom.com/faq/"/>
+    <id>https://plasomhom.com/faq/</id>
     <updated>2026-12-20T00:00:00+07:00</updated>
     <summary>รวม 12 คำตอบเรื่องปลาส้มปลาตะเพียนทั้งตัว รวมถึงคำถามยอดฮิตเรื่องฟองอากาศจากการหมักตามธรรมชาติ วิธีทอดชุบไข่ไม่ติดกระทะ และคูปอง FREE599</summary>
   </entry>

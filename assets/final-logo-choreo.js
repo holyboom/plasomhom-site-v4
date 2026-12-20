@@ -326,6 +326,8 @@
     ctx.restore();
   }
 
+  var stickyEl = runway.querySelector('.final-sticky');
+
   function frame() {
     rafId = 0;
     if (!inView) return;
@@ -333,17 +335,18 @@
     var r = runway.getBoundingClientRect();
     var vh = window.innerHeight || 800;
     var vw = window.innerWidth || 1280;
-    var stickyH = Math.max(520, vh - 60);
+    var stickyH = (stickyEl && stickyEl.offsetHeight) ? stickyEl.offsetHeight : Math.max(520, vh - 60);
     var travel = Math.max(1, runway.offsetHeight - stickyH);
-    var raw = clamp((60 - r.top) / travel, 0, 1);
+    var raw = travel <= 4 ? 1 : clamp((60 - r.top) / travel, 0, 1);
 
-    // 1. Update Rising Sun Medallion (~80% half-circle -> ~25% centered full circle)
-    var baseSize = medallion.offsetHeight || 220;
-    var targetBig = Math.min(vw * 0.78, vh * 0.80);
-    var startScale = clamp(targetBig / baseSize, 1.6, 3.4);
+    // 1. Update Rising Sun Medallion (~75-80% half-circle -> ~22-25% centered full circle)
+    var baseSize = medallion.offsetHeight || 200;
+    var stageH = risingStage.clientHeight || 320;
+    var targetBig = Math.min(vw * 0.72, stageH * 1.55, vh * 0.72);
+    var startScale = clamp(targetBig / baseSize, 1.5, 3.0);
     var riseP = easeOutCubic(clamp(raw / 0.84, 0, 1));
     var curScale = startScale + (1 - startScale) * riseP;
-    var startShiftY = (baseSize * 0.5) + 22;
+    var startShiftY = (baseSize * 0.5) + 18;
     var curY = startShiftY * (1 - riseP);
 
     medallion.style.transform = 'translate3d(-50%,' + curY.toFixed(1) + 'px,0) scale(' + curScale.toFixed(4) + ')';

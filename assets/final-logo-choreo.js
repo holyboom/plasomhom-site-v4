@@ -117,9 +117,9 @@
 
     var steps = 54;
     var pts = [];
-    var flutter = 1 - localFlow * 0.75;
-    // Flow phase pulls waves smoothly INWARD toward the medallion as user scrolls!
-    var flowWaveShift = localFlow * 5.5;
+    // Rest completely still at flowP=0 (and when idle); billow gracefully ONLY while retracting inward on scroll!
+    var retractFlutter = Math.sin(localFlow * Math.PI);
+    var flowWaveShift = localFlow * 7.8;
 
     for (var i = 0; i <= steps; i++) {
       var frac = i / steps;
@@ -127,17 +127,17 @@
       var bx = bez(x0, x1, x2, x3, u);
       var by = bez(y0, y1, y2, y3, u);
 
-      // Travelling breeze wave along the spine (0 at anchor, lush toward outer tip)
+      // Scroll-driven silky billow: 0 when resting still, lush wave ONLY as ribbons retract inward!
       var env = Math.pow(u, 1.22);
-      var wave = Math.sin(u * rb.freq - time * 1.85 + flowWaveShift + rb.phase) * rb.amp * mobileScale * env * flutter;
-      var wave2 = Math.cos(u * (rb.freq * 0.65) - time * 1.15 + rb.phase) * (rb.amp * 0.35) * mobileScale * env * flutter;
+      var wave = Math.sin(u * rb.freq + flowWaveShift + rb.phase) * rb.amp * mobileScale * env * retractFlutter;
+      var wave2 = Math.cos(u * (rb.freq * 0.65) + flowWaveShift * 0.7 + rb.phase) * (rb.amp * 0.35) * mobileScale * env * retractFlutter;
 
       // Keep ribbons cleanly above the bottom horizon so they never collide with the headline
       var px = bx + wave2 * 0.35 * side;
       var py = clamp(by + wave, 14, ch - 12);
 
-      // 3D ribbon twist along spine (creates authentic sunlit face / shaded curl)
-      var twist = u * 3.4 - time * 0.9 + rb.phase + flowWaveShift * 0.4;
+      // 3D ribbon twist along spine driven smoothly by retraction progress (completely still when not scrolling)
+      var twist = u * 3.1 + rb.phase + flowWaveShift * 0.45;
       var cosT = Math.cos(twist);
       var twistWidthFactor = 0.56 + 0.44 * Math.abs(cosT);
 
@@ -299,10 +299,7 @@
       stage.classList.remove('is-docked', 'is-flicking');
     }
 
-    // Keep animating gentle wind physics ONLY while ribbons are visible & section is in viewport!
-    if (flowP < 0.995 && inView) {
-      rafId = requestAnimationFrame(frame);
-    }
+    // Render-on-demand ONLY (0% idle GPU/CPU when not scrolling — ribbons stay calm & still until user scrolls!)
   }
 
   function wake() {

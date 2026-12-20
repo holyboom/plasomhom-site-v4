@@ -69,5 +69,9 @@ Plasomhom Baan Rao (ปลาส้มหอม บ้านเรา, LINE @pla
 
 - [หน้าเว็บหลัก](https://plasomhom-site.holyboom18.workers.dev/): ข้อมูลร้าน ราคา วิธีทอด การจัดส่ง และ FAQ ฉบับเต็ม
 - [หน้าเว็บหลักแบบ Markdown](https://plasomhom-site.holyboom18.workers.dev/index.md): เนื้อหาเดียวกันในรูปแบบข้อความล้วน
+- [วิธีทอดแบบ Markdown](https://plasomhom-site.holyboom18.workers.dev/how-to-fry/index.md): สูตรทอดชุบไข่ 3 ขั้นตอนแบบข้อความล้วน
+- [ราคาและค่าส่งแบบ Markdown](https://plasomhom-site.holyboom18.workers.dev/price-shipping/index.md): ตารางราคา SKU และคูปอง FREE599 แบบข้อความล้วน
+- [คำถามที่พบบ่อยแบบ Markdown](https://plasomhom-site.holyboom18.workers.dev/faq/index.md): 12 คำถามยอดฮิตแบบข้อความล้วน
+- [Atom Feed](https://plasomhom-site.holyboom18.workers.dev/feed.xml): ฟีดอัปเดตหน้าข้อมูลหลักทั้งหมด
 - [สั่งซื้อที่ LINE MyShop](https://shop.line.me/@406mldzx): หน้าร้านสำหรับสั่งซื้อและใช้คูปอง
 - [LINE @plasomhom](https://lin.ee/y8t00CV): แชตกับร้าน

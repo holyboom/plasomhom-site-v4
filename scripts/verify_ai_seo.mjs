@@ -100,6 +100,13 @@ const llmsFull = fs.readFileSync(path.join(ROOT, 'llms-full.txt'), 'utf8');
 const indexMd = fs.readFileSync(path.join(ROOT, 'index.md'), 'utf8');
 const robots = fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8');
 const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+const feedXml = fs.readFileSync(path.join(ROOT, 'feed.xml'), 'utf8');
+
+for (const mdFile of ['how-to-fry/index.md', 'price-shipping/index.md', 'faq/index.md']) {
+  const md = fs.readFileSync(path.join(ROOT, mdFile), 'utf8');
+  assert(md.includes('2026-12-20') && md.length > 400, `${mdFile}: valid updated markdown mirror (${md.length} chars)`);
+}
+assert(feedXml.includes('<feed xmlns="http://www.w3.org/2005/Atom"') && feedXml.includes('2026-12-20T00:00:00+07:00'), 'feed.xml: valid Atom feed updated to 2026-12-20');
 
 assert(llms.includes('2026-12-20') && !llms.includes('2026-12-06'), 'llms.txt: updated to 2026-12-20');
 assert(indexMd.includes('2026-12-20') && !indexMd.includes('2026-12-06'), 'index.md: updated to 2026-12-20');
@@ -124,6 +131,11 @@ if (LIVE) {
     { path: '/llms.txt', utf8Text: true },
     { path: '/llms-full.txt', utf8Text: true },
     { path: '/index.md', utf8Text: true },
+    { path: '/how-to-fry/index.md', utf8Text: true },
+    { path: '/price-shipping/index.md', utf8Text: true },
+    { path: '/faq/index.md', utf8Text: true },
+    { path: '/feed.xml', utf8Text: true },
+    { path: '/44987cf585fcf15a1e1d8cd052fec913.txt', utf8Text: false },
     { path: '/robots.txt', utf8Text: false },
     { path: '/sitemap.xml', utf8Text: false },
   ];

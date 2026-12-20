@@ -232,68 +232,75 @@
     }
     ctx.restore();
 
-    // Pass 2: True Painter's Algorithm Over-Under Segment Rendering!
-    // For each segment q = 0..steps-1, sort the 3 strands by zDepth so they GENUINELY weave over & under!
+    // Pass 2: True Painter's Algorithm for braid zone (u <= 0.56), then clean continuous strand passes for outer blades (0% sawtooth!)
     ctx.save();
     ctx.globalAlpha = alpha;
     var veinOffsets = [-0.72, -0.48, -0.24, 0.0, 0.24, 0.48, 0.72];
 
-    for (var q = 0; q < steps; q++) {
+    function drawSegment(str, q) {
+      var pal = str.pal;
+      var pt0 = str.pts[q], pt1 = str.pts[q + 1];
+      var l0 = str.left[q], l1 = str.left[q + 1];
+      var r0 = str.right[q], r1 = str.right[q + 1];
+
+      var zAvg = (pt0.z + pt1.z) * 0.5;
+      var cT = (pt0.cosT + pt1.cosT) * 0.5;
+      var light = clamp(cT * 0.55 + zAvg * 0.55, -1, 1);
+
+      var bodyCol = light >= 0 ? lerpRgb(pal.mid, pal.hi, light * 0.68) : lerpRgb(pal.mid, pal.lo, -light * 0.75);
+      var edgeCol = lerpRgb(pal.mid, pal.lo, 0.42);
+
+      var grad = ctx.createLinearGradient(l0.x, l0.y, r0.x, r0.y);
+      grad.addColorStop(0, edgeCol);
+      grad.addColorStop(0.35, bodyCol);
+      grad.addColorStop(0.70, lerpRgb(pal.mid, pal.hi, Math.max(0, light * 0.48)));
+      grad.addColorStop(1, edgeCol);
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(l0.x, l0.y);
+      ctx.lineTo(l1.x, l1.y);
+      ctx.lineTo(r1.x, r1.y);
+      ctx.lineTo(r0.x, r0.y);
+      ctx.closePath();
+      ctx.fill();
+
+      for (var vi = 0; vi < veinOffsets.length; vi++) {
+        var vo = veinOffsets[vi];
+        ctx.beginPath();
+        ctx.moveTo(pt0.x + l0.nx * (l0.hw * vo), pt0.y + l0.ny * (l0.hw * vo));
+        ctx.lineTo(pt1.x + l1.nx * (l1.hw * vo), pt1.y + l1.ny * (l1.hw * vo));
+        ctx.strokeStyle = vi % 2 === 0 ? 'rgba(255,244,218,0.20)' : 'rgba(42,18,6,0.16)';
+        ctx.lineWidth = vi === 3 ? 1.05 : 0.75;
+        ctx.stroke();
+      }
+
+      ctx.strokeStyle = 'rgba(48,22,6,0.30)';
+      ctx.lineWidth = 0.85;
+      ctx.beginPath();
+      ctx.moveTo(l0.x, l0.y); ctx.lineTo(l1.x, l1.y);
+      ctx.moveTo(r0.x, r0.y); ctx.lineTo(r1.x, r1.y);
+      ctx.stroke();
+    }
+
+    var braidSplit = steps;
+    for (var bs = 0; bs < steps; bs++) {
+      if (strands[0].pts[bs].u > 0.56) { braidSplit = bs; break; }
+    }
+
+    // 2a. Braid zone: per-segment z-sorted over-under weaving
+    for (var q = 0; q < braidSplit; q++) {
       var order = [0, 1, 2].sort(function (a, b) {
         var za = (strands[a].pts[q].z + strands[a].pts[q + 1].z) * 0.5;
         var zb = (strands[b].pts[q].z + strands[b].pts[q + 1].z) * 0.5;
         return za - zb;
       });
+      for (var oi = 0; oi < 3; oi++) drawSegment(strands[order[oi]], q);
+    }
 
-      for (var oi = 0; oi < 3; oi++) {
-        var str = strands[order[oi]];
-        var pal = str.pal;
-        var pt0 = str.pts[q], pt1 = str.pts[q + 1];
-        var l0 = str.left[q], l1 = str.left[q + 1];
-        var r0 = str.right[q], r1 = str.right[q + 1];
-
-        // Over/under weave shading: strand underneath gets warm realistic ambient occlusion shadow!
-        var zAvg = (pt0.z + pt1.z) * 0.5;
-        var cT = (pt0.cosT + pt1.cosT) * 0.5;
-        var light = clamp(cT * 0.55 + zAvg * 0.55, -1, 1);
-
-        var bodyCol = light >= 0 ? lerpRgb(pal.mid, pal.hi, light * 0.68) : lerpRgb(pal.mid, pal.lo, -light * 0.75);
-        var edgeCol = lerpRgb(pal.mid, pal.lo, 0.42);
-
-        var grad = ctx.createLinearGradient(l0.x, l0.y, r0.x, r0.y);
-        grad.addColorStop(0, edgeCol);
-        grad.addColorStop(0.35, bodyCol);
-        grad.addColorStop(0.70, lerpRgb(pal.mid, pal.hi, Math.max(0, light * 0.48)));
-        grad.addColorStop(1, edgeCol);
-
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.moveTo(l0.x, l0.y);
-        ctx.lineTo(l1.x, l1.y);
-        ctx.lineTo(r1.x, r1.y);
-        ctx.lineTo(r0.x, r0.y);
-        ctx.closePath();
-        ctx.fill();
-
-        // Longitudinal palm-leaf fiber veins inside this segment
-        for (var vi = 0; vi < veinOffsets.length; vi++) {
-          var vo = veinOffsets[vi];
-          ctx.beginPath();
-          ctx.moveTo(pt0.x + l0.nx * (l0.hw * vo), pt0.y + l0.ny * (l0.hw * vo));
-          ctx.lineTo(pt1.x + l1.nx * (l1.hw * vo), pt1.y + l1.ny * (l1.hw * vo));
-          ctx.strokeStyle = vi % 2 === 0 ? 'rgba(255,244,218,0.20)' : 'rgba(42,18,6,0.16)';
-          ctx.lineWidth = vi === 3 ? 1.05 : 0.75;
-          ctx.stroke();
-        }
-
-        // Crisp organic edges (darker in weave crossings to emphasize true 3D over-under!)
-        ctx.strokeStyle = 'rgba(48,22,6,0.30)';
-        ctx.lineWidth = 0.85;
-        ctx.beginPath();
-        ctx.moveTo(l0.x, l0.y); ctx.lineTo(l1.x, l1.y);
-        ctx.moveTo(r0.x, r0.y); ctx.lineTo(r1.x, r1.y);
-        ctx.stroke();
-      }
+    // 2b. Outer fan zone: draw each full blade continuously (olive -> gold -> terracotta) for 100% razor-smooth edges!
+    for (var fk = 2; fk >= 0; fk--) {
+      for (var fq = braidSplit; fq < steps; fq++) drawSegment(strands[fk], fq);
     }
     ctx.restore();
   }

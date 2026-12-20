@@ -56,6 +56,19 @@
 - ทอดปลาส้มยังไงไม่ให้ติดกระทะ: ซับตัวปลาให้หมาด ชุบไข่ไก่ทั่วตัวและหยอดไข่ในท้องปลา ทอดไฟกลางรอเซ็ตตัวก่อนพลิก
 - จุดเด่นของร้าน: ปลาตะเพียนทั้งตัวคัดมือแพ็กละ 3 ตัว (~800 กรัม) แพ็กสุญญากาศสะอาด ส่งทั่วไทยทาง Flash Express และ NIM Express แช่เย็น
 
+<!-- hub:start -->
+## สูตรและคู่มือปลาส้ม (Recipes & Guides)
+
+- [สูตรและคู่มือปลาส้ม: เมนู วิธีเก็บ ความปลอดภัย และการส่งเป็นของฝาก](https://plasomhom.com/guide/) (Markdown: https://plasomhom.com/guide/index.md)
+- [หลนปลาส้ม วิธีทำง่าย ๆ จากปลาส้มปลาตะเพียนทั้งตัว](https://plasomhom.com/recipes/lon-pla-som/) (Markdown: https://plasomhom.com/recipes/lon-pla-som/index.md)
+- [ปลาส้มทอดสมุนไพร ตะไคร้ ใบมะกรูด กระเทียมกรอบ](https://plasomhom.com/recipes/pla-som-tod-samunprai/) (Markdown: https://plasomhom.com/recipes/pla-som-tod-samunprai/index.md)
+- [ข้าวผัดปลาส้ม เมนูจานเดียว ใช้ปลาส้มทอดที่เหลือ](https://plasomhom.com/recipes/khao-pad-pla-som/) (Markdown: https://plasomhom.com/recipes/khao-pad-pla-som/index.md)
+- [ปลาส้มกินดิบได้ไหม? ต้องทำให้สุกเสมอ พร้อมวิธีกินให้ปลอดภัย](https://plasomhom.com/guide/is-pla-som-safe-raw/) (Markdown: https://plasomhom.com/guide/is-pla-som-safe-raw/index.md)
+- [ปลาส้มเก็บได้กี่วัน? วิธีเก็บในตู้เย็น ช่องแช่แข็ง และคุมความเปรี้ยว](https://plasomhom.com/guide/storage/) (Markdown: https://plasomhom.com/guide/storage/index.md)
+- [ส่งปลาส้มเป็นของฝากไปต่างจังหวัด เลือกขนส่งปกติหรือแช่เย็น](https://plasomhom.com/guide/gift-shipping/) (Markdown: https://plasomhom.com/guide/gift-shipping/index.md)
+- [ปลาส้มปลาตะเพียน กับ ปลาส้มปลานิล ต่างกันอย่างไร เลือกแบบไหนดี](https://plasomhom.com/guide/tapian-vs-nil/) (Markdown: https://plasomhom.com/guide/tapian-vs-nil/index.md)
+<!-- hub:end -->
+
 ## English summary
 
 Plasomhom Baan Rao (ปลาส้มหอม บ้านเรา, LINE @plasomhom) is a Thai online shop selling pla som: whole sour-fermented Thai silver barb (pla tapian), vacuum-packed, 3 whole fish per pack (about 800 g). Trial set: 239 THB. 3-pack promo (9 fish, about 2.4 kg): 599 THB. Shipping inside Thailand Monday–Saturday (12:00 cut-off) by Flash Express (40 THB) or NIM Express cold chain (110 THB). Prepaid bank transfer only, no COD. Order via LINE MyShop: https://shop.line.me/@406mldzx

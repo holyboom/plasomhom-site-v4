@@ -113,4 +113,130 @@
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
+  <!-- hub:start -->
+  <url>
+    <loc>https://plasomhom.com/guide/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://plasomhom.com/guide/index.md</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://plasomhom.com/recipes/lon-pla-som/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://plasomhom.com/media/recipe-lon.jpg</image:loc>
+      <image:title>หลนปลาส้ม วิธีทำง่าย ๆ จากปลาส้มปลาตะเพียนทั้งตัว</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://plasomhom.com/recipes/lon-pla-som/index.md</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://plasomhom.com/recipes/pla-som-tod-samunprai/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://plasomhom.com/media/recipe-herb.jpg</image:loc>
+      <image:title>ปลาส้มทอดสมุนไพร ตะไคร้ ใบมะกรูด กระเทียมกรอบ</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://plasomhom.com/recipes/pla-som-tod-samunprai/index.md</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://plasomhom.com/recipes/khao-pad-pla-som/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://plasomhom.com/media/recipe-fried-rice.jpg</image:loc>
+      <image:title>ข้าวผัดปลาส้ม เมนูจานเดียว ใช้ปลาส้มทอดที่เหลือ</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://plasomhom.com/recipes/khao-pad-pla-som/index.md</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://plasomhom.com/guide/is-pla-som-safe-raw/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://plasomhom.com/media/plated.jpg</image:loc>
+      <image:title>ปลาส้มกินดิบได้ไหม? ต้องทำให้สุกเสมอ พร้อมวิธีกินให้ปลอดภัย</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://plasomhom.com/guide/is-pla-som-safe-raw/index.md</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://plasomhom.com/guide/storage/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://plasomhom.com/media/plated.jpg</image:loc>
+      <image:title>ปลาส้มเก็บได้กี่วัน? วิธีเก็บในตู้เย็น ช่องแช่แข็ง และคุมความเปรี้ยว</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://plasomhom.com/guide/storage/index.md</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://plasomhom.com/guide/gift-shipping/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://plasomhom.com/media/family.jpg</image:loc>
+      <image:title>ส่งปลาส้มเป็นของฝากไปต่างจังหวัด เลือกขนส่งปกติหรือแช่เย็น</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://plasomhom.com/guide/gift-shipping/index.md</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://plasomhom.com/guide/tapian-vs-nil/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://plasomhom.com/media/plated.jpg</image:loc>
+      <image:title>ปลาส้มปลาตะเพียน กับ ปลาส้มปลานิล ต่างกันอย่างไร เลือกแบบไหนดี</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://plasomhom.com/guide/tapian-vs-nil/index.md</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <!-- hub:end -->
 </urlset>

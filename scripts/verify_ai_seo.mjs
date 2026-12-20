@@ -123,6 +123,49 @@ for (const bot of ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Goo
   assert(robots.includes(`User-agent: ${bot}`), `robots.txt: explicitly allows ${bot}`);
 }
 
+// 2b. Content hub (recipes + guides) — every page must keep schema, canonical, mirror, sitemap/llms/feed entries,
+//     a direct answer first, internal links, and zero unverifiable claims.
+const hubPages = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'hub-pages.json'), 'utf8'));
+const BANNED = [/อย\./, /รีวิว/, /(?<!ไข่)ดาว/, /ยอดขาย/, /อันดับ\s*1/, /ขายดีที่สุด/, /อร่อยที่สุด/, /ดีที่สุดในไทย/, /\d+\s*ปี/];
+for (const hp of hubPages) {
+  const rel = `${hp.slug}/index.html`;
+  const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+  const pageUrl = `${BASE_URL}/${hp.slug}/`;
+  assert(html.includes(`<link rel="canonical" href="${pageUrl}">`), `${rel}: canonical ${pageUrl}`);
+  assert(fs.existsSync(path.join(ROOT, hp.slug, 'index.md')), `${rel}: has index.md mirror`);
+  assert(sitemap.includes(`<loc>${pageUrl}</loc>`), `${rel}: listed in sitemap.xml`);
+  assert(llms.includes(pageUrl) && llmsFull.includes(pageUrl), `${rel}: listed in llms.txt + llms-full.txt`);
+  assert(feedXml.includes(`<id>${pageUrl}</id>`), `${rel}: listed in feed.xml`);
+  const nodes = extractJsonLd(html, rel);
+  const wp = nodes.find(n => hasType(n, 'WebPage'));
+  assert(Boolean(wp?.breadcrumb?.itemListElement?.length >= 2) && Boolean(wp?.dateModified), `${rel}: WebPage with breadcrumb + dateModified`);
+  if (hp.kind === 'recipe') {
+    const r = nodes.find(n => hasType(n, 'Recipe'));
+    assert(Array.isArray(r?.recipeIngredient) && r.recipeIngredient.length >= 4, `${rel}: Recipe.recipeIngredient >= 4`);
+    assert(Array.isArray(r?.recipeInstructions) && r.recipeInstructions.length >= 3, `${rel}: Recipe.recipeInstructions >= 3`);
+    assert(Boolean(r?.totalTime && r?.prepTime && r?.cookTime), `${rel}: Recipe has prep/cook/totalTime`);
+    const imgs = Array.isArray(r?.image) ? r.image : [];
+    assert(imgs.length > 0 && imgs.every(u => fs.existsSync(path.join(ROOT, u.replace(BASE_URL + '/', '')))), `${rel}: Recipe images exist in /media`);
+  }
+  if (hp.kind === 'guide') {
+    assert(nodes.some(n => hasType(n, 'Article')), `${rel}: has Article`);
+    const fq = nodes.find(n => hasType(n, 'FAQPage'));
+    assert(Array.isArray(fq?.mainEntity) && fq.mainEntity.length >= 3, `${rel}: FAQPage >= 3 Q&As`);
+  }
+  if (hp.kind !== 'hub') {
+    const firstP = (html.match(/<p class="lead">([\s\S]*?)<\/p>/) || [])[1] || '';
+    assert(firstP.replace(/<[^>]+>/g, '').length > 60, `${rel}: opens with a direct-answer lead paragraph`);
+    const internal = new Set([...html.matchAll(/href="(\/(?:guide|recipes|how-to-fry|price-shipping|faq)\/[^"]*)"/g)].map(m => m[1]));
+    assert(internal.size >= 4, `${rel}: >= 4 distinct internal links (got ${internal.size})`);
+    assert(html.includes('https://shop.line.me/@406mldzx'), `${rel}: has order CTA`);
+  }
+  const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
+  for (const re of BANNED) assert(!re.test(text), `${rel}: no unverifiable claim matching ${re}`);
+}
+for (const f of ['index.html', 'how-to-fry/index.html', 'price-shipping/index.html', 'faq/index.html']) {
+  assert(fs.readFileSync(path.join(ROOT, f), 'utf8').includes('href="/guide/"'), `${f}: links to /guide/ hub`);
+}
+
 // 3. Optional live HTTP + header checks
 if (LIVE) {
   const endpoints = [
@@ -155,6 +198,17 @@ if (LIVE) {
     if (ep.utf8Text) {
       assert(ct.toLowerCase().includes('charset=utf-8'), `LIVE ${ep.path}: Content-Type has charset=utf-8 (got "${ct}")`);
     }
+  }
+
+  for (const hp of hubPages) {
+    const res = await fetch(`${BASE_URL}/${hp.slug}/`, { redirect: 'manual' });
+    assert(res.status === 200, `LIVE /${hp.slug}/: HTTP 200 (got ${res.status})`);
+    const md = await fetch(`${BASE_URL}/${hp.slug}/index.md`, { redirect: 'manual' });
+    assert(md.status === 200, `LIVE /${hp.slug}/index.md: HTTP 200 (got ${md.status})`);
+  }
+  for (const alt of ['https://plasomhom-site.holyboom18.workers.dev', 'https://www.plasomhom.com', 'http://plasomhom.com']) {
+    const res = await fetch(`${alt}/guide/storage/`, { redirect: 'manual' });
+    assert(res.status === 301 && (res.headers.get('location') || '') === `${BASE_URL}/guide/storage/`, `LIVE ${alt}: 301 → ${BASE_URL} (got ${res.status} ${res.headers.get('location')})`);
   }
 
   const secretRes = await fetch(`${BASE_URL}/scripts/verify_ai_seo.mjs`);

@@ -648,11 +648,12 @@ img,svg{max-width:100%;display:block}
 .brand{font-family:"Pattaya","Trirong",serif;font-weight:400;font-size:1.42rem;letter-spacing:.01em;text-decoration:none;white-space:nowrap}
 .brand b{color:var(--gold-hi);font-weight:400}
 .top nav{margin-left:auto;display:none;gap:22px;font-size:.95rem}
-.top nav a{text-decoration:none;opacity:.86;position:relative;padding:6px 0}
+.top nav a{text-decoration:none;opacity:.86;position:relative;padding:6px 0;white-space:nowrap}
 .top nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--gold-hi);transform:scaleX(0);transform-origin:0 50%;transition:transform 240ms var(--ease-out)}
 .top nav a:hover{opacity:1}.top nav a:hover::after{transform:scaleX(1)}
 .top .btn{margin-left:auto;padding:9px 16px;font-size:.92rem}
-@media (min-width:860px){.top nav{display:flex}.top .btn{margin-left:0}}
+.top .btn{white-space:nowrap}
+@media (min-width:1080px){.top nav{display:flex}.top .btn{margin-left:0}}
 
 /* ───────── Buttons ───────── */
 .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;
@@ -1170,6 +1171,7 @@ footer a:hover{color:#FFF4DC}
             <a href="#how-to-fry">วิธีทอด</a>
       <a href="#shipping">การจัดส่ง</a>
       <a href="#faq">คำถามที่พบบ่อย</a>
+      <a href="/guide/">สูตร · คู่มือ</a>
     </nav>
     <a class="btn btn-line" href="https://lin.ee/y8t00CV" rel="noopener">แอดไลน์</a>
   </div>
@@ -1438,7 +1440,7 @@ footer a:hover{color:#FFF4DC}
     </div>
   </div>
   <div class="wrap">
-    <p class="summary" data-reveal><strong>สรุปขั้นตอน:</strong> ซับตัวปลาให้หมาด แล้วตีไข่ไก่ชุบทั่วตัวพร้อมหยอดไข่ลงในท้องปลา จากนั้นทอดไฟกลางจนเหลืองหอมและสุกทั่วถึงก่อนรับประทาน นี่คือวิธีที่ร้านปลาส้มหอม บ้านเราแนะนำสำหรับปลาส้มปลาตะเพียนทั้งตัว <a href="how-to-fry/">ดูวิธีทอดฉบับเต็ม</a></p>
+    <p class="summary" data-reveal><strong>สรุปขั้นตอน:</strong> ซับตัวปลาให้หมาด แล้วตีไข่ไก่ชุบทั่วตัวพร้อมหยอดไข่ลงในท้องปลา จากนั้นทอดไฟกลางจนเหลืองหอมและสุกทั่วถึงก่อนรับประทาน นี่คือวิธีที่ร้านปลาส้มหอม บ้านเราแนะนำสำหรับปลาส้มปลาตะเพียนทั้งตัว <a href="how-to-fry/">ดูวิธีทอดฉบับเต็ม</a> · <a href="/guide/">ดูสูตรอื่นจากปลาส้ม</a></p>
   </div>
 </section>
 
@@ -1621,6 +1623,10 @@ footer a:hover{color:#FFF4DC}
               <li><a href="how-to-fry/">วิธีทอดปลาส้มปลาตะเพียนทั้งตัว</a></li>
               <li><a href="price-shipping/">ราคา ค่าส่ง และรอบจัดส่ง</a></li>
               <li><a href="faq/">คำถามที่พบบ่อยทั้งหมด</a></li>
+              <li><a href="/guide/">สูตรและคู่มือปลาส้ม</a></li>
+              <li><a href="/recipes/lon-pla-som/">หลนปลาส้ม</a></li>
+              <li><a href="/guide/storage/">ปลาส้มเก็บได้กี่วัน</a></li>
+              <li><a href="/guide/is-pla-som-safe-raw/">ปลาส้มกินดิบได้ไหม</a></li>
             </ul>
           </div>
 

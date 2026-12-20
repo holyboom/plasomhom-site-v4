@@ -36,6 +36,11 @@
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://plasomhom-site.holyboom18.workers.dev/media/steps.jpg</image:loc>
+      <image:title>ขั้นตอนทอดปลาส้มปลาตะเพียนทั้งตัวชุบไข่</image:title>
+      <image:caption>ซับตัวปลาส้มให้หมาด ชุบไข่และหยอดไข่ในท้องปลาก่อนทอดไฟกลาง</image:caption>
+    </image:image>
     <video:video>
       <video:thumbnail_loc>https://plasomhom-site.holyboom18.workers.dev/media/steps.jpg</video:thumbnail_loc>
       <video:title>วิธีทอดปลาส้มปลาตะเพียนทั้งตัว ชุบไข่ 3 ขั้นตอน ไม่ติดกระทะ</video:title>
@@ -49,6 +54,16 @@
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://plasomhom-site.holyboom18.workers.dev/media/p1.jpg</image:loc>
+      <image:title>ชุดลองชิม ปลาส้มปลาตะเพียนทั้งตัว 3 ตัว 239 บาท</image:title>
+      <image:caption>แพ็กสุญญากาศปลาส้มปลาตะเพียนทั้งตัว 3 ตัว น้ำหนักเฉลี่ย ~800 กรัม ราคา 239 บาท</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://plasomhom-site.holyboom18.workers.dev/media/p3.jpg</image:loc>
+      <image:title>โปร 3 แพ็ก ปลาส้มปลาตะเพียนทั้งตัว 9 ตัว 599 บาท</image:title>
+      <image:caption>โปร 3 แพ็ก 9 ตัว น้ำหนักเฉลี่ย ~2.4 กก. ราคา 599 บาท ประหยัด 118 บาท ใช้คูปอง FREE599 ส่งฟรี Flash Express</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://plasomhom-site.holyboom18.workers.dev/faq/</loc>
@@ -73,5 +88,29 @@
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://plasomhom-site.holyboom18.workers.dev/how-to-fry/index.md</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://plasomhom-site.holyboom18.workers.dev/price-shipping/index.md</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://plasomhom-site.holyboom18.workers.dev/faq/index.md</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://plasomhom-site.holyboom18.workers.dev/feed.xml</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
   </url>
 </urlset>

@@ -48,6 +48,8 @@ for (const page of htmlPages) {
   const full = path.join(ROOT, page.file);
   const html = fs.readFileSync(full, 'utf8');
   assert(html.includes('href="/llms.txt"') || html.includes('llms.txt'), `${page.file}: links to /llms.txt`);
+  assert(html.includes('name="twitter:card"') && html.includes('property="og:image:alt"'), `${page.file}: has Twitter Card & og:image:alt`);
+  assert(html.includes('href="/feed.xml"') && html.includes('href="/sitemap.xml"'), `${page.file}: advertises feed.xml & sitemap.xml`);
   assert(!html.includes('6 ธันวาคม 2569') && !html.includes('6 ธ.ค. 2569'), `${page.file}: zero stale Thai date`);
   assert(!html.includes('"dateModified": "2026-12-06"'), `${page.file}: zero stale dateModified`);
 

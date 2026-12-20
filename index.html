@@ -480,8 +480,8 @@ img,svg{max-width:100%;display:block}
   linear-gradient(180deg,rgba(18,10,6,.45) 0%,rgba(18,10,6,0) 22%,rgba(18,10,6,0) 38%,rgba(18,10,6,.82) 72%,#120A06 100%)}
 .woven-reveal{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;overflow:hidden}
 .woven-dish{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 54%;opacity:0;filter:contrast(1.03) saturate(1.06)}
-.woven-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.woven-svg .w-strip,.woven-svg .w-cell{transform-box:fill-box;transform-origin:center;will-change:transform,opacity}
+.woven-svg{position:absolute;inset:0;width:100%;height:100%;display:block;transform-origin:center;will-change:transform,opacity}
+.woven-svg .m-hole{transform-box:fill-box;transform-origin:center;will-change:transform}
 .woven-tag{position:absolute;right:20px;bottom:76px;z-index:3;padding:6px 13px;border-radius:999px;
   background:rgba(18,10,6,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   box-shadow:inset 0 0 0 1px rgba(242,169,59,.28);color:#F3DDB6;font-size:.76rem;font-weight:600;
@@ -856,61 +856,35 @@ footer .wrap{display:grid;gap:10px}
   })();
   </script>
   <div class="scrim" aria-hidden="true"></div>
-  <!-- Phase 1 Signature Moment: Woven 3-Color Pla Tapian -> Real Crispy Fried Pla Som Match-Cut -->
+  <!-- Phase 1 Signature Moment: Photorealistic Woven 3-Color Pla Tapian -> Real Crispy Fried Pla Som Match-Cut -->
   <div class="woven-reveal" id="woven-reveal" aria-hidden="true">
     <img class="woven-dish" id="woven-dish" src="media/plated.jpg" width="1080" height="1920" alt="" decoding="async">
-    <svg class="woven-svg" id="woven-svg" viewBox="0 0 900 1600" preserveAspectRatio="xMidYMid slice">
+    <svg class="woven-svg" id="woven-craft-svg" viewBox="0 0 900 1600" preserveAspectRatio="xMidYMid slice">
       <defs>
-        <linearGradient id="g-spice" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#EB7A3C"/><stop offset="52%" stop-color="#E06728"/><stop offset="100%" stop-color="#9E3B14"/>
-        </linearGradient>
-        <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#FAD47A"/><stop offset="50%" stop-color="#F2A93B"/><stop offset="100%" stop-color="#B87314"/>
-        </linearGradient>
-        <linearGradient id="g-leaf" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#87A94E"/><stop offset="52%" stop-color="#6F8E3D"/><stop offset="100%" stop-color="#425A1E"/>
-        </linearGradient>
-        <filter id="weave-shadow" x="-12%" y="-12%" width="124%" height="124%">
-          <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#120904" flood-opacity="0.52"/>
-        </filter>
-        <clipPath id="fish-body-clip">
-          <path d="M 110,1012 C 210,875 375,710 568,686 C 710,668 815,692 882,732 C 858,828 765,934 612,994 C 442,1060 245,1054 110,1012 Z"/>
-        </clipPath>
+        <mask id="woven-unweave-mask">
+          <rect x="0" y="0" width="900" height="1600" fill="#ffffff"/>
+          <!-- 18 staggered diagonal woven-diamond cutouts opening head-to-tail across the palm-leaf lattice -->
+          <polygon class="m-hole" points="780,580 940,720 780,860 620,720" fill="#000000"/>
+          <polygon class="m-hole" points="650,620 810,760 650,900 490,760" fill="#000000"/>
+          <polygon class="m-hole" points="730,780 890,920 730,1060 570,920" fill="#000000"/>
+          <polygon class="m-hole" points="520,660 680,800 520,940 360,800" fill="#000000"/>
+          <polygon class="m-hole" points="590,820 750,960 590,1100 430,960" fill="#000000"/>
+          <polygon class="m-hole" points="390,700 550,840 390,980 230,840" fill="#000000"/>
+          <polygon class="m-hole" points="450,860 610,1000 450,1140 290,1000" fill="#000000"/>
+          <polygon class="m-hole" points="260,760 420,900 260,1040 100,900" fill="#000000"/>
+          <polygon class="m-hole" points="310,920 470,1060 310,1200 150,1060" fill="#000000"/>
+          <polygon class="m-hole" points="140,840 300,980 140,1120 -20,980" fill="#000000"/>
+          <polygon class="m-hole" points="450,360 720,580 450,800 180,580" fill="#000000"/>
+          <polygon class="m-hole" points="760,340 1020,560 760,780 500,560" fill="#000000"/>
+          <polygon class="m-hole" points="160,460 420,680 160,900 -100,680" fill="#000000"/>
+          <polygon class="m-hole" points="620,1020 920,1260 620,1500 320,1260" fill="#000000"/>
+          <polygon class="m-hole" points="240,1080 540,1320 240,1560 -60,1320" fill="#000000"/>
+          <polygon class="m-hole" points="450,0 950,360 450,720 -50,360" fill="#000000"/>
+          <polygon class="m-hole" points="450,1140 960,1480 450,1820 -60,1480" fill="#000000"/>
+          <polygon class="m-hole" points="450,620 960,960 450,1300 -60,960" fill="#000000"/>
+        </mask>
       </defs>
-      <g filter="url(#weave-shadow)">
-        <path class="w-strip" data-dx="-190" data-dy="95" data-ox="-130" data-oy="60" data-rot="-16"
-              d="M 14,988 L 138,948 L 122,1034 L 22,1056 L 62,1014 Z" fill="url(#g-spice)" stroke="#6B250C" stroke-width="2.5"/>
-        <path class="w-strip" data-dx="45" data-dy="-150" data-ox="60" data-oy="-95" data-rot="12"
-              d="M 390,718 C 460,640 578,630 662,676 L 560,710 Z" fill="url(#g-gold)" stroke="#8A510B" stroke-width="2.5"/>
-        <path class="w-strip" data-dx="-120" data-dy="160" data-ox="18" data-oy="92" data-rot="8"
-              d="M 120,1038 C 310,1095 570,1062 820,928 L 790,972 C 555,1104 300,1132 108,1070 Z" fill="url(#g-leaf)" stroke="#2E4014" stroke-width="2.5"/>
-        <path class="w-strip" data-dx="170" data-dy="135" data-ox="75" data-oy="68" data-rot="-10"
-              d="M 275,976 C 450,910 660,835 865,738 L 852,782 C 655,876 452,952 288,1014 Z" fill="url(#g-spice)" stroke="#6B250C" stroke-width="2"/>
-        <g clip-path="url(#fish-body-clip)">
-          <path class="w-strip" data-dx="-150" data-dy="-110" data-ox="-60" data-oy="-45" data-rot="-8"
-                d="M 110,940 L 840,680 L 860,742 L 130,1002 Z" fill="url(#g-gold)" stroke="#7F4C0C" stroke-width="2"/>
-          <path class="w-strip" data-dx="140" data-dy="120" data-ox="45" data-oy="55" data-rot="6"
-                d="M 135,1010 L 865,750 L 885,816 L 155,1076 Z" fill="url(#g-leaf)" stroke="#2E4014" stroke-width="2"/>
-          <path class="w-strip" data-dx="-130" data-dy="130" data-ox="-35" data-oy="70" data-rot="9"
-                d="M 165,1075 L 895,815 L 910,880 L 180,1140 Z" fill="url(#g-spice)" stroke="#6B250C" stroke-width="2"/>
-          <path class="w-strip" data-dx="160" data-dy="-125" data-ox="70" data-oy="-50" data-rot="-11"
-                d="M 90,872 L 820,612 L 840,676 L 110,936 Z" fill="url(#g-leaf)" stroke="#2E4014" stroke-width="2"/>
-          <polygon class="w-cell" points="765,716 825,748 775,802 715,770" fill="url(#g-gold)" stroke="#3D200A" stroke-width="3"/>
-          <polygon class="w-cell" points="690,746 750,778 700,834 640,802" fill="url(#g-spice)" stroke="#3D200A" stroke-width="3"/>
-          <polygon class="w-cell" points="718,818 778,850 728,904 668,872" fill="url(#g-leaf)" stroke="#22300E" stroke-width="3"/>
-          <polygon class="w-cell" points="612,772 672,804 622,860 562,828" fill="url(#g-gold)" stroke="#3D200A" stroke-width="3"/>
-          <polygon class="w-cell" points="638,848 698,880 648,936 588,904" fill="url(#g-gold)" stroke="#3D200A" stroke-width="3"/>
-          <polygon class="w-cell" points="530,796 590,828 540,886 480,854" fill="url(#g-leaf)" stroke="#22300E" stroke-width="3"/>
-          <polygon class="w-cell" points="556,874 616,906 566,964 506,932" fill="url(#g-spice)" stroke="#3D200A" stroke-width="3"/>
-          <polygon class="w-cell" points="446,826 506,858 456,916 396,884" fill="url(#g-gold)" stroke="#3D200A" stroke-width="3"/>
-          <polygon class="w-cell" points="470,906 530,938 480,996 420,964" fill="url(#g-leaf)" stroke="#22300E" stroke-width="3"/>
-          <polygon class="w-cell" points="362,860 422,892 372,950 312,918" fill="url(#g-spice)" stroke="#3D200A" stroke-width="3"/>
-          <polygon class="w-cell" points="384,940 444,972 394,1026 334,994" fill="url(#g-gold)" stroke="#3D200A" stroke-width="3"/>
-          <polygon class="w-cell" points="274,906 334,938 284,994 224,962" fill="url(#g-leaf)" stroke="#22300E" stroke-width="3"/>
-        </g>
-        <path class="w-strip" data-dx="90" data-dy="-70" data-ox="40" data-oy="-30" data-rot="0"
-              d="M 796,748 Q 814,762 832,748" fill="none" stroke="#2A160B" stroke-width="5.5" stroke-linecap="round"/>
-      </g>
+      <image href="media/woven-platapian.webp" x="0" y="0" width="900" height="1600" preserveAspectRatio="xMidYMid slice" mask="url(#woven-unweave-mask)"/>
     </svg>
   </div>
   <div class="woven-tag" id="woven-tag" aria-hidden="true"></div>
@@ -1325,6 +1299,10 @@ footer .wrap{display:grid;gap:10px}
         var heroEl=d.getElementById('top');
         if(heroEl)heroEl.setAttribute('data-scene',key);
         sceneBtns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+        // Sync underlying hero-still poster too so switching scenes NEVER ghosts the old family still!
+        var stillImg=d.querySelector('.hero-still'), stillSrc=d.querySelector('#top picture source');
+        if(stillSrc)stillSrc.setAttribute('srcset',sc.poster);
+        if(stillImg)stillImg.setAttribute('src',sc.poster);
         vHero.style.opacity='0.25';
         vHero.poster=sc.poster;
         while(vHero.firstChild)vHero.removeChild(vHero.firstChild);

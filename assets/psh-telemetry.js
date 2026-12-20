@@ -33,11 +33,11 @@
       const a = e.target && e.target.closest ? e.target.closest("a") : null;
       if (!a || !a.href) return;
       const href = a.href;
-      if (href.indexOf("lin.ee") !== -1 || href.indexOf("line.me") !== -1) {
-        pushInteraction("click_line_oa", href);
-        flush(true);
-      } else if (href.indexOf("shop.line.me") !== -1) {
+      if (href.indexOf("shop.line.me") !== -1) {
         pushInteraction("click_line_shop", href);
+        flush(true);
+      } else if (href.indexOf("lin.ee") !== -1 || href.indexOf("line.me") !== -1) {
+        pushInteraction("click_line_oa", href);
         flush(true);
       } else if (href.indexOf("tel:") === 0) {
         pushInteraction("click_phone", "store_phone");

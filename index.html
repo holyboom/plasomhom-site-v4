@@ -597,7 +597,11 @@ img,svg{max-width:100%;display:block}
 .clip{width:100%;height:100%;object-fit:cover;display:block;transition:transform 900ms var(--ease-out)}
 .frame:hover .clip{transform:scale(1.05)}
 .cap{position:absolute;z-index:2;inset:auto 0 0 0;padding:70px 20px 20px;color:#FFF4DC;background:linear-gradient(180deg,rgba(18,10,6,0),rgba(18,10,6,.88) 62%)}
-.cap .no{font-family:"Trirong",serif;font-weight:700;font-size:.95rem;color:var(--gold-hi);letter-spacing:.12em}
+.cap .no{display:inline-flex;align-items:center;gap:8px;font-family:"Trirong",serif;font-weight:700;font-size:.95rem;color:var(--gold-hi);letter-spacing:.12em}
+.cap .no::before{content:"";display:inline-block;width:18px;height:3px;border-radius:2px;background:var(--ribbon-gold)}
+.frame[data-chap="1"] .cap .no{color:#C5DE92}.frame[data-chap="1"] .cap .no::before{background:var(--ribbon-leaf)}
+.frame[data-chap="2"] .cap .no{color:#F9B384}.frame[data-chap="2"] .cap .no::before{background:var(--ribbon-spice)}
+.frame[data-chap="3"] .cap .no{color:#FAD68A}.frame[data-chap="3"] .cap .no::before{background:var(--ribbon-gold)}
 .cap h3{font-family:"Trirong",serif;font-size:1.6rem;line-height:1.35}
 .cap p{margin-top:4px;font-size:.95rem;line-height:1.6;color:#EBDCC2}
 @media (min-width:920px){
@@ -628,23 +632,50 @@ h2.display{margin-top:6px;font-size:clamp(1.7rem,4.6vw,2.6rem)}
 .product::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 26px 60px rgba(88,52,16,.2);opacity:0;transition:opacity 320ms var(--ease-std);pointer-events:none}
 .product:hover{transform:translateY(-4px)}.product:hover::after{opacity:1}
 .product.best{background:linear-gradient(160deg,#FFF6DF,#FFFDF8 46%);box-shadow:inset 0 0 0 2px #EBC46B}
+.product.best::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;
+  background:repeating-linear-gradient(90deg,var(--ribbon-spice) 0 28px,var(--ribbon-gold) 28px 56px,var(--ribbon-leaf) 56px 84px);opacity:.9}
+.fish-stamp-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  padding:10px 13px;border-radius:12px;background:rgba(169,96,26,.06);box-shadow:inset 0 0 0 1px rgba(169,96,26,.16)}
+.fish-stamp-groups{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fish-cluster{display:inline-flex;align-items:center;gap:3px;padding:3px 7px;border-radius:8px;background:rgba(255,253,248,.88);box-shadow:inset 0 0 0 1px rgba(42,26,16,.1)}
+.fish-ico{width:20px;height:12px;display:block}
+.fish-cluster.c-spice{color:#B84416}.fish-cluster.c-gold{color:#9E5B10}.fish-cluster.c-leaf{color:#496820}
+.fish-stamp-meta{font-size:.82rem;font-weight:700;color:var(--ink-2)}
+.save-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;
+  background:#FDEBD3;color:#8B3A0E;font-size:.8rem;font-weight:700;box-shadow:inset 0 0 0 1px rgba(200,75,28,.24)}
 .tag{align-self:flex-start;padding:5px 12px;border-radius:999px;font-size:.84rem;font-weight:700;background:#E2F3E8;color:#17603A}
 .best .tag{background:#FCE7B4;color:#7A4406}
 .product h3{font-size:1.24rem;line-height:1.5}
 .price{display:flex;align-items:baseline;gap:8px;color:var(--gold)}
 .price strong{font-family:"Trirong",serif;font-size:3.1rem;line-height:1.1}
 .price span{font-weight:700;font-size:1.1rem}
-.per{color:var(--ink-2);font-size:.95rem}
+.per{color:var(--ink-2);font-size:.95rem;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .product p{color:var(--ink-2)}
 .product p strong{color:var(--ink)}
 .specs{display:grid;gap:8px;margin-top:2px}
 .specs li{display:flex;gap:10px;align-items:flex-start;line-height:1.55}
 .specs li::before{content:"";flex:none;width:8px;height:8px;margin-top:.62em;border-radius:50%;background:var(--gold-hi)}
-.coupon{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px;border-radius:var(--r-sm);border:2px dashed #E0B45A;background:#FFF9EA}
-.coupon code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;font-size:1.15rem;letter-spacing:.08em;color:#7A4406}
+/* Artisanal perforated paper coupon */
+.coupon{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+  padding:13px 16px 13px 22px;border-radius:var(--r-sm);
+  border:1.5px dashed #C99234;background:linear-gradient(135deg,#FFFDF6,#FFF5DC);
+  box-shadow:0 4px 14px rgba(122,68,6,.08);overflow:hidden;
+  transition:border-color 280ms var(--ease-std),box-shadow 280ms var(--ease-std)}
+.coupon::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;
+  background:linear-gradient(180deg,var(--ribbon-spice) 0 33.3%,var(--ribbon-gold) 33.3% 66.6%,var(--ribbon-leaf) 66.6% 100%)}
+.coupon .notch{position:absolute;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;
+  background:#FFF9EC;box-shadow:inset 0 0 0 1.5px #C99234;pointer-events:none}
+.coupon .notch-l{left:-8px}.coupon .notch-r{right:-8px}
+.coupon-dogear{position:absolute;right:0;bottom:0;width:0;height:0;pointer-events:none;
+  border-style:solid;border-width:0 0 0 0;border-color:transparent transparent #FFF6DF #E6C174;
+  box-shadow:-2px -2px 5px rgba(122,68,6,.14);transition:border-width 360ms var(--ease-spring)}
+.coupon.copied{border-color:var(--ribbon-leaf);box-shadow:0 6px 18px rgba(73,104,32,.14)}
+.coupon.copied .coupon-dogear{border-width:0 0 22px 22px}
+.coupon code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;font-size:1.18rem;letter-spacing:.09em;color:#7A4406}
 .coupon .btn{padding:8px 14px;font-size:.9rem;margin-left:auto}
 .coupon [role=status]{flex-basis:100%;font-size:.86rem;color:var(--leaf);min-height:1.2em}
 .product .btn{margin-top:auto}
+.product .btn-gold.coupon-ready{box-shadow:0 0 0 3px rgba(111,142,61,.38),0 10px 24px rgba(122,68,6,.22);transform:translateY(-2px)}
 
 /* Sourness */
 .sour{background:var(--sand)}
@@ -668,12 +699,43 @@ h2.display{margin-top:6px;font-size:clamp(1.7rem,4.6vw,2.6rem)}
   box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 0 1px rgba(251,239,217,.14)}
 .stage video{width:100%;height:100%;object-fit:cover;display:block}
 .meter-v{position:absolute;top:18px;bottom:18px;right:10px;width:4px;border-radius:4px;background:rgba(255,255,255,.22);display:none}
-.meter-v i{position:absolute;inset:0;border-radius:4px;background:linear-gradient(180deg,#F7C55A,#E0732E);transform:scaleY(0);transform-origin:50% 0}
+.meter-v i{position:absolute;inset:0;border-radius:4px;background:var(--ribbon-leaf);transform:scaleY(0);transform-origin:50% 0;transition:background-color 360ms var(--ease-std)}
+.foley-pill{position:absolute;left:14px;top:14px;z-index:3;display:inline-flex;align-items:center;gap:7px;
+  padding:6px 12px;border-radius:999px;background:rgba(18,10,6,.76);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:inset 0 0 0 1px rgba(251,239,217,.2);color:#FFF4DC;font-size:.78rem;font-weight:600;
+  transition:box-shadow 320ms var(--ease-std)}
+.foley-pill .f-dot{width:8px;height:8px;border-radius:50%;background:var(--ribbon-leaf);transition:background-color 320ms var(--ease-std),transform 320ms var(--ease-out)}
+.stage[data-foley="leaf"] .meter-v i,.stage[data-foley="leaf"] .f-dot{background:var(--ribbon-leaf)}
+.stage[data-foley="leaf"] .foley-pill{box-shadow:inset 0 0 0 1px rgba(111,142,61,.55)}
+.stage[data-foley="egg"] .meter-v i,.stage[data-foley="egg"] .f-dot{background:var(--ribbon-gold)}
+.stage[data-foley="egg"] .foley-pill{box-shadow:inset 0 0 0 1px rgba(242,169,59,.6)}
+.stage[data-foley="sizzle"] .meter-v i,.stage[data-foley="sizzle"] .f-dot{background:var(--ribbon-spice)}
+.stage[data-foley="sizzle"] .foley-pill{box-shadow:inset 0 0 0 1px rgba(224,103,40,.65)}
+.stage[data-foley="crisp"] .meter-v i,.stage[data-foley="crisp"] .f-dot{background:linear-gradient(180deg,#F7C55A,#E06728)}
+.stage[data-foley="crisp"] .foley-pill{box-shadow:inset 0 0 0 1px rgba(242,169,59,.7)}
+.stage[data-foley="calm"] .meter-v i{background:linear-gradient(180deg,var(--ribbon-leaf),var(--ribbon-gold),var(--ribbon-spice))}
+.stage[data-foley="calm"] .f-dot{background:var(--ribbon-gold)}
 .steps{display:grid;gap:14px;counter-reset:s;width:100%;max-width:520px}
-.step{position:relative;padding:18px 20px 18px 74px;border-radius:var(--r-md);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(251,239,217,.12);counter-increment:s;
-  transition:opacity 420ms var(--ease-std),transform 520ms var(--ease-out)}
+.step{position:relative;overflow:hidden;padding:18px 20px 18px 74px;border-radius:var(--r-md);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(251,239,217,.12);counter-increment:s;
+  transition:opacity 420ms var(--ease-std),transform 520ms var(--ease-out),box-shadow 360ms var(--ease-std)}
+.step::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;opacity:0;transform-origin:50% 0;transition:opacity 320ms var(--ease-std),transform 520ms var(--ease-out)}
+.step[data-step="0"]::after{background:var(--ribbon-leaf);transform:scaleX(0);transform-origin:0 50%}
+.step[data-step="1"]::after{background:linear-gradient(180deg,#F9D174,var(--ribbon-gold));transform:scaleY(0)}
+.step[data-step="2"]::after{background:linear-gradient(180deg,var(--ribbon-spice),var(--ribbon-gold));transform:scaleY(0)}
+.step.on::after{opacity:1;transform:none}
+.step.on[data-step="0"]{box-shadow:inset 0 0 0 1px rgba(111,142,61,.45)}
+.step.on[data-step="1"]{box-shadow:inset 0 0 0 1px rgba(242,169,59,.5)}
+.step.on[data-step="2"]{box-shadow:inset 0 0 0 1px rgba(224,103,40,.55)}
+.step.on[data-step="2"].is-crisp{box-shadow:inset 0 0 0 1px rgba(242,169,59,.62)}
+.step.on[data-step="2"].is-crisp::after{background:repeating-linear-gradient(-45deg,var(--ribbon-gold) 0 6px,#C97A18 6px 9px)}
 .step::before{content:counter(s);position:absolute;left:18px;top:18px;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;
-  background:var(--gold-hi);color:#2A1A10;font-family:"Trirong",serif;font-weight:700;font-size:1.25rem}
+  background:var(--gold-hi);color:#2A1A10;font-family:"Trirong",serif;font-weight:700;font-size:1.25rem;
+  transition:background-color 320ms var(--ease-std),color 320ms var(--ease-std)}
+.step.on[data-step="0"]::before{background:var(--ribbon-leaf);color:#FFF8EB}
+.step.on[data-step="1"]::before{background:var(--ribbon-gold);color:#2A1A10}
+.step.on[data-step="2"]::before{background:var(--ribbon-spice);color:#FFF8EB}
+.step.on[data-step="2"].is-crisp::before{background:var(--ribbon-gold);color:#2A1A10}
+.step .foley-note{display:inline-block;margin-top:8px;font-size:.78rem;font-weight:600;letter-spacing:.02em;color:#EAD4B2;opacity:.82}
 .step h3{font-size:1.14rem;line-height:1.5;color:#FFF4DC}
 .step p{margin-top:4px;color:#D9C6A6}
 .summary{margin-top:34px;padding:20px 24px;border-left:5px solid var(--gold-hi);background:rgba(255,255,255,.06);border-radius:0 var(--r-md) var(--r-md) 0;color:#EBDCC2}
@@ -732,7 +794,8 @@ tbody th{font-weight:600;color:#FFF4DC}
 .brand{display:inline-flex;align-items:center;gap:10px}
 .logo{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 2px rgba(251,239,217,.35)}
 .hero-logo{width:clamp(92px,24vw,132px);height:auto;border-radius:50%;margin-bottom:16px;box-shadow:0 14px 40px rgba(0,0,0,.5),0 0 0 3px rgba(251,239,217,.5)}
-.final-logo{width:min(46vw,190px);height:auto;border-radius:50%;margin:0 auto 22px;box-shadow:0 18px 44px rgba(88,52,16,.28)}
+.final-logo{width:min(46vw,190px);height:auto;border-radius:50%;margin:0 auto 14px;box-shadow:0 18px 44px rgba(88,52,16,.28)}
+.final-ribbon{width:136px;height:14px;margin:0 auto 18px;display:block}
 /* a still image always sits under each clip, so nothing is ever blank before the film starts */
 .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .frame .clip,.lime .clip,.stage video{position:relative;z-index:1}
@@ -950,17 +1013,17 @@ footer .wrap{display:grid;gap:10px}
     <p class="sub" data-reveal>ปลาส้มทอดหนึ่งจานกลางวง กับข้าวสวยร้อน ๆ คือมื้อธรรมดาที่ทำให้คนในบ้านกลับมานั่งโต๊ะเดียวกัน</p>
   </div>
   <ol class="frames" aria-label="เรื่องเล่าสามตอน">
-    <li class="frame" data-reveal style="--p:0">
+    <li class="frame" data-chap="1" data-reveal style="--p:0">
       <img class="still" src="media/home.jpg" width="720" height="1280" loading="lazy" decoding="async" alt="ลูกหลานกลับบ้านมากอดคุณยายที่หน้าประตู">
       <video class="clip" muted loop playsinline preload="none" poster="media/home.jpg" aria-label="วิดีโอ: ลูกหลานกลับบ้านมากอดคุณยายที่หน้าประตู"><source data-src="media/home.mp4" type="video/mp4"></video>
       <div class="cap"><span class="no">01</span><h3>กลับบ้าน</h3><p>อยู่ไกลบ้านแค่ไหน บางมื้อก็ทำให้รู้สึกเหมือนได้นั่งโต๊ะเดิมอีกครั้ง</p></div>
     </li>
-    <li class="frame" data-reveal style="--p:1;--d:1">
+    <li class="frame" data-chap="2" data-reveal style="--p:1;--d:1">
       <img class="still" src="media/kitchen.jpg" width="720" height="1280" loading="lazy" decoding="async" alt="หย่อนปลาส้มปลาตะเพียนทั้งตัวลงทอดในกระทะ">
       <video class="clip" muted loop playsinline preload="none" poster="media/kitchen.jpg" aria-label="วิดีโอ: หย่อนปลาส้มปลาตะเพียนทั้งตัวลงทอดในกระทะ"><source data-src="media/kitchen.mp4" type="video/mp4"></video>
       <div class="cap"><span class="no">02</span><h3>เข้าครัว</h3><p>“ทอดให้เหลือง ๆ นะ” เสียงน้ำมันในกระทะคือสัญญาณว่าใกล้ได้กินข้าว</p></div>
     </li>
-    <li class="frame" data-reveal style="--p:2;--d:2">
+    <li class="frame" data-chap="3" data-reveal style="--p:2;--d:2">
       <img class="still" src="media/table.jpg" width="720" height="1280" loading="lazy" decoding="async" alt="เด็กน้อยและครอบครัวแบ่งปลาส้มทอดกินด้วยกันที่โต๊ะ">
       <video class="clip" muted loop playsinline preload="none" poster="media/table.jpg" aria-label="วิดีโอ: เด็กน้อยและครอบครัวแบ่งปลาส้มทอดกินด้วยกันที่โต๊ะ"><source data-src="media/table.mp4" type="video/mp4"></video>
       <div class="cap"><span class="no">03</span><h3>ล้อมวง</h3><p>บางมื้ออร่อยขึ้น เพราะคนที่คิดถึงกลับมาครบโต๊ะ</p></div>
@@ -992,10 +1055,28 @@ footer .wrap{display:grid;gap:10px}
   <div class="wrap">
     <p class="kicker" data-reveal>เลือกชุดที่เหมาะกับบ้านคุณ</p>
     <h2 class="display" id="products-h" data-reveal>ปลาส้มปลาตะเพียนทั้งตัว เริ่มต้น 239 บาท</h2>
+    <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+      <defs>
+        <symbol id="ico-platapian" viewBox="0 0 28 16">
+          <path d="M26.5 8C23 2.8 16.5 1.2 10.6 4.2L5.2 6.8 1.4 3.2 2.8 8 1.4 12.8 5.2 9.2 10.6 11.8C16.5 14.8 23 13.2 26.5 8Z" fill="currentColor"/>
+          <circle cx="21.4" cy="6.8" r="1.15" fill="#FFFDF8"/>
+        </symbol>
+      </defs>
+    </svg>
     <div class="products">
       <article class="card product" id="trial-set" data-reveal>
         <span class="tag">พร้อมส่ง</span>
         <h3>ชุดลองชิม ปลาส้มปลาตะเพียนทั้งตัว (3 ตัว · ~800 กรัม)</h3>
+        <div class="fish-stamp-row" aria-label="ตราประทับจำนวนปลา 1 แพ็ก 3 ตัว">
+          <span class="fish-stamp-groups">
+            <span class="fish-cluster c-spice" aria-hidden="true">
+              <svg class="fish-ico"><use href="#ico-platapian"/></svg>
+              <svg class="fish-ico"><use href="#ico-platapian"/></svg>
+              <svg class="fish-ico"><use href="#ico-platapian"/></svg>
+            </span>
+          </span>
+          <span class="fish-stamp-meta">1 แพ็ก · 3 ตัว</span>
+        </div>
         <p class="price"><strong>239</strong> <span>บาท</span></p>
         <p class="per">เฉลี่ยประมาณ 80 บาท/ตัว</p>
         <p>ปลาตะเพียนทั้งตัว 3 ตัว น้ำหนักเฉลี่ย ~800 กรัม (อาจอ่อน/แก่เล็กน้อยตามธรรมชาติ) ค่าส่งด่วน Flash Express 40 บาท หรือแช่เย็น NIM Express 110 บาท</p>
@@ -1009,15 +1090,26 @@ footer .wrap{display:grid;gap:10px}
       <article class="card product best" id="promo-3pack" data-reveal style="--d:1">
         <span class="tag">ส่งฟรี Flash Express · คูปอง FREE599</span>
         <h3>โปร 3 แพ็ก ปลาส้มปลาตะเพียนทั้งตัว (9 ตัว · ~2.4 กก.)</h3>
+        <div class="fish-stamp-row" aria-label="ตราประทับจำนวนปลา 3 แพ็ก 9 ตัว">
+          <span class="fish-stamp-groups" aria-hidden="true">
+            <span class="fish-cluster c-spice"><svg class="fish-ico"><use href="#ico-platapian"/></svg><svg class="fish-ico"><use href="#ico-platapian"/></svg><svg class="fish-ico"><use href="#ico-platapian"/></svg></span>
+            <span class="fish-cluster c-gold"><svg class="fish-ico"><use href="#ico-platapian"/></svg><svg class="fish-ico"><use href="#ico-platapian"/></svg><svg class="fish-ico"><use href="#ico-platapian"/></svg></span>
+            <span class="fish-cluster c-leaf"><svg class="fish-ico"><use href="#ico-platapian"/></svg><svg class="fish-ico"><use href="#ico-platapian"/></svg><svg class="fish-ico"><use href="#ico-platapian"/></svg></span>
+          </span>
+          <span class="fish-stamp-meta">3 แพ็ก × 3 ตัว = 9 ตัว</span>
+        </div>
         <p class="price"><strong>599</strong> <span>บาท</span></p>
-        <p class="per">เฉลี่ยประมาณ 67 บาท/ตัว</p>
+        <p class="per"><span>เฉลี่ยประมาณ 67 บาท/ตัว</span> <span class="save-pill">ประหยัด 118฿ (ก่อนค่าส่ง)</span></p>
         <p>รวม 3 แพ็ก (9 ตัว · น้ำหนักเฉลี่ย ~2.4 กก. · เฉลี่ย ~67 บาท/ตัว) ส่งฟรีเฉพาะ Flash Express เมื่อเก็บคูปอง <strong>FREE599</strong> (ไม่รวมขนส่งแช่เย็น NIM Express 110 บาท)</p>
-        <div class="coupon">
+        <div class="coupon" id="coupon-card">
+          <span class="notch notch-l" aria-hidden="true"></span>
+          <span class="notch notch-r" aria-hidden="true"></span>
+          <span class="coupon-dogear" aria-hidden="true"></span>
           <span>คูปองส่งฟรี</span><code id="code">FREE599</code>
           <button class="btn btn-soft" type="button" id="copy" aria-describedby="copy-status">คัดลอกโค้ด</button>
           <span role="status" id="copy-status" aria-live="polite"></span>
         </div>
-        <a class="btn btn-gold" href="https://shop.line.me/@406mldzx" rel="noopener">สั่งโปร 3 แพ็ก 599 บาท</a>
+        <a class="btn btn-gold" id="promo-buy-btn" href="https://shop.line.me/@406mldzx" rel="noopener">สั่งโปร 3 แพ็ก 599 บาท</a>
       </article>
     </div>
     <div class="fit" data-reveal>
@@ -1037,18 +1129,19 @@ footer .wrap{display:grid;gap:10px}
   </div>
   <div class="scrub" id="scrub">
     <div class="pin">
-      <div class="stage">
+      <div class="stage" id="fry-stage" data-foley="leaf">
         <img class="still" src="media/steps.jpg" width="720" height="1280" loading="lazy" decoding="async" alt="ซับตัวปลาส้มปลาตะเพียนให้หมาดด้วยกระดาษก่อนทอด">
         <video id="steps-film" muted loop playsinline preload="none" controls poster="media/steps.jpg"
                aria-label="วิดีโอสาธิต: ซับตัวปลาให้หมาด ชุบไข่และหยอดไข่ในท้องปลา แล้วทอดไฟกลางจนเหลือง">
           <source data-src="media/steps.mp4" type="video/mp4">
         </video>
+        <div class="foley-pill" id="foley-pill" aria-hidden="true"><span class="f-dot"></span><span id="foley-label">ซับหมาดก่อนทอด · 00:00</span></div>
         <div class="meter-v" aria-hidden="true"><i id="scrub-bar"></i></div>
       </div>
       <ol class="steps" id="step-list">
-        <li class="step on"><h3>ซับตัวปลาให้หมาด</h3><p>ซับตัวปลาส้มให้หมาดก่อนลงกระทะ</p></li>
-        <li class="step"><h3>ชุบไข่ และหยอดไข่ลงในท้องปลา</h3><p>ตีไข่ไก่ ชุบให้ทั่วตัวปลา พร้อมหยอดไข่ลงในท้องปลา</p></li>
-        <li class="step"><h3>ทอดไฟกลางจนสุกทั่วถึง</h3><p>ทอดไฟกลางจนเหลืองหอม และสุกทั่วถึงก่อนรับประทาน</p></li>
+        <li class="step on" data-step="0"><h3>ซับตัวปลาให้หมาด</h3><p>ซับตัวปลาส้มให้หมาดก่อนลงกระทะ</p><span class="foley-note">เขียวใบตอง · พับซับน้ำมันไม่กระเด็น</span></li>
+        <li class="step" data-step="1"><h3>ชุบไข่ และหยอดไข่ลงในท้องปลา</h3><p>ตีไข่ไก่ ชุบให้ทั่วตัวปลา พร้อมหยอดไข่ลงในท้องปลา</p><span class="foley-note">ทองไข่ไก่ · เคลือบผิวนุ่ม ไม่ติดกระทะ</span></li>
+        <li class="step" data-step="2"><h3>ทอดไฟกลางจนสุกทั่วถึง</h3><p>ทอดไฟกลางจนเหลืองหอม และสุกทั่วถึงก่อนรับประทาน</p><span class="foley-note" id="step3-foley">ส้มอิฐ → ทองกรอบ · รอขอบเหลืองค่อยพลิกทีเดียว</span></li>
       </ol>
     </div>
   </div>
@@ -1148,6 +1241,11 @@ footer .wrap{display:grid;gap:10px}
 <section class="final" aria-labelledby="final-h">
   <div class="wrap">
     <img class="final-logo" data-reveal src="media/logo-clean-400.png" width="400" height="400" loading="lazy" decoding="async" alt="โลโก้ร้านปลาส้มหอม บ้านเรา">
+    <svg class="final-ribbon" viewBox="0 0 136 14" aria-hidden="true">
+      <path d="M4 9 C38 14, 98 14, 132 9" fill="none" stroke="#E06728" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M18 6 C46 11, 90 11, 118 6" fill="none" stroke="#F2A93B" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M34 3.5 C54 7.5, 82 7.5, 102 3.5" fill="none" stroke="#6F8E3D" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
     <h2 class="display" id="final-h" data-reveal>ลองชิมปลาส้มปลาตะเพียนทั้งตัว เริ่มที่ 239 บาท</h2>
     <p class="sub" style="margin-inline:auto" data-reveal>สั่งวันนี้ทาง LINE ร้านจัดส่งวันจันทร์–เสาร์ ตัดรอบ 12:00 น.</p>
     <div class="cta" data-reveal>
@@ -1170,7 +1268,7 @@ footer .wrap{display:grid;gap:10px}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="dock" id="dock">
-  <a class="btn btn-gold" href="https://shop.line.me/@406mldzx" rel="noopener">สั่งซื้อ 239.-</a>
+  <a class="btn btn-gold" id="dock-buy" href="https://shop.line.me/@406mldzx" rel="noopener">สั่งซื้อ 239.-</a>
   <a class="btn btn-line" href="https://lin.ee/y8t00CV" rel="noopener">แอดไลน์</a>
 </div>
 
@@ -1198,14 +1296,37 @@ footer .wrap{display:grid;gap:10px}
   }
   addEventListener('scroll',onScroll,{passive:true});onScroll();
 
-  // Coupon copy with visible + screen-reader feedback
-  var btn=d.getElementById('copy'), st=d.getElementById('copy-status');
+  // Coupon copy with perforated dog-ear fold + CTA highlight (only on done(true))
+  var btn=d.getElementById('copy'), st=d.getElementById('copy-status'),
+      couponCard=d.getElementById('coupon-card'), promoBuy=d.getElementById('promo-buy-btn'),
+      dockBuy=d.getElementById('dock-buy'), couponCopied=false;
   btn.addEventListener('click',function(){
-    var done=function(ok){st.textContent=ok?'คัดลอก FREE599 แล้ว นำไปใช้ที่ LINE MyShop ได้เลย':'คัดลอกไม่สำเร็จ พิมพ์โค้ด FREE599 ได้เลย';
-      btn.textContent=ok?'คัดลอกแล้ว ✓':'คัดลอกโค้ด';setTimeout(function(){btn.textContent='คัดลอกโค้ด';},2400);};
+    var done=function(ok){
+      st.textContent=ok?'คัดลอก FREE599 แล้ว นำไปวางที่ LINE MyShop ได้เลยค่ะ':'คัดลอกไม่สำเร็จ พิมพ์โค้ด FREE599 ได้เลย';
+      btn.textContent=ok?'คัดลอกแล้ว ✓':'คัดลอกโค้ด';
+      if(ok){
+        couponCopied=true;
+        if(couponCard)couponCard.classList.add('copied');
+        if(promoBuy)promoBuy.classList.add('coupon-ready');
+        if(dockBuy)dockBuy.textContent='ใช้โค้ด FREE599 · 599.-';
+      }
+      setTimeout(function(){btn.textContent='คัดลอกโค้ด';},2400);
+    };
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText('FREE599').then(function(){done(true);},function(){done(false);});}
     else{done(false);}
   });
+
+  // Mobile dock label adapts when viewing #products (never undersells 599 bundle)
+  var prodSec=d.getElementById('products');
+  if('IntersectionObserver' in window && prodSec && dockBuy){
+    var pio=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(couponCopied)return;
+        dockBuy.textContent=e.isIntersecting?'เลือกชุดสินค้า':'สั่งซื้อ 239.-';
+      });
+    },{threshold:0.15});
+    pio.observe(prodSec);
+  }
 
   // ── Film layer: every clip plays by itself while it is on screen ──
   var fine=matchMedia('(hover:hover) and (pointer:fine)').matches,
@@ -1236,15 +1357,34 @@ footer .wrap{display:grid;gap:10px}
     vids.forEach(function(v){vio.observe(v);});
   }else{vids.forEach(function(v){v._want=true;arm(v);go(v);});}
 
-  // Cooking film: plays on its own, the three steps light up in time with it; tap a step to jump there
+  // Cooking film Visual Foley: synced to exact steps.mp4 cuts [0, 1.79, 6.92, 10.54, 15.63]
   var film=d.getElementById('steps-film'),sbar=d.getElementById('scrub-bar'),
-      steps=[].slice.call(d.querySelectorAll('#step-list .step')),marks=[0,2,7],last=-1;
+      fryStage=d.getElementById('fry-stage'),foleyLabel=d.getElementById('foley-label'),
+      step3Foley=d.getElementById('step3-foley'),
+      steps=[].slice.call(d.querySelectorAll('#step-list .step')),
+      marks=[0,1.79,6.92],last=-1,lastPhase='';
   if(film&&steps.length){
     d.documentElement.classList.add('film-on');
     film.addEventListener('timeupdate',function(){
-      var t=film.currentTime,k=t<marks[1]?0:(t<marks[2]?1:2);
+      var t=film.currentTime,k=t<1.79?0:(t<6.92?1:2);
       if(film.duration){sbar.style.transform='scaleY('+(t/film.duration)+')';}
       if(k!==last){last=k;steps.forEach(function(s,i){s.classList.toggle('on',i===k);});}
+      var phase='leaf',label='ซับหมาดก่อนทอด · 00:00';
+      if(t>=15.63){phase='calm';label='สุกหอม พร้อมยกเสิร์ฟ';}
+      else if(t>=10.54){phase='crisp';label='รอยบั้งเหลืองกรอบ · 00:11';}
+      else if(t>=6.92){phase='sizzle';label='ลงกระทะไฟกลาง · 00:07';}
+      else if(t>=1.79){phase='egg';label='ชุบไข่เคลือบตัวปลา · 00:02';}
+      if(phase!==lastPhase){
+        lastPhase=phase;
+        if(fryStage)fryStage.setAttribute('data-foley',phase);
+        if(foleyLabel)foleyLabel.textContent=label;
+        if(steps[2])steps[2].classList.toggle('is-crisp',phase==='crisp'||phase==='calm');
+        if(step3Foley){
+          step3Foley.textContent=(phase==='crisp'||phase==='calm')
+            ?'ทองกรอบ · รอยบั้งเหลืองหอม กรอบนอกนุ่มใน'
+            :'ส้มอิฐ → ทองกรอบ · รอขอบเหลืองค่อยพลิกทีเดียว';
+        }
+      }
     });
     steps.forEach(function(s,i){s.addEventListener('click',function(){
       arm(film);film._hold=false;film._want=true;

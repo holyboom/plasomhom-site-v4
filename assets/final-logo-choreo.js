@@ -39,16 +39,16 @@
   };
 
   // 6 Ribbons: 3 fanning out TOP-LEFT (anchored beside fish), 3 fanning out BOTTOM-RIGHT (anchored under mountains)
-  // side: -1 = left, +1 = right
+  // wRatio: outer blade width as % of viewport height (13%–17% of screen height = bold dramatic palm-leaf blades!)
   var RIBBONS = [
     // Top-Left 3 strands
-    { side: -1, pal: PALETTES.spice, ax: -0.68, ay: -0.34, fanY: -0.66, reach: 0.96, maxW: 48, phase: 0.0,  freq: 4.6, amp: 44, stagger: 0.00 },
-    { side: -1, pal: PALETTES.gold,  ax: -0.72, ay: -0.24, fanY: -0.22, reach: 0.92, maxW: 44, phase: 1.45, freq: 4.3, amp: 40, stagger: 0.05 },
-    { side: -1, pal: PALETTES.leaf,  ax: -0.68, ay: -0.14, fanY:  0.18, reach: 0.88, maxW: 40, phase: 2.85, freq: 4.0, amp: 36, stagger: 0.10 },
+    { side: -1, pal: PALETTES.spice, ax: -0.68, ay: -0.34, fanY: -0.78, reach: 1.00, wRatio: 0.165, phase: 0.0,  freq: 4.4, amp: 46, stagger: 0.00 },
+    { side: -1, pal: PALETTES.gold,  ax: -0.72, ay: -0.24, fanY: -0.20, reach: 0.96, wRatio: 0.150, phase: 1.45, freq: 4.1, amp: 42, stagger: 0.05 },
+    { side: -1, pal: PALETTES.leaf,  ax: -0.68, ay: -0.14, fanY:  0.34, reach: 0.92, wRatio: 0.135, phase: 2.85, freq: 3.8, amp: 38, stagger: 0.10 },
     // Bottom-Right 3 strands (visible even at 0% half-medallion rise!)
-    { side:  1, pal: PALETTES.spice, ax:  0.68, ay: -0.18, fanY: -0.52, reach: 0.94, maxW: 48, phase: 0.75, freq: 4.5, amp: 44, stagger: 0.02 },
-    { side:  1, pal: PALETTES.gold,  ax:  0.66, ay: -0.06, fanY: -0.10, reach: 0.92, maxW: 44, phase: 2.15, freq: 4.2, amp: 40, stagger: 0.07 },
-    { side:  1, pal: PALETTES.leaf,  ax:  0.62, ay:  0.08, fanY:  0.28, reach: 0.86, maxW: 40, phase: 3.55, freq: 3.9, amp: 36, stagger: 0.12 }
+    { side:  1, pal: PALETTES.spice, ax:  0.68, ay: -0.18, fanY: -0.68, reach: 0.98, wRatio: 0.165, phase: 0.75, freq: 4.3, amp: 46, stagger: 0.02 },
+    { side:  1, pal: PALETTES.gold,  ax:  0.66, ay: -0.06, fanY: -0.12, reach: 0.96, wRatio: 0.150, phase: 2.15, freq: 4.0, amp: 42, stagger: 0.07 },
+    { side:  1, pal: PALETTES.leaf,  ax:  0.62, ay:  0.08, fanY:  0.40, reach: 0.90, wRatio: 0.135, phase: 3.55, freq: 3.7, amp: 38, stagger: 0.12 }
   ];
 
   var cw = 0, ch = 0, dpr = 1;
@@ -80,11 +80,11 @@
     return mt2 * mt * p0 + 3 * mt2 * t * p1 + 3 * mt * t2 * p2 + t2 * t * p3;
   }
 
-  // Natural palm-leaf taper: slender at medallion (u=0) -> broad dramatic flare near outer end (u=0.80) -> graceful pointed leaf tip (u=1)
+  // Natural palm-leaf dramatic taper: ultra-slender ~6px entering medallion -> MASSIVE 14-17% screen-height broad blade at outer end -> graceful pointed tip
   function leafWidth(u, maxW) {
-    if (u <= 0) return 3;
-    var grow = 0.14 + 0.86 * Math.pow(u, 1.28);
-    var tip = u > 0.80 ? Math.pow(clamp((1 - u) / 0.20, 0, 1), 0.72) : 1;
+    if (u <= 0) return 4;
+    var grow = 0.045 + 0.955 * Math.pow(u, 1.55);
+    var tip = u > 0.86 ? Math.pow(clamp((1 - u) / 0.14, 0, 1), 0.65) : 1;
     return maxW * grow * tip;
   }
 
@@ -95,10 +95,11 @@
     if (uMax <= 0.015) return;
 
     var side = rb.side;
-    var mobileScale = cw < 720 ? 0.66 : 1;
-    var maxW = rb.maxW * mobileScale;
-    var spanX = (cw * 0.52) * rb.reach;
-    var spanY = Math.min(ch * 0.44, 210);
+    var vh = window.innerHeight || 800;
+    var mobileScale = cw < 720 ? 0.62 : 1;
+    var maxW = clamp(vh * rb.wRatio, 78, 170) * mobileScale;
+    var spanX = (cw * 0.54) * rb.reach;
+    var spanY = Math.min(ch * 0.48, 250);
 
     // Live anchor inside medallion rim (clamped cleanly inside canvas so all 6 ribbons shine even at 0% half-rise)
     var x0 = cx + rb.ax * R;
@@ -206,8 +207,8 @@
       ctx.fill();
     }
 
-    // Fine longitudinal palm-leaf fiber veins along the ribbon
-    var offsets = [-0.62, -0.30, 0.0, 0.30, 0.62];
+    // Fine longitudinal palm-leaf fiber veins along the broad blade (9 crisp organic veins)
+    var offsets = [-0.78, -0.58, -0.38, -0.18, 0.0, 0.18, 0.38, 0.58, 0.78];
     offsets.forEach(function (of, oi) {
       ctx.beginPath();
       for (var k = 0; k < pts.length; k++) {
@@ -217,7 +218,7 @@
         else ctx.lineTo(fx, fy);
       }
       ctx.strokeStyle = oi % 2 === 0 ? 'rgba(255,244,218,0.22)' : 'rgba(42,18,6,0.16)';
-      ctx.lineWidth = 0.85;
+      ctx.lineWidth = oi === 4 ? 1.2 : 0.85;
       ctx.stroke();
     });
 

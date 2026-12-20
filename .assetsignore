@@ -2,3 +2,6 @@
 .wrangler
 .DS_Store
 scripts
+worker.js
+wrangler.jsonc
+node_modules

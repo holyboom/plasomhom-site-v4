@@ -30,7 +30,7 @@
 <link rel="preload" href="fonts/anuphan-thai-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/trirong-thai-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/pattaya-thai.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="media/hero.jpg" as="image">
+<link rel="preload" href="media/hero-esrgan-4k.webp" as="image" type="image/webp" fetchpriority="high">
 <script>document.documentElement.classList.add('js')</script>
 
 <script type="application/ld+json">
@@ -1186,6 +1186,9 @@ footer a:hover{color:#FFF4DC}
   </picture>
   <video class="hero-film" id="hero-film" autoplay muted loop playsinline preload="metadata" poster="media/hero-esrgan-4k.webp"
          aria-label="วิดีโอบรรยากาศ: ครอบครัวสามรุ่นล้อมวงกินข้าวกับปลาส้มปลาตะเพียนทอดทั้งตัว">
+    <source src="media/hero-m.av1.mp4" type='video/mp4; codecs="av01.0.08M.08"' media="(max-width: 919px)">
+    <source src="media/hero-m.hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L150.90"' media="(max-width: 919px)">
+    <source src="media/hero-m.mp4" type="video/mp4" media="(max-width: 919px)">
     <source src="media/hero-esrgan-4k.av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
     <source src="media/hero-esrgan-4k.hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L150.90"'>
     <source src="media/hero-esrgan-4k.mp4" type='video/mp4; codecs="avc1.640033"'>
@@ -1688,8 +1691,17 @@ footer a:hover{color:#FFF4DC}
       }
       setTimeout(function(){btn.textContent='คัดลอกโค้ด';},2400);
     };
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText('FREE599').then(function(){done(true);},function(){done(false);});}
-    else{done(false);}
+    // LINE / Facebook in-app browsers often block the async Clipboard API, so fall back to a hidden textarea copy.
+    var legacy=function(){
+      try{
+        var ta=d.createElement('textarea');ta.value='FREE599';ta.setAttribute('readonly','');
+        ta.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';
+        d.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);
+        var ok=d.execCommand('copy');d.body.removeChild(ta);return ok;
+      }catch(_){return false;}
+    };
+    if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext){navigator.clipboard.writeText('FREE599').then(function(){done(true);},function(){done(legacy());});}
+    else{done(legacy());}
   });
 
   // Mobile dock label adapts when viewing #products (never undersells 599 bundle)
@@ -1803,7 +1815,13 @@ footer a:hover{color:#FFF4DC}
   var vHero=d.getElementById('hero-film'),pauseBtn=d.getElementById('heroPauseBtn');
   var sceneBtns=d.querySelectorAll('[data-hero-scene]');
   if(vHero&&sceneBtns.length){
-    var heroScenes={
+    // Phones get 1080p clips (~70-80% lighter); wide screens keep the 4K masters.
+    var smallScreen=matchMedia('(max-width:919px)').matches;
+    var heroScenes=smallScreen?{
+      hero:{av1:'media/hero-m.av1.mp4',hevc:'media/hero-m.hevc.mp4',h264:'media/hero-m.mp4',fb:'media/hero.mp4',poster:'media/hero-esrgan-4k.webp'},
+      kitchen:{av1:'media/kitchen-m.av1.mp4',hevc:'media/kitchen-m.hevc.mp4',h264:'media/kitchen.mp4',fb:'media/kitchen.mp4',poster:'media/kitchen.jpg'},
+      lime:{av1:'media/lime-m.av1.mp4',hevc:'media/lime-m.hevc.mp4',h264:'media/lime-m.mp4',fb:'media/lime.mp4',poster:'media/lime.jpg'}
+    }:{
       hero:{av1:'media/hero-esrgan-4k.av1.mp4',hevc:'media/hero-esrgan-4k.hevc.mp4',h264:'media/hero-esrgan-4k.mp4',fb:'media/hero.mp4',poster:'media/hero-esrgan-4k.webp'},
       kitchen:{av1:'media/kitchen-4k.av1.mp4',hevc:'media/kitchen-4k.hevc.mp4',h264:'media/kitchen.mp4',fb:'media/kitchen.mp4',poster:'media/kitchen.jpg'},
       lime:{av1:'media/lime-4k.av1.mp4',hevc:'media/lime-4k.hevc.mp4',h264:'media/lime.mp4',fb:'media/lime.mp4',poster:'media/lime.jpg'}

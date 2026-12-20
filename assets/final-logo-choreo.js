@@ -267,14 +267,17 @@
         var ang = Math.atan2(sdy, sdx);
         var wAvg = Math.max(pt0.w, pt1.w) + 2.4;
         var tw = pal.tex.naturalWidth, th = pal.tex.naturalHeight;
-        var srcX = ((q * 11) % (tw - 48));
+        // Seamless ping-pong UV sampling along the photographic palm-leaf tile (ZERO wrap seam!)
+        var maxOff = Math.max(1, tw - 48);
+        var rawP = (q * 7) % (maxOff * 2);
+        var srcX = rawP <= maxOff ? rawP : (maxOff * 2 - rawP);
         var srcW = Math.min(48, tw - srcX);
 
         ctx.save();
         ctx.clip();
         ctx.translate(pt0.x, pt0.y);
         ctx.rotate(ang);
-        ctx.drawImage(pal.tex, srcX, 0, srcW, th, -0.9, -wAvg * 0.5, segLen, wAvg);
+        ctx.drawImage(pal.tex, srcX, 6, srcW, th - 12, -0.9, -wAvg * 0.5, segLen, wAvg);
 
         // Authentic 3D weave lighting & under-strand ambient occlusion shadow
         if (light < 0) {

@@ -794,8 +794,38 @@ tbody th{font-weight:600;color:#FFF4DC}
 .brand{display:inline-flex;align-items:center;gap:10px}
 .logo{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 2px rgba(251,239,217,.35)}
 .hero-logo{width:clamp(92px,24vw,132px);height:auto;border-radius:50%;margin-bottom:16px;box-shadow:0 14px 40px rgba(0,0,0,.5),0 0 0 3px rgba(251,239,217,.5)}
-.final-logo{width:min(46vw,190px);height:auto;border-radius:50%;margin:0 auto 14px;box-shadow:0 18px 44px rgba(88,52,16,.28)}
-.final-ribbon{width:136px;height:14px;margin:0 auto 18px;display:block}
+.final-logo-stage{position:relative;width:min(100%,460px);margin:0 auto 14px;--flutter:1}
+.final-logo-svg{width:100%;height:auto;display:block;overflow:visible}
+.fl-medallion-shadow{filter:drop-shadow(0 16px 34px rgba(88,52,16,.24))}
+.fl-ribbon-group{transform-box:fill-box;transform-origin:center}
+.fl-ribbon-top{animation:fl-sway-top 3.6s ease-in-out infinite alternate}
+.fl-ribbon-bot{animation:fl-sway-bot 3.9s ease-in-out infinite alternate}
+.final-logo-stage.is-docked .fl-ribbon-top,.final-logo-stage.is-docked .fl-ribbon-bot{animation-play-state:paused}
+@keyframes fl-sway-top{
+  0%{transform:translateY(calc(-5px * var(--flutter))) rotate(calc(-1.4deg * var(--flutter)))}
+  50%{transform:translateY(calc(4px * var(--flutter))) rotate(calc(1.1deg * var(--flutter)))}
+  100%{transform:translateY(calc(-3px * var(--flutter))) rotate(calc(-0.8deg * var(--flutter)))}
+}
+@keyframes fl-sway-bot{
+  0%{transform:translateY(calc(5px * var(--flutter))) rotate(calc(1.3deg * var(--flutter)))}
+  50%{transform:translateY(calc(-4px * var(--flutter))) rotate(calc(-1.1deg * var(--flutter)))}
+  100%{transform:translateY(calc(3px * var(--flutter))) rotate(calc(0.9deg * var(--flutter)))}
+}
+.fl-fish-patch{opacity:0;transition:opacity 120ms ease}
+.final-logo-stage.is-flicking .fl-fish-patch{opacity:1}
+.fl-fish-moving{opacity:0;transform-box:fill-box;transform-origin:78% 58%}
+.final-logo-stage.is-flicking .fl-fish-moving{opacity:1;animation:fl-fish-flick 1050ms cubic-bezier(0.22,1,0.36,1) both}
+@keyframes fl-fish-flick{
+  0%{transform:translate(0,0) rotate(0deg) scale(1,1)}
+  18%{transform:translate(3px,4px) rotate(-5deg) scale(.96,1.04)}
+  48%{transform:translate(-5px,-9px) rotate(7.5deg) scale(1.04,.97)}
+  70%{transform:translate(-2px,-3px) rotate(2.8deg) scale(1.01,.99)}
+  86%{transform:translate(0,1px) rotate(-1deg) scale(.995,1.005)}
+  100%{transform:translate(0,0) rotate(0deg) scale(1,1)}
+}
+@media (prefers-reduced-motion:reduce){
+  .fl-ribbon-group,.fl-inner-veil,.fl-fish-patch,.fl-fish-moving{display:none!important}
+}
 /* a still image always sits under each clip, so nothing is ever blank before the film starts */
 .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .frame .clip,.lime .clip,.stage video{position:relative;z-index:1}
@@ -817,7 +847,7 @@ tbody th{font-weight:600;color:#FFF4DC}
 .fit-list li{position:relative;padding-left:26px;color:var(--ink-2)}.fit-list li::before{content:"–";position:absolute;left:8px;color:var(--chili);font-weight:700}
 
 /* Final CTA + footer */
-.final{text-align:center;background:linear-gradient(180deg,var(--cream),#F6E6C6)}
+.final{text-align:center;overflow:hidden;background:linear-gradient(180deg,var(--cream),#F6E6C6)}
 .final .cta{justify-content:center}
 footer{background:var(--umber);color:#CDB894;padding:34px 0 96px;font-size:.93rem}
 footer a{color:#F2D38D}
@@ -1240,12 +1270,49 @@ footer .wrap{display:grid;gap:10px}
 <!-- ═════ FINAL CTA ═════ -->
 <section class="final" aria-labelledby="final-h">
   <div class="wrap">
-    <img class="final-logo" data-reveal src="media/logo-clean-400.png" width="400" height="400" loading="lazy" decoding="async" alt="โลโก้ร้านปลาส้มหอม บ้านเรา">
-    <svg class="final-ribbon" viewBox="0 0 136 14" aria-hidden="true">
-      <path d="M4 9 C38 14, 98 14, 132 9" fill="none" stroke="#E06728" stroke-width="2.6" stroke-linecap="round"/>
-      <path d="M18 6 C46 11, 90 11, 118 6" fill="none" stroke="#F2A93B" stroke-width="2.4" stroke-linecap="round"/>
-      <path d="M34 3.5 C54 7.5, 82 7.5, 102 3.5" fill="none" stroke="#6F8E3D" stroke-width="2.2" stroke-linecap="round"/>
-    </svg>
+    <div class="final-logo-stage" id="final-logo-stage">
+      <svg class="final-logo-svg" viewBox="-200 0 800 400" role="img" aria-label="โลโก้ร้านปลาส้มหอม บ้านเรา">
+        <defs>
+          <clipPath id="fl-circle-clip">
+            <circle cx="200" cy="200" r="196"/>
+          </clipPath>
+          <clipPath id="fl-fish-clip">
+            <path d="M126,104 C135,91 162,85 198,87 C220,88 234,96 243,107 C255,104 267,97 277,94 C277,105 275,114 274,118 C277,125 280,133 281,141 C268,139 256,135 246,132 C234,143 214,150 188,148 C160,146 137,133 128,116 C125,111 125,107 126,104 Z"/>
+          </clipPath>
+          <filter id="fl-patch-blur" x="-10%" y="-10%" width="120%" height="120%">
+            <feGaussianBlur stdDeviation="2.2"/>
+          </filter>
+        </defs>
+
+        <!-- Base Medallion -->
+        <g class="fl-medallion-shadow" clip-path="url(#fl-circle-clip)">
+          <image href="media/logo-clean-400.png" x="0" y="0" width="400" height="400"/>
+          <!-- Soft cream veil hiding inner painted ribbons until the outer ribbons glide back in -->
+          <path class="fl-inner-veil" d="M46,128 C76,94 114,98 158,140 L152,158 C110,132 78,136 52,166 Z" fill="#FDECD2" filter="url(#fl-patch-blur)" opacity="0.88"/>
+          <path class="fl-inner-veil" d="M120,338 C205,316 284,284 352,290 L346,326 C284,334 210,338 124,344 Z" fill="#FDECD2" filter="url(#fl-patch-blur)" opacity="0.88"/>
+          <!-- Cream under-patch shown ONLY during the 1s fish flick so there is zero double-fish ghosting -->
+          <path class="fl-fish-patch" d="M128,105 C137,93 162,87 197,89 C218,90 232,97 241,108 C253,105 265,99 275,96 C275,106 273,114 272,118 C275,125 278,132 279,139 C267,137 255,133 245,130 C233,141 213,148 188,146 C161,144 139,131 130,116 Z" fill="#FDECD2" filter="url(#fl-patch-blur)"/>
+          <!-- Animated Pla Tapian fish layer (exact clip from logo-clean-400.png) -->
+          <g class="fl-fish-moving">
+            <image href="media/logo-clean-400.png" x="0" y="0" width="400" height="400" clip-path="url(#fl-fish-clip)"/>
+          </g>
+        </g>
+
+        <!-- TOP 3-Color Ribbons: fluttering outside LEFT, gliding smoothly back INTO the logo under the fish -->
+        <g class="fl-ribbon-group fl-ribbon-top" fill="none" stroke-linecap="round">
+          <path class="fl-ribbon-path" d="M-192,148 C-136,106 -86,166 -32,134 C14,106 38,142 58,122 C80,98 110,104 148,136" stroke="#C24312" stroke-width="11"/>
+          <path class="fl-ribbon-path" d="M-184,169 C-128,129 -78,186 -26,154 C20,126 36,158 54,140 C78,114 110,120 154,146" stroke="#D68E23" stroke-width="9.5"/>
+          <path class="fl-ribbon-path" d="M-172,189 C-118,151 -70,202 -18,172 C26,146 42,172 58,155 C84,132 116,138 164,154" stroke="#5E6F24" stroke-width="9"/>
+        </g>
+
+        <!-- BOTTOM 3-Color Ribbons: fluttering outside RIGHT, gliding smoothly back INTO the logo under the mountains -->
+        <g class="fl-ribbon-group fl-ribbon-bot" fill="none" stroke-linecap="round">
+          <path class="fl-ribbon-path" d="M592,262 C536,304 484,244 430,280 C388,306 366,288 344,294 C308,292 272,306 218,322" stroke="#C24312" stroke-width="11.5"/>
+          <path class="fl-ribbon-path" d="M584,284 C528,324 476,268 424,302 C382,326 358,306 334,310 C302,310 270,322 222,327" stroke="#D68E23" stroke-width="10"/>
+          <path class="fl-ribbon-path" d="M572,306 C518,344 466,292 414,324 C372,346 348,324 322,325 C292,324 260,332 214,334" stroke="#5E6F24" stroke-width="9"/>
+        </g>
+      </svg>
+    </div>
     <h2 class="display" id="final-h" data-reveal>ลองชิมปลาส้มปลาตะเพียนทั้งตัว เริ่มที่ 239 บาท</h2>
     <p class="sub" style="margin-inline:auto" data-reveal>สั่งวันนี้ทาง LINE ร้านจัดส่งวันจันทร์–เสาร์ ตัดรอบ 12:00 น.</p>
     <div class="cta" data-reveal>
@@ -1471,6 +1538,7 @@ footer .wrap{display:grid;gap:10px}
 })();
 </script>
 <script src="/assets/woven-reveal.js" defer></script>
+<script src="/assets/final-logo-choreo.js" defer></script>
 <script src="/assets/psh-telemetry.js" defer></script>
 </body>
 </html>

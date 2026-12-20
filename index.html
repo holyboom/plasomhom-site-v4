@@ -772,11 +772,33 @@ footer .wrap{display:grid;gap:10px}
 
 <!-- ═════ HERO ═════ -->
 <div class="hero" id="top">
-  <img class="hero-film hero-still" src="media/hero.jpg" width="1080" height="1920" alt="" aria-hidden="true" fetchpriority="high">
-  <video class="hero-film" id="hero-film" autoplay muted loop playsinline preload="metadata" poster="media/hero.jpg"
+  <picture style="display:contents">
+    <source srcset="media/hero-4k.webp" type="image/webp">
+    <img class="hero-film hero-still" src="media/hero.jpg" width="2160" height="3840" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
+  </picture>
+  <video class="hero-film" id="hero-film" autoplay muted loop playsinline preload="metadata" poster="media/hero-4k.webp"
          aria-label="วิดีโอบรรยากาศ: ครอบครัวสามรุ่นล้อมวงกินข้าวกับปลาส้มปลาตะเพียนทอดทั้งตัว">
+    <source src="media/hero-4k.av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+    <source src="media/hero-4k.hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L150.90"'>
+    <source src="media/hero-4k.mp4" type='video/mp4; codecs="avc1.640033"'>
     <source src="media/hero.mp4" type="video/mp4">
   </video>
+  <script>
+  (function(){
+    try{
+      var c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+      var slow=c&&(c.saveData||c.effectiveType==='slow-2g'||c.effectiveType==='2g');
+      if(slow){
+        var v=document.getElementById('hero-film');
+        if(v){
+          while(v.firstChild)v.removeChild(v.firstChild);
+          var s=document.createElement('source');s.src='media/hero.mp4';s.type='video/mp4';
+          v.appendChild(s);v.load();
+        }
+      }
+    }catch(_){}
+  })();
+  </script>
   <div class="scrim" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
   <span class="bar bar-t" aria-hidden="true"></span><span class="bar bar-b" aria-hidden="true"></span>

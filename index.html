@@ -507,7 +507,7 @@ img,svg{max-width:100%;display:block}
 .hero-ctl[aria-pressed="true"]{background:linear-gradient(120deg,#F2A93B,#E0732E);color:#1E1008;box-shadow:0 4px 18px rgba(242,169,59,.35)}
 @media (min-width:920px){
   .hero{min-height:calc(100svh - 60px)}
-  .hero::before{background:url("media/hero-4k.webp") 68% 54%/cover;filter:blur(48px) brightness(.38) saturate(1.25)}
+  .hero::before{background:url("media/hero-esrgan-4k.webp") 68% 54%/cover;filter:blur(48px) brightness(.38) saturate(1.25)}
   .hero .wrap{justify-content:center;padding:40px 0 96px;min-height:calc(100svh - 60px)}
   .hero-copy{max-width:min(620px,54%);margin:0}
   .hero-dock{position:absolute;left:0;right:0;bottom:22px;z-index:4;width:100%;margin:0;flex-wrap:nowrap}
@@ -794,14 +794,14 @@ footer .wrap{display:grid;gap:10px}
 <!-- ═════ HERO ═════ -->
 <div class="hero" id="top">
   <picture style="display:contents">
-    <source srcset="media/hero-4k.webp" type="image/webp">
+    <source srcset="media/hero-esrgan-4k.webp" type="image/webp">
     <img class="hero-film hero-still" src="media/hero.jpg" width="2160" height="3840" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
   </picture>
-  <video class="hero-film" id="hero-film" autoplay muted loop playsinline preload="metadata" poster="media/hero-4k.webp"
+  <video class="hero-film" id="hero-film" autoplay muted loop playsinline preload="metadata" poster="media/hero-esrgan-4k.webp"
          aria-label="วิดีโอบรรยากาศ: ครอบครัวสามรุ่นล้อมวงกินข้าวกับปลาส้มปลาตะเพียนทอดทั้งตัว">
-    <source src="media/hero-4k.av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
-    <source src="media/hero-4k.hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L150.90"'>
-    <source src="media/hero-4k.mp4" type='video/mp4; codecs="avc1.640033"'>
+    <source src="media/hero-esrgan-4k.av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+    <source src="media/hero-esrgan-4k.hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L150.90"'>
+    <source src="media/hero-esrgan-4k.mp4" type='video/mp4; codecs="avc1.640033"'>
     <source src="media/hero.mp4" type="video/mp4">
   </video>
   <script>
@@ -1220,7 +1220,7 @@ footer .wrap{display:grid;gap:10px}
   var sceneBtns=d.querySelectorAll('[data-hero-scene]');
   if(vHero&&sceneBtns.length){
     var heroScenes={
-      hero:{av1:'media/hero-4k.av1.mp4',hevc:'media/hero-4k.hevc.mp4',h264:'media/hero-4k.mp4',fb:'media/hero.mp4',poster:'media/hero-4k.webp'},
+      hero:{av1:'media/hero-esrgan-4k.av1.mp4',hevc:'media/hero-esrgan-4k.hevc.mp4',h264:'media/hero-esrgan-4k.mp4',fb:'media/hero.mp4',poster:'media/hero-esrgan-4k.webp'},
       kitchen:{av1:'media/kitchen-4k.av1.mp4',hevc:'media/kitchen-4k.hevc.mp4',h264:'media/kitchen.mp4',fb:'media/kitchen.mp4',poster:'media/kitchen.jpg'},
       lime:{av1:'media/lime-4k.av1.mp4',hevc:'media/lime-4k.hevc.mp4',h264:'media/lime.mp4',fb:'media/lime.mp4',poster:'media/lime.jpg'}
     };

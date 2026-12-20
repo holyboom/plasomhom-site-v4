@@ -1,16 +1,56 @@
-/* Privacy-First Group & Creative UTM Telemetry Beacon for ปลาส้มหอม บ้านเรา (biz=plasomhom)
-   Honors Global Privacy Control (GPC) and Do Not Track; zero cookies, zero PII. */
+/* Privacy-First Group & Creative UTM Telemetry Beacon + Meta Pixel for ปลาส้มหอม บ้านเรา (biz=plasomhom)
+   Honors Global Privacy Control (GPC), Do Not Track, and ?notrack=1. */
 (function () {
   try {
     if (navigator.globalPrivacyControl || navigator.doNotTrack === "1") return;
     if (location.search.indexOf("notrack=1") !== -1) return;
 
+    const META_PIXEL_ID = "1098325303265682";
     const ENDPOINT = "https://jarvis-penthouse.holyboom18.workers.dev/api/telemetry";
     const qs = new URLSearchParams(location.search);
     const utmSource = (qs.get("utm_source") || "").slice(0, 64);
     const utmMedium = (qs.get("utm_medium") || "").slice(0, 64);
     const utmCampaign = (qs.get("utm_campaign") || "").slice(0, 96);
     const utmContent = (qs.get("utm_content") || "").slice(0, 96);
+
+    // Initialize Meta Pixel (deferred, non-blocking)
+    (function initMetaPixel() {
+      try {
+        if (!window.fbq) {
+          var n = window.fbq = function () {
+            n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+          };
+          if (!window._fbq) window._fbq = n;
+          n.push = n;
+          n.loaded = true;
+          n.version = "2.0";
+          n.queue = [];
+          var t = document.createElement("script");
+          t.async = true;
+          t.src = "https://connect.facebook.net/en_US/fbevents.js";
+          var s = document.getElementsByTagName("script")[0];
+          if (s && s.parentNode) s.parentNode.insertBefore(t, s);
+          else document.head.appendChild(t);
+        }
+        window.fbq("init", META_PIXEL_ID);
+        window.fbq("track", "PageView");
+        var p = location.pathname || "/";
+        if (p === "/" || p.indexOf("/price-shipping") === 0) {
+          window.fbq("track", "ViewContent", {
+            content_name: p === "/" ? "Plasomhom Home" : "Plasomhom Price & Shipping",
+            content_ids: ["PSH-TRIAL-3", "PSH-PROMO-9"],
+            content_type: "product",
+            currency: "THB",
+            value: 239
+          });
+        } else {
+          window.fbq("track", "ViewContent", {
+            content_name: document.title || p,
+            content_category: "Plasomhom Guide"
+          });
+        }
+      } catch (_) {}
+    })();
 
     const sidKey = "psh_tel_sid";
     let sessionId = "";
@@ -35,12 +75,29 @@
       const href = a.href;
       if (href.indexOf("shop.line.me") !== -1) {
         pushInteraction("click_line_shop", href);
+        try {
+          if (window.fbq) {
+            window.fbq("track", "InitiateCheckout", {
+              content_name: "LINE MyShop Click",
+              content_ids: ["PSH-TRIAL-3", "PSH-PROMO-9"],
+              content_type: "product",
+              currency: "THB",
+              value: 239
+            });
+          }
+        } catch (_) {}
         flush(true);
       } else if (href.indexOf("lin.ee") !== -1 || href.indexOf("line.me") !== -1) {
         pushInteraction("click_line_oa", href);
+        try {
+          if (window.fbq) window.fbq("track", "Contact", { content_name: "LINE OA @plasomhom" });
+        } catch (_) {}
         flush(true);
       } else if (href.indexOf("tel:") === 0) {
         pushInteraction("click_phone", "store_phone");
+        try {
+          if (window.fbq) window.fbq("track", "Contact", { content_name: "Store Phone" });
+        } catch (_) {}
         flush(true);
       }
     }, true);

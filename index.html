@@ -437,9 +437,14 @@ img,svg{max-width:100%;display:block}
 :focus-visible{outline:3px solid var(--gold-hi);outline-offset:3px;border-radius:8px}
 
 /* ───────── Scroll progress + header ───────── */
-.progress{position:fixed;inset:0 0 auto 0;height:3px;z-index:60;background:linear-gradient(90deg,var(--gold-hi),var(--chili));
+.progress{position:fixed;inset:0 0 auto 0;height:3px;z-index:60;
+  background:linear-gradient(90deg,#C84B1C 0%,#F2A93B 52%,#6F8E3D 100%);
+  box-shadow:0 0 14px rgba(242,169,59,.55);
   transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
-.top{position:sticky;top:0;z-index:50;background:rgba(31,19,11,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#FBEFD9}
+.top{position:sticky;top:0;z-index:50;background:rgba(31,19,11,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#FBEFD9;
+  border-bottom:1px solid rgba(242,169,59,.14)}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;
+  background:linear-gradient(90deg,rgba(200,75,28,.55) 0%,rgba(242,169,59,.75) 50%,rgba(111,142,61,.55) 100%);opacity:.75;pointer-events:none}
 .top .wrap{display:flex;align-items:center;gap:18px;min-height:60px}
 .brand{font-family:"Trirong",serif;font-weight:700;font-size:1.15rem;text-decoration:none;white-space:nowrap}
 .brand b{color:var(--gold-hi);font-weight:700}
@@ -496,9 +501,35 @@ img,svg{max-width:100%;display:block}
 .cue span{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#FBEFD9;animation:cue 1.8s var(--ease-out) infinite}
 .hero-dock{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;width:100%}
 .hero-proof{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
-.hero-proof li{padding:6px 11px;border-radius:999px;background:rgba(18,10,6,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  box-shadow:inset 0 0 0 1px rgba(251,239,217,.16);font-size:.77rem;color:#F3DDB6;white-space:nowrap}
+.hero-proof li{padding:6px 11px;border-radius:999px;background:rgba(18,10,6,.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:inset 0 0 0 1px rgba(251,239,217,.16);font-size:.77rem;color:#F3DDB6;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
 .hero-proof li strong{color:#FBD98B;font-weight:700}
+.hero-proof li.p-gold{box-shadow:inset 0 0 0 1px rgba(242,169,59,.42);background:rgba(42,24,10,.68)}
+.hero-proof li.p-leaf{box-shadow:inset 0 0 0 1px rgba(127,166,68,.38)}
+.hero-proof li.p-spice{box-shadow:inset 0 0 0 1px rgba(224,103,40,.38)}
+.hero-proof .p-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.hero-proof .d-spice{background:#E06728;box-shadow:0 0 8px rgba(224,103,40,.7)}
+.hero-proof .d-gold{background:#F2A93B;box-shadow:0 0 8px rgba(242,169,59,.7)}
+.hero-proof .d-leaf{background:#7FA644;box-shadow:0 0 8px rgba(127,166,68,.7)}
+.hero-glow{position:absolute;inset:0;z-index:0;pointer-events:none;transition:background 700ms var(--ease-out),opacity 700ms var(--ease-out);
+  background:
+    radial-gradient(ellipse 52% 58% at 18% 46%,rgba(242,169,59,.22) 0%,rgba(200,75,28,.11) 42%,transparent 74%),
+    radial-gradient(ellipse 38% 42% at 62% 84%,rgba(111,142,61,.14) 0%,transparent 70%)}
+.hero[data-scene="kitchen"] .hero-glow{
+  background:
+    radial-gradient(ellipse 56% 60% at 20% 48%,rgba(217,88,38,.28) 0%,rgba(242,169,59,.15) 45%,transparent 74%),
+    radial-gradient(ellipse 40% 42% at 64% 80%,rgba(242,169,59,.16) 0%,transparent 70%)}
+.hero[data-scene="lime"] .hero-glow{
+  background:
+    radial-gradient(ellipse 52% 58% at 18% 46%,rgba(111,142,61,.26) 0%,rgba(242,169,59,.14) 45%,transparent 74%),
+    radial-gradient(ellipse 42% 45% at 62% 78%,rgba(127,166,68,.18) 0%,transparent 70%)}
+.hero-ribbons{position:absolute;left:0;right:0;bottom:64px;width:100%;height:260px;z-index:1;pointer-events:none;opacity:.82}
+.hero-ribbons path{fill:none;stroke-linecap:round;stroke-dasharray:1600;stroke-dashoffset:1600;animation:ribbon-draw 1.9s var(--ease-out) forwards}
+.hero-ribbons .r-spice{stroke:#E06728;stroke-width:2.4;opacity:.75;animation-delay:.25s;filter:drop-shadow(0 0 8px rgba(224,103,40,.55))}
+.hero-ribbons .r-gold{stroke:#F2A93B;stroke-width:3;opacity:.88;animation-delay:.42s;filter:drop-shadow(0 0 10px rgba(242,169,59,.6))}
+.hero-ribbons .r-leaf{stroke:#7FA644;stroke-width:2.2;opacity:.72;animation-delay:.58s;filter:drop-shadow(0 0 8px rgba(127,166,68,.5))}
+@keyframes ribbon-draw{to{stroke-dashoffset:0}}
+@media (max-width:919px){.hero-ribbons{height:150px;bottom:140px;opacity:.55}}
 .hero-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .hero-ctl{border:0;cursor:pointer;font-family:inherit;font-size:.77rem;font-weight:600;padding:6px 12px;border-radius:999px;
   background:rgba(18,10,6,.62);color:#EAD4B2;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
@@ -792,7 +823,7 @@ footer .wrap{display:grid;gap:10px}
 <main id="main">
 
 <!-- ═════ HERO ═════ -->
-<div class="hero" id="top">
+<div class="hero" id="top" data-scene="hero">
   <picture style="display:contents">
     <source srcset="media/hero-esrgan-4k.webp" type="image/webp">
     <img class="hero-film hero-still" src="media/hero.jpg" width="2160" height="3840" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
@@ -821,6 +852,12 @@ footer .wrap{display:grid;gap:10px}
   })();
   </script>
   <div class="scrim" aria-hidden="true"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <svg class="hero-ribbons" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+    <path class="r-spice" d="M-20,178 C210,122 410,214 670,152 C920,92 1140,188 1460,116"/>
+    <path class="r-gold"  d="M-20,196 C230,146 430,228 690,168 C945,110 1165,202 1460,134"/>
+    <path class="r-leaf"  d="M-20,214 C250,170 450,242 710,184 C970,128 1190,216 1460,152"/>
+  </svg>
   <div class="grain" aria-hidden="true"></div>
   <span class="bar bar-t" aria-hidden="true"></span><span class="bar bar-b" aria-hidden="true"></span>
   <div class="wrap">
@@ -844,10 +881,10 @@ footer .wrap{display:grid;gap:10px}
     </div>
     <div class="hero-dock">
       <ul class="hero-proof" aria-label="จุดเด่นสินค้าและโปรโมชัน">
-        <li>ชุดลองชิม 3 ตัว <strong>239฿</strong></li>
-        <li>โปร 3 แพ็ก 9 ตัว <strong>599฿ ส่งฟรี (FREE599)</strong></li>
-        <li>ซีลสุญญากาศสะอาด</li>
-        <li>ส่ง จ.–ส. ตัดรอบ 12:00</li>
+        <li class="p-spice"><span class="p-dot d-spice" aria-hidden="true"></span>ชุดลองชิม 3 ตัว <strong>239฿</strong></li>
+        <li class="p-gold"><span class="p-dot d-gold" aria-hidden="true"></span>โปร 3 แพ็ก 9 ตัว <strong>599฿ ส่งฟรี (FREE599)</strong></li>
+        <li class="p-leaf"><span class="p-dot d-leaf" aria-hidden="true"></span>ซีลสุญญากาศสะอาด</li>
+        <li><span class="p-dot d-spice" aria-hidden="true"></span>ส่ง จ.–ส. ตัดรอบ 12:00</li>
       </ul>
       <div class="hero-controls" role="group" aria-label="เลือกฉากวิดีโอ Hero 4K">
         <button type="button" class="hero-ctl" data-hero-scene="hero" aria-pressed="true">01 · มื้อครอบครัว</button>
@@ -1228,6 +1265,8 @@ footer .wrap{display:grid;gap:10px}
       b.addEventListener('click',function(){
         var key=b.getAttribute('data-hero-scene'),sc=heroScenes[key];
         if(!sc)return;
+        var heroEl=d.getElementById('top');
+        if(heroEl)heroEl.setAttribute('data-scene',key);
         sceneBtns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
         vHero.style.opacity='0.25';
         vHero.poster=sc.poster;

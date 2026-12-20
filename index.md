@@ -4,6 +4,7 @@
 
 - สั่งซื้อ: [LINE MyShop](https://shop.line.me/@406mldzx)
 - แชตกับร้าน: [LINE @plasomhom](https://lin.ee/y8t00CV)
+- Facebook Page: [ปลาส้มหอม บ้านเรา (@plasomhombaanrao)](https://www.facebook.com/plasomhombaanrao)
 - โทร: 094-665-6255 (08:00–20:00 น.)
 - หน้าเว็บ: https://plasomhom.com/
 - ปรับปรุงข้อมูลล่าสุด: 2026-12-20

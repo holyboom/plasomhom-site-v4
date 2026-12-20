@@ -794,37 +794,48 @@ tbody th{font-weight:600;color:#FFF4DC}
 .brand{display:inline-flex;align-items:center;gap:10px}
 .logo{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 2px rgba(251,239,217,.35)}
 .hero-logo{width:clamp(92px,24vw,132px);height:auto;border-radius:50%;margin-bottom:16px;box-shadow:0 14px 40px rgba(0,0,0,.5),0 0 0 3px rgba(251,239,217,.5)}
-.final-logo-stage{position:relative;width:min(100%,460px);margin:0 auto 14px;--flutter:1}
-.final-logo-svg{width:100%;height:auto;display:block;overflow:visible}
-.fl-medallion-shadow{filter:drop-shadow(0 16px 34px rgba(88,52,16,.24))}
-.fl-ribbon-group{transform-box:fill-box;transform-origin:center}
-.fl-ribbon-top{animation:fl-sway-top 3.6s ease-in-out infinite alternate}
-.fl-ribbon-bot{animation:fl-sway-bot 3.9s ease-in-out infinite alternate}
-.final-logo-stage.is-docked .fl-ribbon-top,.final-logo-stage.is-docked .fl-ribbon-bot{animation-play-state:paused}
-@keyframes fl-sway-top{
-  0%{transform:translateY(calc(-5px * var(--flutter))) rotate(calc(-1.4deg * var(--flutter)))}
-  50%{transform:translateY(calc(4px * var(--flutter))) rotate(calc(1.1deg * var(--flutter)))}
-  100%{transform:translateY(calc(-3px * var(--flutter))) rotate(calc(-0.8deg * var(--flutter)))}
+.final-logo-stage{position:relative;z-index:1;width:100%;height:210px;margin:0 auto 14px;--flutter:1}
+.final-logo-svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100vw,960px);max-width:none;height:auto;display:block;overflow:visible;pointer-events:none}
+@media (max-width:720px){
+  .final-logo-stage{height:184px}
+  .final-logo-svg{width:820px}
 }
-@keyframes fl-sway-bot{
-  0%{transform:translateY(calc(5px * var(--flutter))) rotate(calc(1.3deg * var(--flutter)))}
-  50%{transform:translateY(calc(-4px * var(--flutter))) rotate(calc(-1.1deg * var(--flutter)))}
-  100%{transform:translateY(calc(3px * var(--flutter))) rotate(calc(0.9deg * var(--flutter)))}
+.final h2,.final .sub,.final .cta{position:relative;z-index:2}
+.fl-medallion-shadow{filter:drop-shadow(0 16px 34px rgba(88,52,16,.24))}
+.fl-ribbon-strand{transform-box:fill-box;transform-origin:center}
+.fl-s1{animation:fl-wave-1 3.4s ease-in-out infinite alternate}
+.fl-s2{animation:fl-wave-2 3.9s ease-in-out infinite alternate}
+.fl-s3{animation:fl-wave-3 4.3s ease-in-out infinite alternate}
+.final-logo-stage.is-docked .fl-ribbon-strand{animation-play-state:paused}
+@keyframes fl-wave-1{
+  0%{transform:translateY(calc(-9px * var(--flutter))) rotate(calc(-1.3deg * var(--flutter)))}
+  50%{transform:translateY(calc(7px * var(--flutter))) rotate(calc(1.0deg * var(--flutter)))}
+  100%{transform:translateY(calc(-5px * var(--flutter))) rotate(calc(-0.8deg * var(--flutter)))}
+}
+@keyframes fl-wave-2{
+  0%{transform:translateY(calc(7px * var(--flutter))) rotate(calc(1.1deg * var(--flutter)))}
+  50%{transform:translateY(calc(-8px * var(--flutter))) rotate(calc(-1.1deg * var(--flutter)))}
+  100%{transform:translateY(calc(5px * var(--flutter))) rotate(calc(0.8deg * var(--flutter)))}
+}
+@keyframes fl-wave-3{
+  0%{transform:translateY(calc(-6px * var(--flutter))) rotate(calc(-0.9deg * var(--flutter)))}
+  50%{transform:translateY(calc(9px * var(--flutter))) rotate(calc(1.2deg * var(--flutter)))}
+  100%{transform:translateY(calc(-4px * var(--flutter))) rotate(calc(-0.7deg * var(--flutter)))}
 }
 .fl-fish-patch{opacity:0;transition:opacity 120ms ease}
 .final-logo-stage.is-flicking .fl-fish-patch{opacity:1}
 .fl-fish-moving{opacity:0;transform-box:fill-box;transform-origin:78% 58%}
-.final-logo-stage.is-flicking .fl-fish-moving{opacity:1;animation:fl-fish-flick 1050ms cubic-bezier(0.22,1,0.36,1) both}
+.final-logo-stage.is-flicking .fl-fish-moving{opacity:1;animation:fl-fish-flick 1120ms cubic-bezier(0.22,1,0.36,1) both}
 @keyframes fl-fish-flick{
   0%{transform:translate(0,0) rotate(0deg) scale(1,1)}
-  18%{transform:translate(3px,4px) rotate(-5deg) scale(.96,1.04)}
-  48%{transform:translate(-5px,-9px) rotate(7.5deg) scale(1.04,.97)}
-  70%{transform:translate(-2px,-3px) rotate(2.8deg) scale(1.01,.99)}
-  86%{transform:translate(0,1px) rotate(-1deg) scale(.995,1.005)}
+  18%{transform:translate(4px,5px) rotate(-6deg) scale(.95,1.05)}
+  48%{transform:translate(-6px,-12px) rotate(9deg) scale(1.05,.96)}
+  70%{transform:translate(-2px,-4px) rotate(3.2deg) scale(1.01,.99)}
+  86%{transform:translate(0,1.5px) rotate(-1.2deg) scale(.995,1.005)}
   100%{transform:translate(0,0) rotate(0deg) scale(1,1)}
 }
 @media (prefers-reduced-motion:reduce){
-  .fl-ribbon-group,.fl-inner-veil,.fl-fish-patch,.fl-fish-moving{display:none!important}
+  .fl-ribbon-strand,.fl-inner-veil,.fl-fish-patch,.fl-fish-moving{display:none!important}
 }
 /* a still image always sits under each clip, so nothing is ever blank before the film starts */
 .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -1271,7 +1282,7 @@ footer .wrap{display:grid;gap:10px}
 <section class="final" aria-labelledby="final-h">
   <div class="wrap">
     <div class="final-logo-stage" id="final-logo-stage">
-      <svg class="final-logo-svg" viewBox="-200 0 800 400" role="img" aria-label="โลโก้ร้านปลาส้มหอม บ้านเรา">
+      <svg class="final-logo-svg" viewBox="0 0 1440 460" role="img" aria-label="โลโก้ร้านปลาส้มหอม บ้านเรา">
         <defs>
           <clipPath id="fl-circle-clip">
             <circle cx="200" cy="200" r="196"/>
@@ -1284,32 +1295,46 @@ footer .wrap{display:grid;gap:10px}
           </filter>
         </defs>
 
-        <!-- Base Medallion -->
-        <g class="fl-medallion-shadow" clip-path="url(#fl-circle-clip)">
-          <image href="media/logo-clean-400.png" x="0" y="0" width="400" height="400"/>
-          <!-- Soft cream veil hiding inner painted ribbons until the outer ribbons glide back in -->
-          <path class="fl-inner-veil" d="M46,128 C76,94 114,98 158,140 L152,158 C110,132 78,136 52,166 Z" fill="#FDECD2" filter="url(#fl-patch-blur)" opacity="0.88"/>
-          <path class="fl-inner-veil" d="M120,338 C205,316 284,284 352,290 L346,326 C284,334 210,338 124,344 Z" fill="#FDECD2" filter="url(#fl-patch-blur)" opacity="0.88"/>
-          <!-- Cream under-patch shown ONLY during the 1s fish flick so there is zero double-fish ghosting -->
-          <path class="fl-fish-patch" d="M128,105 C137,93 162,87 197,89 C218,90 232,97 241,108 C253,105 265,99 275,96 C275,106 273,114 272,118 C275,125 278,132 279,139 C267,137 255,133 245,130 C233,141 213,148 188,146 C161,144 139,131 130,116 Z" fill="#FDECD2" filter="url(#fl-patch-blur)"/>
-          <!-- Animated Pla Tapian fish layer (exact clip from logo-clean-400.png) -->
-          <g class="fl-fish-moving">
-            <image href="media/logo-clean-400.png" x="0" y="0" width="400" height="400" clip-path="url(#fl-fish-clip)"/>
+        <!-- Base Medallion centered at (720, 210), size 204x204 (local 0..400 * 0.51) -->
+        <g transform="translate(618, 108) scale(0.51)">
+          <g class="fl-medallion-shadow" clip-path="url(#fl-circle-clip)">
+            <image href="media/logo-clean-400.png" x="0" y="0" width="400" height="400"/>
+            <!-- Soft cream veil hiding inner painted ribbons until outer sweeping ribbons flow home -->
+            <path class="fl-inner-veil" d="M46,128 C76,94 114,98 158,140 L152,158 C110,132 78,136 52,166 Z" fill="#FDECD2" filter="url(#fl-patch-blur)" opacity="0.86"/>
+            <path class="fl-inner-veil" d="M120,338 C205,316 284,284 352,290 L346,326 C284,334 210,338 124,344 Z" fill="#FDECD2" filter="url(#fl-patch-blur)" opacity="0.86"/>
+            <!-- Cream under-patch shown ONLY during the fish flick -->
+            <path class="fl-fish-patch" d="M128,105 C137,93 162,87 197,89 C218,90 232,97 241,108 C253,105 265,99 275,96 C275,106 273,114 272,118 C275,125 278,132 279,139 C267,137 255,133 245,130 C233,141 213,148 188,146 C161,144 139,131 130,116 Z" fill="#FDECD2" filter="url(#fl-patch-blur)"/>
+            <!-- Animated Pla Tapian fish layer -->
+            <g class="fl-fish-moving">
+              <image href="media/logo-clean-400.png" x="0" y="0" width="400" height="400" clip-path="url(#fl-fish-clip)"/>
+            </g>
           </g>
         </g>
 
-        <!-- TOP 3-Color Ribbons: fluttering outside LEFT, gliding smoothly back INTO the logo under the fish -->
-        <g class="fl-ribbon-group fl-ribbon-top" fill="none" stroke-linecap="round">
-          <path class="fl-ribbon-path" d="M-192,148 C-136,106 -86,166 -32,134 C14,106 38,142 58,122 C80,98 110,104 148,136" stroke="#C24312" stroke-width="11"/>
-          <path class="fl-ribbon-path" d="M-184,169 C-128,129 -78,186 -26,154 C20,126 36,158 54,140 C78,114 110,120 154,146" stroke="#D68E23" stroke-width="9.5"/>
-          <path class="fl-ribbon-path" d="M-172,189 C-118,151 -70,202 -18,172 C26,146 42,172 58,155 C84,132 116,138 164,154" stroke="#5E6F24" stroke-width="9"/>
+        <!-- TOP-LEFT FULL-WIDTH SWEEPING 3-COLOR RIBBONS: fanning out from far left edge -> converging into logo under the fish -->
+        <g fill="none" stroke-linecap="round">
+          <g class="fl-ribbon-strand fl-s1">
+            <path class="fl-ribbon-path" d="M-30,18 C145,152 385,186 585,172 C628,169 644,174 662,165 C674,158 685,168 696,180" stroke="#C24312" stroke-width="6.2"/>
+          </g>
+          <g class="fl-ribbon-strand fl-s2">
+            <path class="fl-ribbon-path" d="M-30,148 C165,160 390,192 588,180 C630,178 644,186 662,174 C676,166 688,175 699,184" stroke="#D68E23" stroke-width="5.6"/>
+          </g>
+          <g class="fl-ribbon-strand fl-s3">
+            <path class="fl-ribbon-path" d="M-30,270 C170,182 395,194 590,188 C632,186 646,195 664,183 C678,176 690,182 703,188" stroke="#5E6F24" stroke-width="5.2"/>
+          </g>
         </g>
 
-        <!-- BOTTOM 3-Color Ribbons: fluttering outside RIGHT, gliding smoothly back INTO the logo under the mountains -->
-        <g class="fl-ribbon-group fl-ribbon-bot" fill="none" stroke-linecap="round">
-          <path class="fl-ribbon-path" d="M592,262 C536,304 484,244 430,280 C388,306 366,288 344,294 C308,292 272,306 218,322" stroke="#C24312" stroke-width="11.5"/>
-          <path class="fl-ribbon-path" d="M584,284 C528,324 476,268 424,302 C382,326 358,306 334,310 C302,310 270,322 222,327" stroke="#D68E23" stroke-width="10"/>
-          <path class="fl-ribbon-path" d="M572,306 C518,344 466,292 414,324 C372,346 348,324 322,325 C292,324 260,332 214,334" stroke="#5E6F24" stroke-width="9"/>
+        <!-- BOTTOM-RIGHT FULL-WIDTH SWEEPING 3-COLOR RIBBONS: fanning out from far right edge -> converging into logo under the mountains -->
+        <g fill="none" stroke-linecap="round">
+          <g class="fl-ribbon-strand fl-s2">
+            <path class="fl-ribbon-path" d="M1470,224 C1275,288 1020,298 835,264 C806,259 798,258 784,260 C768,262 748,272 728,276" stroke="#C24312" stroke-width="6.2"/>
+          </g>
+          <g class="fl-ribbon-strand fl-s3">
+            <path class="fl-ribbon-path" d="M1470,300 C1265,332 1015,310 832,272 C805,267 795,267 780,268 C766,270 748,277 730,280" stroke="#D68E23" stroke-width="5.6"/>
+          </g>
+          <g class="fl-ribbon-strand fl-s1">
+            <path class="fl-ribbon-path" d="M1470,378 C1255,382 1010,322 828,280 C802,274 790,276 776,276 C762,277 744,282 726,283" stroke="#5E6F24" stroke-width="5.2"/>
+          </g>
         </g>
       </svg>
     </div>

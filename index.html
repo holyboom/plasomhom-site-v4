@@ -494,15 +494,34 @@ img,svg{max-width:100%;display:block}
 .ai-note{position:absolute;right:14px;bottom:10px;z-index:2;font-size:.72rem;color:rgba(251,239,217,.6)}
 .cue{position:absolute;left:50%;bottom:18px;z-index:2;width:26px;height:42px;margin-left:-13px;border-radius:14px;box-shadow:inset 0 0 0 2px rgba(251,239,217,.5);display:none}
 .cue span{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#FBEFD9;animation:cue 1.8s var(--ease-out) infinite}
+.hero-dock{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;width:100%}
+.hero-proof{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.hero-proof li{padding:7px 12px;border-radius:999px;background:rgba(18,10,6,.56);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:inset 0 0 0 1px rgba(251,239,217,.16);font-size:.82rem;color:#F3DDB6;white-space:nowrap}
+.hero-proof li strong{color:#FBD98B;font-weight:700}
+.hero-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hero-ctl{border:0;cursor:pointer;font-family:inherit;font-size:.8rem;font-weight:600;padding:7px 13px;border-radius:999px;
+  background:rgba(18,10,6,.58);color:#EAD4B2;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:inset 0 0 0 1px rgba(251,239,217,.18);transition:background .2s,color .2s,box-shadow .2s}
+.hero-ctl:hover{background:rgba(242,169,59,.22);color:#FFF7E6}
+.hero-ctl[aria-pressed="true"]{background:linear-gradient(120deg,#F2A93B,#E0732E);color:#1E1008;box-shadow:0 4px 18px rgba(242,169,59,.35)}
 @media (min-width:920px){
-  .hero .wrap{justify-content:center;padding:110px 0 90px}
-  .hero-copy{max-width:min(600px,54%)}
-  .hero-film{inset:auto;top:50%;right:max(40px,calc((100vw - var(--wrap))/2));height:min(80svh,760px);width:auto;aspect-ratio:9/16;
-    translate:0 -48%;rotate:2.2deg;border-radius:30px;object-position:50% 50%;
-    box-shadow:0 50px 120px rgba(0,0,0,.6),0 0 0 1px rgba(251,239,217,.16);animation:float-reel 7s var(--ease-sway) infinite alternate;
-    transition:transform 500ms var(--ease-out)}
-  .scrim{background:linear-gradient(90deg,rgba(18,10,6,.72) 0%,rgba(18,10,6,.35) 55%,rgba(18,10,6,.1) 100%),linear-gradient(180deg,rgba(18,10,6,0) 70%,#120A06 100%)}
-  .cue{display:block}.ai-note{right:max(40px,calc((100vw - var(--wrap))/2));bottom:16px}
+  .hero::before{background:url("media/hero-4k.webp") 68% 42%/cover;filter:blur(48px) brightness(.38) saturate(1.25)}
+  .hero .wrap{justify-content:space-between;padding:120px 0 36px;min-height:100svh}
+  .hero-copy{max-width:min(620px,54%);margin:auto 0}
+  .hero-logo{display:none}
+  .hero h1{font-size:clamp(3.1rem,5.2vw,4.9rem);line-height:1.06}
+  .tagline{font-size:clamp(1.75rem,2.7vw,2.65rem);margin-top:20px}
+  .hero-film{inset:0 0 0 auto;width:66vw;height:100%;max-height:none;border-radius:0;rotate:0deg;translate:0 0;
+    object-fit:cover;object-position:50% 42%;box-shadow:none;animation:kenburns 20s var(--ease-sway) infinite alternate;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 16%,#000 34%,#000 100%);
+    mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 16%,#000 34%,#000 100%);
+    transition:opacity 420ms var(--ease-std),transform 700ms var(--ease-out)}
+  .scrim{background:
+    radial-gradient(ellipse 58% 60% at 20% 46%,rgba(242,169,59,.13),transparent 72%),
+    linear-gradient(90deg,#120A06 0%,rgba(18,10,6,.92) 34%,rgba(18,10,6,.36) 56%,rgba(18,10,6,.06) 82%,rgba(18,10,6,.25) 100%),
+    linear-gradient(180deg,rgba(18,10,6,.48) 0%,rgba(18,10,6,0) 20%,rgba(18,10,6,0) 74%,#120A06 100%)}
+  .cue{display:none}.ai-note{right:max(28px,calc((100vw - var(--wrap))/2));bottom:10px;opacity:.45}
 }
 /* entrances — hidden state exists only when JS is on */
 .js .hero [data-in]{opacity:0;animation:rise 720ms var(--ease-out) both;animation-delay:calc(600ms + var(--i,0)*80ms)}
@@ -821,7 +840,20 @@ footer .wrap{display:grid;gap:10px}
         <a class="btn btn-ghost" href="tel:+66946656255">โทร 094-665-6255</a>
       </div>
     </div>
-    <div class="reel-slot" aria-hidden="true"></div>
+    <div class="hero-dock" data-in style="--i:4">
+      <ul class="hero-proof" aria-label="จุดเด่นสินค้าและโปรโมชัน">
+        <li>ชุดลองชิม 3 ตัว <strong>239฿</strong></li>
+        <li>โปร 3 แพ็ก 9 ตัว <strong>599฿ ส่งฟรี (FREE599)</strong></li>
+        <li>ซีลสุญญากาศสะอาด</li>
+        <li>ส่ง จ.–ส. ตัดรอบ 12:00</li>
+      </ul>
+      <div class="hero-controls" role="group" aria-label="เลือกฉากวิดีโอ Hero 4K">
+        <button type="button" class="hero-ctl" data-hero-scene="hero" aria-pressed="true">01 · มื้อครอบครัว</button>
+        <button type="button" class="hero-ctl" data-hero-scene="kitchen" aria-pressed="false">02 · ทอดเหลืองกรอบ</button>
+        <button type="button" class="hero-ctl" data-hero-scene="lime" aria-pressed="false">03 · บีบมะนาวสด</button>
+        <button type="button" class="hero-ctl" id="heroPauseBtn" aria-label="หยุดหรือเล่นวิดีโอ Hero">❚❚</button>
+      </div>
+    </div>
   </div>
   <a class="cue" href="#intro" aria-label="เลื่อนลงเพื่ออ่านต่อ"><span></span></a>
 </div>
@@ -1169,7 +1201,7 @@ footer .wrap{display:grid;gap:10px}
     if(hz&&hero&&matchMedia('(min-width:920px)').matches){
       hz.addEventListener('pointermove',function(e){
         var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
-        hero.style.transform='perspective(1100px) rotateY('+(x*-9)+'deg) rotateX('+(y*7)+'deg)';
+        hero.style.transform='scale(1.03) translate3d('+(x*-14)+'px,'+(y*-10)+'px,0)';
       });
       hz.addEventListener('pointerleave',function(){hero.style.transform='';});
     }
@@ -1180,6 +1212,44 @@ footer .wrap{display:grid;gap:10px}
       });
       b.addEventListener('pointerleave',function(){b.style.transform='';});
     });
+  }
+  // Jarvis-style Interactive 4K Hero Scene Switcher + Pause Control
+  var vHero=d.getElementById('hero-film'),pauseBtn=d.getElementById('heroPauseBtn');
+  var sceneBtns=d.querySelectorAll('[data-hero-scene]');
+  if(vHero&&sceneBtns.length){
+    var heroScenes={
+      hero:{av1:'media/hero-4k.av1.mp4',hevc:'media/hero-4k.hevc.mp4',h264:'media/hero-4k.mp4',fb:'media/hero.mp4',poster:'media/hero-4k.webp'},
+      kitchen:{av1:'media/kitchen-4k.av1.mp4',hevc:'media/kitchen-4k.hevc.mp4',h264:'media/kitchen.mp4',fb:'media/kitchen.mp4',poster:'media/kitchen.jpg'},
+      lime:{av1:'media/lime-4k.av1.mp4',hevc:'media/lime-4k.hevc.mp4',h264:'media/lime.mp4',fb:'media/lime.mp4',poster:'media/lime.jpg'}
+    };
+    sceneBtns.forEach(function(b){
+      b.addEventListener('click',function(){
+        var key=b.getAttribute('data-hero-scene'),sc=heroScenes[key];
+        if(!sc)return;
+        sceneBtns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+        vHero.style.opacity='0.25';
+        vHero.poster=sc.poster;
+        while(vHero.firstChild)vHero.removeChild(vHero.firstChild);
+        [
+          {src:sc.av1,type:'video/mp4; codecs="av01.0.08M.08"'},
+          {src:sc.hevc,type:'video/mp4; codecs="hvc1.1.6.L150.90"'},
+          {src:sc.h264,type:'video/mp4'},
+          {src:sc.fb,type:'video/mp4'}
+        ].forEach(function(item){
+          var s=d.createElement('source');s.src=item.src;s.type=item.type;vHero.appendChild(s);
+        });
+        vHero.load();
+        vHero.play().catch(function(){});
+        if(pauseBtn)pauseBtn.textContent='❚❚';
+        setTimeout(function(){vHero.style.opacity='1';},180);
+      });
+    });
+    if(pauseBtn){
+      pauseBtn.addEventListener('click',function(){
+        if(vHero.paused){vHero.play().catch(function(){});pauseBtn.textContent='❚❚';}
+        else{vHero.pause();pauseBtn.textContent='▶';}
+      });
+    }
   }
 })();
 </script>

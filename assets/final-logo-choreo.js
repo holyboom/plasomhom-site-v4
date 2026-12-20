@@ -2,11 +2,11 @@
  * 1. Starts at ~80% of screen size, half-submerged like a rising sun directly
  *    above the bottom CTA headline (clipped cleanly at the horizon edge).
  * 2. On scroll down through .final-runway, rises smoothly UPWARD and scales down
- *    to a crisp full round medallion (~24-26% of screen) centered above the text.
- * 3. Photorealistic 3-color woven palm-leaf ribbons flutter outside, then draw
+ *    to a crisp full round medallion (~24-26% of screen) anchored 20px above the
+ *    headline — staying 100% visible below the navbar even when scrolled past footer!
+ * 3. Photorealistic 3-color woven palm-leaf ribbons flutter outside, then glide
  *    smoothly INTO the medallion as it settles.
  * 4. Upon docking, the Pla Tapian fish inside the logo flicks & lifts its head.
- * 100% reversible, render-on-demand rAF, honors prefers-reduced-motion.
  */
 (function () {
   var runway = document.getElementById('final-runway');
@@ -44,28 +44,28 @@
     var raw = clamp((60 - r.top) / travel, 0, 1);
 
     // ── 1. Rising Sun Medallion: ~80% screen half-circle -> ~25% centered full circle ──
-    var stageH = risingStage.clientHeight || 360;
-    var baseSize = stage.clientHeight || 210; // Resting medallion diameter (~24-26% of screen)
-    var targetBig = Math.min(vw * 0.80, vh * 0.82);
-    var startScale = clamp(targetBig / baseSize, 1.55, 3.6);
+    // Medallion rests anchored at bottom: 18px of risingStage (so center is baseSize/2 + 18px above horizon).
+    // At p=0: push center down by (baseSize/2 + 18px) so center sits RIGHT ON the horizon line (exactly 50% showing!)
+    // At p=1: curY = 0, scale = 1 -> full crisp round medallion sitting 18px above headline, well below navbar!
+    var baseSize = medallion.offsetHeight || 220;
+    var targetBig = Math.min(vw * 0.78, vh * 0.80);
+    var startScale = clamp(targetBig / baseSize, 1.6, 3.4);
 
-    // At p=0: medallion center sits right at the bottom edge of risingStage (so ONLY top 50% shows above the headline!)
-    // At p=1: medallion center sits cleanly at vertical center of risingStage (full round circle!)
-    var riseP = easeOutCubic(clamp(raw / 0.86, 0, 1));
+    var riseP = easeOutCubic(clamp(raw / 0.84, 0, 1));
     var curScale = startScale + (1 - startScale) * riseP;
-    var startShiftY = (stageH * 0.5) + (baseSize * startScale * 0.02);
+    var startShiftY = (baseSize * 0.5) + 22;
     var curY = startShiftY * (1 - riseP);
 
-    medallion.style.transform = 'translate3d(0,' + curY.toFixed(1) + 'px,0) scale(' + curScale.toFixed(4) + ')';
+    medallion.style.transform = 'translate3d(-50%,' + curY.toFixed(1) + 'px,0) scale(' + curScale.toFixed(4) + ')';
 
     // ── 2. Photorealistic 3-color woven palm-leaf ribbons: flutter outside -> glide into logo ──
-    var flowP = easeInOut(clamp((raw - 0.08) / 0.78, 0, 1));
+    var flowP = easeInOut(clamp((raw - 0.06) / 0.76, 0, 1));
     stage.style.setProperty('--flutter', (1 - flowP).toFixed(3));
 
     var pullX = flowP * 680;
     var pullY = flowP * 14;
     var scaleY = 1 - flowP * 0.42;
-    var wingOp = flowP > 0.82 ? (1 - (flowP - 0.82) / 0.18) : 1;
+    var wingOp = flowP > 0.80 ? (1 - (flowP - 0.80) / 0.20) : 1;
 
     if (wingL) {
       wingL.style.transform = 'translate(' + pullX.toFixed(1) + 'px,' + pullY.toFixed(1) + 'px) scaleY(' + scaleY.toFixed(3) + ')';
@@ -77,13 +77,13 @@
     }
 
     // Inner painted ribbons inside medallion reveal seamlessly as outer palm-leaf strips draw home
-    var veilOp = (1 - easeInOut(clamp((raw - 0.25) / 0.55, 0, 1))) * 0.86;
+    var veilOp = (1 - easeInOut(clamp((raw - 0.22) / 0.54, 0, 1))) * 0.86;
     innerMasks.forEach(function (m) {
       m.style.opacity = clamp(veilOp, 0, 1).toFixed(3);
     });
 
     // ── 3. Upon docking: Pla Tapian fish flicks & lifts its head proudly! ──
-    if (raw >= 0.88 && !flicked) {
+    if (raw >= 0.86 && !flicked) {
       flicked = true;
       stage.classList.add('is-docked');
       stage.classList.remove('is-flicking');

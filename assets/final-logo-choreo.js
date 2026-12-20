@@ -37,12 +37,18 @@
     return t * t * (3 - 2 * t);
   };
 
-  // 3 Brand Palm-Leaf Palettes (sunlit highlight, rich dyed core, shaded underside)
+  // 3 Brand Palm-Leaf Palettes + Real Photographic Palm-Leaf Fiber Texture Tiles (5.9KB total)
   var PALETTES = [
-    { name: 'spice', hi: [232, 126, 68], mid: [194, 67, 18], lo: [122, 36, 10] },
-    { name: 'gold',  hi: [249, 206, 114], mid: [214, 142, 35], lo: [142, 86, 14] },
-    { name: 'leaf',  hi: [152, 180, 84], mid: [94, 111, 36], lo: [52, 66, 18] }
+    { name: 'spice', texSrc: 'media/tex-palm-spice.webp', hi: [232, 126, 68], mid: [194, 67, 18], lo: [122, 36, 10] },
+    { name: 'gold',  texSrc: 'media/tex-palm-gold.webp',  hi: [249, 206, 114], mid: [214, 142, 35], lo: [142, 86, 14] },
+    { name: 'leaf',  texSrc: 'media/tex-palm-leaf.webp',  hi: [152, 180, 84], mid: [94, 111, 36], lo: [52, 66, 18] }
   ];
+  PALETTES.forEach(function (p) {
+    var img = new Image();
+    img.decoding = 'async';
+    img.onload = function () { p.tex = img; wake(); };
+    img.src = p.texSrc;
+  });
 
   // Exact locked logo anchor groups (matching Boom's red reference paths 1:1!)
   // Left group: enters at top-left fish ribbon (-0.70R, -0.27R), sweeps gracefully UP-LEFT
@@ -245,37 +251,49 @@
 
       var zAvg = (pt0.z + pt1.z) * 0.5;
       var cT = (pt0.cosT + pt1.cosT) * 0.5;
-      var light = clamp(cT * 0.55 + zAvg * 0.55, -1, 1);
+      var light = clamp(cT * 0.48 + zAvg * 0.60, -1, 1);
 
-      var bodyCol = light >= 0 ? lerpRgb(pal.mid, pal.hi, light * 0.68) : lerpRgb(pal.mid, pal.lo, -light * 0.75);
-      var edgeCol = lerpRgb(pal.mid, pal.lo, 0.42);
-
-      var grad = ctx.createLinearGradient(l0.x, l0.y, r0.x, r0.y);
-      grad.addColorStop(0, edgeCol);
-      grad.addColorStop(0.35, bodyCol);
-      grad.addColorStop(0.70, lerpRgb(pal.mid, pal.hi, Math.max(0, light * 0.48)));
-      grad.addColorStop(1, edgeCol);
-
-      ctx.fillStyle = grad;
       ctx.beginPath();
       ctx.moveTo(l0.x, l0.y);
       ctx.lineTo(l1.x, l1.y);
       ctx.lineTo(r1.x, r1.y);
       ctx.lineTo(r0.x, r0.y);
       ctx.closePath();
-      ctx.fill();
 
-      for (var vi = 0; vi < veinOffsets.length; vi++) {
-        var vo = veinOffsets[vi];
-        ctx.beginPath();
-        ctx.moveTo(pt0.x + l0.nx * (l0.hw * vo), pt0.y + l0.ny * (l0.hw * vo));
-        ctx.lineTo(pt1.x + l1.nx * (l1.hw * vo), pt1.y + l1.ny * (l1.hw * vo));
-        ctx.strokeStyle = vi % 2 === 0 ? 'rgba(255,244,218,0.20)' : 'rgba(42,18,6,0.16)';
-        ctx.lineWidth = vi === 3 ? 1.05 : 0.75;
-        ctx.stroke();
+      if (pal.tex && pal.tex.naturalWidth) {
+        // Map real photographed dried palm-leaf fiber texture directly along this curved segment!
+        var sdx = pt1.x - pt0.x, sdy = pt1.y - pt0.y;
+        var segLen = Math.hypot(sdx, sdy) + 1.8;
+        var ang = Math.atan2(sdy, sdx);
+        var wAvg = Math.max(pt0.w, pt1.w) + 2.4;
+        var tw = pal.tex.naturalWidth, th = pal.tex.naturalHeight;
+        var srcX = ((q * 11) % (tw - 48));
+        var srcW = Math.min(48, tw - srcX);
+
+        ctx.save();
+        ctx.clip();
+        ctx.translate(pt0.x, pt0.y);
+        ctx.rotate(ang);
+        ctx.drawImage(pal.tex, srcX, 0, srcW, th, -0.9, -wAvg * 0.5, segLen, wAvg);
+
+        // Authentic 3D weave lighting & under-strand ambient occlusion shadow
+        if (light < 0) {
+          ctx.fillStyle = 'rgba(34,14,4,' + (-light * 0.44).toFixed(3) + ')';
+          ctx.fillRect(-0.9, -wAvg * 0.5, segLen, wAvg);
+        } else if (light > 0.1) {
+          ctx.fillStyle = 'rgba(255,244,218,' + (light * 0.18).toFixed(3) + ')';
+          ctx.fillRect(-0.9, -wAvg * 0.5, segLen, wAvg);
+        }
+        ctx.restore();
+      } else {
+        // Instant fallback before 2KB WebP texture finishes decoding
+        var bodyCol = light >= 0 ? lerpRgb(pal.mid, pal.hi, light * 0.68) : lerpRgb(pal.mid, pal.lo, -light * 0.75);
+        ctx.fillStyle = bodyCol;
+        ctx.fill();
       }
 
-      ctx.strokeStyle = 'rgba(48,22,6,0.30)';
+      // Crisp natural palm-leaf cut edge
+      ctx.strokeStyle = 'rgba(48,22,6,0.28)';
       ctx.lineWidth = 0.85;
       ctx.beginPath();
       ctx.moveTo(l0.x, l0.y); ctx.lineTo(l1.x, l1.y);

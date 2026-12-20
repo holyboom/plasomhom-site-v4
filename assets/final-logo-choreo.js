@@ -54,17 +54,16 @@
     // 2. Photorealistic palm-leaf ribbons: calm at rest, glide smoothly behind medallion on scroll
     var flowP = easeInOut(clamp((raw - 0.04) / 0.78, 0, 1));
     var pullX = flowP * 680;
-    var pullYLeft = flowP * 54;
-    var pullYRight = -flowP * 18;
-    var scaleY = 1 - flowP * 0.48;
-    var wingOp = flowP > 0.78 ? (1 - (flowP - 0.78) / 0.22) : 1;
+    var pullY = flowP * 14;
+    var scaleY = 1 - flowP * 0.42;
+    var wingOp = flowP > 0.80 ? (1 - (flowP - 0.80) / 0.20) : 1;
 
     if (wingL) {
-      wingL.style.transform = 'translate(' + pullX.toFixed(1) + 'px,' + pullYLeft.toFixed(1) + 'px) scaleY(' + scaleY.toFixed(3) + ')';
+      wingL.style.transform = 'translate(' + pullX.toFixed(1) + 'px,' + pullY.toFixed(1) + 'px) scaleY(' + scaleY.toFixed(3) + ')';
       wingL.style.opacity = clamp(wingOp, 0, 1).toFixed(3);
     }
     if (wingR) {
-      wingR.style.transform = 'translate(' + (-pullX).toFixed(1) + 'px,' + pullYRight.toFixed(1) + 'px) scaleY(' + scaleY.toFixed(3) + ')';
+      wingR.style.transform = 'translate(' + (-pullX).toFixed(1) + 'px,' + (-pullY).toFixed(1) + 'px) scaleY(' + scaleY.toFixed(3) + ')';
       wingR.style.opacity = clamp(wingOp, 0, 1).toFixed(3);
     }
 

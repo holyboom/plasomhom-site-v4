@@ -507,9 +507,9 @@ img,svg{max-width:100%;display:block}
 .hero-ctl[aria-pressed="true"]{background:linear-gradient(120deg,#F2A93B,#E0732E);color:#1E1008;box-shadow:0 4px 18px rgba(242,169,59,.35)}
 @media (min-width:920px){
   .hero::before{background:url("media/hero-4k.webp") 68% 54%/cover;filter:blur(48px) brightness(.38) saturate(1.25)}
-  .hero .wrap{justify-content:space-between;padding:104px 0 28px;min-height:100svh}
-  .hero-copy{max-width:min(620px,54%);margin:auto 0}
-  .hero-dock{flex-wrap:nowrap}
+  .hero .wrap{justify-content:center;padding:88px 0 96px;min-height:100svh}
+  .hero-copy{max-width:min(620px,54%);margin:0}
+  .hero-dock{position:absolute;left:0;right:0;bottom:22px;z-index:4;width:min(var(--wrap),calc(100% - 48px));margin:0 auto;flex-wrap:nowrap}
   .hero-logo{display:none}
   .hero h1{font-size:clamp(3.1rem,5.2vw,4.9rem);line-height:1.06}
   .tagline{font-size:clamp(1.75rem,2.7vw,2.65rem);margin-top:20px}

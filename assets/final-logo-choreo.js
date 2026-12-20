@@ -1,8 +1,8 @@
 /* Final Logo Choreography — ปลาส้มหอม บ้านเรา
- * Full-viewport-width sweeping 3-color ribbons (top-left & bottom-right)
- * flutter gracefully outside the logo, then glide smoothly INTO the medallion
- * on scroll, triggering a lively Pla Tapian fish flick & proud head-lift.
- * 100% reversible, render-on-demand rAF, honors prefers-reduced-motion.
+ * Photorealistic 3-color woven palm-leaf ribbons (media/final-ribbon-palm.webp)
+ * flutter gracefully across the full viewport width outside the logo, then
+ * glide smoothly INTO the medallion on scroll, triggering a lively Pla Tapian
+ * fish flick & proud head-lift. 100% reversible, render-on-demand rAF.
  */
 (function () {
   var stage = document.getElementById('final-logo-stage');
@@ -12,12 +12,15 @@
     return;
   }
 
-  var paths = [].slice.call(stage.querySelectorAll('.fl-ribbon-path'));
+  var maskPaths = [].slice.call(stage.querySelectorAll('.fl-mask-path'));
+  var wingL = document.getElementById('fl-wing-left');
+  var wingR = document.getElementById('fl-wing-right');
   var innerMasks = [].slice.call(stage.querySelectorAll('.fl-inner-veil'));
-  var lengths = paths.map(function (p) {
+
+  var lengths = maskPaths.map(function (p) {
     var len = 0;
     try { len = p.getTotalLength(); } catch (_) { len = 820; }
-    p.style.strokeDasharray = len + ' ' + (len + 60);
+    p.style.strokeDasharray = len + ' ' + (len + 80);
     return len;
   });
 
@@ -36,8 +39,8 @@
     var scrollY = window.scrollY || document.documentElement.scrollTop;
     var remaining = docH - (scrollY + vh);
 
-    // Keep ribbons fully extended & fluttering while .final enters lower half of screen,
-    // then glide them smoothly INWARD over the last ~360px of scroll into the bottom!
+    // Ribbons stay fanned out & fluttering while .final enters lower viewport,
+    // then glide smoothly inward into the medallion over the last ~360px of scroll
     var rawByRect = clamp((vh * 0.68 - r.top) / (vh * 0.44), 0, 1);
     var rawByBottom = clamp(1 - remaining / 340, 0, 1);
     var raw = Math.max(rawByRect * 0.85, rawByBottom);
@@ -46,25 +49,32 @@
     var flowP = easeInOut(clamp(raw / 0.88, 0, 1));
     stage.style.setProperty('--flutter', (1 - flowP).toFixed(3));
 
-    paths.forEach(function (p, idx) {
+    // Retract SVG masks along the sweeping curves (outer edge -> medallion)
+    maskPaths.forEach(function (p, idx) {
       var len = lengths[idx];
-      var colorIdx = idx % 3;
-      // Stagger terracotta -> gold -> olive slightly for organic silk-ribbon motion
-      var localP = easeInOut(clamp((raw - colorIdx * 0.045) / 0.80, 0, 1));
-      // Negative dashoffset slides stroke cleanly inward from screen edge into the medallion
+      var localP = easeInOut(clamp((raw - idx * 0.04) / 0.82, 0, 1));
       p.style.strokeDashoffset = (-len * localP).toFixed(1);
-      var op = localP > 0.88 ? (1 - (localP - 0.88) / 0.12) : 1;
-      p.style.opacity = clamp(op, 0, 1).toFixed(3);
     });
 
-    // Inner painted ribbons inside medallion stay softly veiled while outer ribbons are out,
-    // then reveal seamlessly as the ribbons glide home
-    var veilOp = (1 - easeInOut(clamp((raw - 0.22) / 0.58, 0, 1))) * 0.86;
+    // Subtle physical inward glide so the palm-leaf strips visibly slide into the logo
+    var glide = flowP * 95;
+    var wingOp = flowP > 0.86 ? (1 - (flowP - 0.86) / 0.14) : 1;
+    if (wingL) {
+      wingL.style.transform = 'translateX(' + glide.toFixed(1) + 'px)';
+      wingL.style.opacity = clamp(wingOp, 0, 1).toFixed(3);
+    }
+    if (wingR) {
+      wingR.style.transform = 'translateX(' + (-glide).toFixed(1) + 'px)';
+      wingR.style.opacity = clamp(wingOp, 0, 1).toFixed(3);
+    }
+
+    // Inner painted ribbons inside medallion reveal seamlessly as outer palm-leaf strips arrive
+    var veilOp = (1 - easeInOut(clamp((raw - 0.22) / 0.56, 0, 1))) * 0.86;
     innerMasks.forEach(function (m) {
       m.style.opacity = clamp(veilOp, 0, 1).toFixed(3);
     });
 
-    // When ribbons finish gliding into the logo -> Fish flicks & lifts its head!
+    // When ribbons finish gliding home -> Pla Tapian fish flicks & lifts its head proudly!
     if (raw >= 0.88 && !flicked) {
       flicked = true;
       stage.classList.add('is-docked');

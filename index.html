@@ -802,25 +802,19 @@ tbody th{font-weight:600;color:#FFF4DC}
 }
 .final h2,.final .sub,.final .cta{position:relative;z-index:2}
 .fl-medallion-shadow{filter:drop-shadow(0 16px 34px rgba(88,52,16,.24))}
-.fl-ribbon-strand{transform-box:fill-box;transform-origin:center}
-.fl-s1{animation:fl-wave-1 3.4s ease-in-out infinite alternate}
-.fl-s2{animation:fl-wave-2 3.9s ease-in-out infinite alternate}
-.fl-s3{animation:fl-wave-3 4.3s ease-in-out infinite alternate}
-.final-logo-stage.is-docked .fl-ribbon-strand{animation-play-state:paused}
-@keyframes fl-wave-1{
-  0%{transform:translateY(calc(-9px * var(--flutter))) rotate(calc(-1.3deg * var(--flutter)))}
-  50%{transform:translateY(calc(7px * var(--flutter))) rotate(calc(1.0deg * var(--flutter)))}
-  100%{transform:translateY(calc(-5px * var(--flutter))) rotate(calc(-0.8deg * var(--flutter)))}
+.fl-palm-wing{will-change:transform,opacity}
+.fl-palm-sway-l{transform-box:fill-box;transform-origin:100% 60%;animation:fl-palm-wave-l 4.2s ease-in-out infinite alternate}
+.fl-palm-sway-r{transform-box:fill-box;transform-origin:0% 60%;animation:fl-palm-wave-r 4.5s ease-in-out infinite alternate}
+.final-logo-stage.is-docked .fl-palm-sway-l,.final-logo-stage.is-docked .fl-palm-sway-r{animation-play-state:paused}
+@keyframes fl-palm-wave-l{
+  0%{transform:translateY(calc(-7px * var(--flutter))) rotate(calc(-1.5deg * var(--flutter)))}
+  50%{transform:translateY(calc(5px * var(--flutter))) rotate(calc(1.1deg * var(--flutter)))}
+  100%{transform:translateY(calc(-4px * var(--flutter))) rotate(calc(-0.9deg * var(--flutter)))}
 }
-@keyframes fl-wave-2{
-  0%{transform:translateY(calc(7px * var(--flutter))) rotate(calc(1.1deg * var(--flutter)))}
-  50%{transform:translateY(calc(-8px * var(--flutter))) rotate(calc(-1.1deg * var(--flutter)))}
-  100%{transform:translateY(calc(5px * var(--flutter))) rotate(calc(0.8deg * var(--flutter)))}
-}
-@keyframes fl-wave-3{
-  0%{transform:translateY(calc(-6px * var(--flutter))) rotate(calc(-0.9deg * var(--flutter)))}
-  50%{transform:translateY(calc(9px * var(--flutter))) rotate(calc(1.2deg * var(--flutter)))}
-  100%{transform:translateY(calc(-4px * var(--flutter))) rotate(calc(-0.7deg * var(--flutter)))}
+@keyframes fl-palm-wave-r{
+  0%{transform:translateY(calc(7px * var(--flutter))) rotate(calc(1.5deg * var(--flutter)))}
+  50%{transform:translateY(calc(-5px * var(--flutter))) rotate(calc(-1.1deg * var(--flutter)))}
+  100%{transform:translateY(calc(4px * var(--flutter))) rotate(calc(0.9deg * var(--flutter)))}
 }
 .fl-fish-patch{opacity:0;transition:opacity 120ms ease}
 .final-logo-stage.is-flicking .fl-fish-patch{opacity:1}
@@ -835,7 +829,7 @@ tbody th{font-weight:600;color:#FFF4DC}
   100%{transform:translate(0,0) rotate(0deg) scale(1,1)}
 }
 @media (prefers-reduced-motion:reduce){
-  .fl-ribbon-strand,.fl-inner-veil,.fl-fish-patch,.fl-fish-moving{display:none!important}
+  .fl-palm-wing,.fl-inner-veil,.fl-fish-patch,.fl-fish-moving{display:none!important}
 }
 /* a still image always sits under each clip, so nothing is ever blank before the film starts */
 .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -1293,13 +1287,42 @@ footer .wrap{display:grid;gap:10px}
           <filter id="fl-patch-blur" x="-10%" y="-10%" width="120%" height="120%">
             <feGaussianBlur stdDeviation="2.2"/>
           </filter>
+          <!-- Sweeping reveal masks for the photorealistic woven palm-leaf ribbon wings -->
+          <mask id="fl-mask-left" maskUnits="userSpaceOnUse">
+            <path class="fl-mask-path" d="M-80,160 C180,175 440,180 710,185" fill="none" stroke="#ffffff" stroke-width="520" stroke-linecap="round"/>
+          </mask>
+          <mask id="fl-mask-right" maskUnits="userSpaceOnUse">
+            <path class="fl-mask-path" d="M1520,285 C1260,280 990,275 730,270" fill="none" stroke="#ffffff" stroke-width="520" stroke-linecap="round"/>
+          </mask>
         </defs>
+
+        <!-- TOP-LEFT PHOTOREALISTIC 3-COLOR WOVEN PALM-LEAF RIBBONS (mirrored, tucked behind left of medallion) -->
+        <g mask="url(#fl-mask-left)">
+          <g class="fl-palm-wing" id="fl-wing-left">
+            <g class="fl-palm-sway-l">
+              <g transform="translate(682, -26) scale(-1, 1) rotate(-3)">
+                <image href="media/final-ribbon-palm.webp" x="0" y="0" width="760" height="428" preserveAspectRatio="xMidYMid meet"/>
+              </g>
+            </g>
+          </g>
+        </g>
+
+        <!-- BOTTOM-RIGHT PHOTOREALISTIC 3-COLOR WOVEN PALM-LEAF RIBBONS (tucked behind bottom-right of medallion) -->
+        <g mask="url(#fl-mask-right)">
+          <g class="fl-palm-wing" id="fl-wing-right">
+            <g class="fl-palm-sway-r">
+              <g transform="translate(758, 34) rotate(8)">
+                <image href="media/final-ribbon-palm.webp" x="0" y="0" width="760" height="428" preserveAspectRatio="xMidYMid meet"/>
+              </g>
+            </g>
+          </g>
+        </g>
 
         <!-- Base Medallion centered at (720, 210), size 204x204 (local 0..400 * 0.51) -->
         <g transform="translate(618, 108) scale(0.51)">
           <g class="fl-medallion-shadow" clip-path="url(#fl-circle-clip)">
             <image href="media/logo-clean-400.png" x="0" y="0" width="400" height="400"/>
-            <!-- Soft cream veil hiding inner painted ribbons until outer sweeping ribbons flow home -->
+            <!-- Soft cream veil hiding inner painted ribbons until outer palm-leaf ribbons glide home -->
             <path class="fl-inner-veil" d="M46,128 C76,94 114,98 158,140 L152,158 C110,132 78,136 52,166 Z" fill="#FDECD2" filter="url(#fl-patch-blur)" opacity="0.86"/>
             <path class="fl-inner-veil" d="M120,338 C205,316 284,284 352,290 L346,326 C284,334 210,338 124,344 Z" fill="#FDECD2" filter="url(#fl-patch-blur)" opacity="0.86"/>
             <!-- Cream under-patch shown ONLY during the fish flick -->
@@ -1308,32 +1331,6 @@ footer .wrap{display:grid;gap:10px}
             <g class="fl-fish-moving">
               <image href="media/logo-clean-400.png" x="0" y="0" width="400" height="400" clip-path="url(#fl-fish-clip)"/>
             </g>
-          </g>
-        </g>
-
-        <!-- TOP-LEFT FULL-WIDTH SWEEPING 3-COLOR RIBBONS: fanning out from far left edge -> converging into logo under the fish -->
-        <g fill="none" stroke-linecap="round">
-          <g class="fl-ribbon-strand fl-s1">
-            <path class="fl-ribbon-path" d="M-30,18 C145,152 385,186 585,172 C628,169 644,174 662,165 C674,158 685,168 696,180" stroke="#C24312" stroke-width="6.2"/>
-          </g>
-          <g class="fl-ribbon-strand fl-s2">
-            <path class="fl-ribbon-path" d="M-30,148 C165,160 390,192 588,180 C630,178 644,186 662,174 C676,166 688,175 699,184" stroke="#D68E23" stroke-width="5.6"/>
-          </g>
-          <g class="fl-ribbon-strand fl-s3">
-            <path class="fl-ribbon-path" d="M-30,270 C170,182 395,194 590,188 C632,186 646,195 664,183 C678,176 690,182 703,188" stroke="#5E6F24" stroke-width="5.2"/>
-          </g>
-        </g>
-
-        <!-- BOTTOM-RIGHT FULL-WIDTH SWEEPING 3-COLOR RIBBONS: fanning out from far right edge -> converging into logo under the mountains -->
-        <g fill="none" stroke-linecap="round">
-          <g class="fl-ribbon-strand fl-s2">
-            <path class="fl-ribbon-path" d="M1470,224 C1275,288 1020,298 835,264 C806,259 798,258 784,260 C768,262 748,272 728,276" stroke="#C24312" stroke-width="6.2"/>
-          </g>
-          <g class="fl-ribbon-strand fl-s3">
-            <path class="fl-ribbon-path" d="M1470,300 C1265,332 1015,310 832,272 C805,267 795,267 780,268 C766,270 748,277 730,280" stroke="#D68E23" stroke-width="5.6"/>
-          </g>
-          <g class="fl-ribbon-strand fl-s1">
-            <path class="fl-ribbon-path" d="M1470,378 C1255,382 1010,322 828,280 C802,274 790,276 776,276 C762,277 744,282 726,283" stroke="#5E6F24" stroke-width="5.2"/>
           </g>
         </g>
       </svg>

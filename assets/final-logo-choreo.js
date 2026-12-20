@@ -285,7 +285,7 @@
 
     var braidSplit = steps;
     for (var bs = 0; bs < steps; bs++) {
-      if (strands[0].pts[bs].u > 0.56) { braidSplit = bs; break; }
+      if (strands[0].pts[bs].u > 0.38) { braidSplit = bs; break; }
     }
 
     // 2a. Braid zone: per-segment z-sorted over-under weaving

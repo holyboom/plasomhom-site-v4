@@ -6,6 +6,7 @@
     if (location.search.indexOf("notrack=1") !== -1) return;
 
     const META_PIXEL_ID = "1098325303265682";
+    const TIKTOK_PIXEL_ID = "";
     const ENDPOINT = "https://jarvis-penthouse.holyboom18.workers.dev/api/telemetry";
     const qs = new URLSearchParams(location.search);
     const utmSource = (qs.get("utm_source") || "").slice(0, 64);
@@ -13,6 +14,7 @@
     const utmCampaign = (qs.get("utm_campaign") || "").slice(0, 96);
     const utmContent = (qs.get("utm_content") || "").slice(0, 96);
     const fbclid = (qs.get("fbclid") || "").slice(0, 96);
+    const ttclid = (qs.get("ttclid") || "").slice(0, 96);
     const pagePath = location.pathname || "/";
 
     function classifyPage(p) {
@@ -147,11 +149,12 @@
         sessionId: sessionId,
         page: pagePath,
         pageCategory: pageCategory,
-        utmSource: utmSource || (fbclid ? "facebook" : ""),
+        utmSource: utmSource || (fbclid ? "facebook" : (ttclid ? "tiktok" : "")),
         utmMedium: utmMedium,
         utmCampaign: utmCampaign,
         utmContent: utmContent,
         hasFbclid: Boolean(fbclid),
+        hasTtclid: Boolean(ttclid),
         scrollDepth: scroll85 ? 85 : (scroll50 ? 50 : 0),
         referrer: (document.referrer || "").slice(0, 200),
         device: window.innerWidth <= 768 ? "mobile" : "desktop",
@@ -159,7 +162,7 @@
         totalSeconds: Math.max(totalSeconds, force ? 3 : totalSeconds),
         interactions: interactions,
         behaviorClass: hasCta ? "high_intent_cta" : (scroll50 ? "deep_reader" : "group_reader"),
-        intentScore: hasCta ? 85 : (scroll85 ? 65 : (scroll50 ? 50 : (utmCampaign || fbclid ? 45 : 25))),
+        intentScore: hasCta ? 85 : (scroll85 ? 65 : (scroll50 ? 50 : (utmCampaign || fbclid || ttclid ? 45 : 25))),
         ts: new Date().toISOString()
       };
 

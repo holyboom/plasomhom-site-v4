@@ -171,7 +171,7 @@ for (const f of ['index.html', 'how-to-fry/index.html', 'price-shipping/index.ht
   assert(fs.readFileSync(path.join(ROOT, f), 'utf8').includes('href="/guide/"'), `${f}: links to /guide/ hub`);
 }
 const telemetrySrc = fs.readFileSync(path.join(ROOT, 'assets', 'psh-telemetry.js'), 'utf8');
-assert(telemetrySrc.includes('1098325303265682') && telemetrySrc.includes('InitiateCheckout') && telemetrySrc.includes('DeepRead') && telemetrySrc.includes('fbclid'), 'assets/psh-telemetry.js: Meta Pixel 1098325303265682 + DeepRead + fbclid wired');
+assert(telemetrySrc.includes('1098325303265682') && telemetrySrc.includes('InitiateCheckout') && telemetrySrc.includes('DeepRead') && telemetrySrc.includes('fbclid') && telemetrySrc.includes('ttclid'), 'assets/psh-telemetry.js: Meta Pixel 1098325303265682 + DeepRead + fbclid + ttclid wired');
 
 // 3. Optional live HTTP + header checks
 if (LIVE) {
